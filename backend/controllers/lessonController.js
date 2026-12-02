@@ -15,6 +15,14 @@ export const updateLessonProgress = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Course not found' });
     }
 
+    if (lessonId !== 'initial' && !course.modules.some((module) => module.lessons.id(lessonId))) {
+      return res.status(404).json({ success: false, message: 'Lesson not found in this course' });
+    }
+    if ((watchTimeSeconds !== undefined && (!Number.isFinite(watchTimeSeconds) || watchTimeSeconds < 0)) ||
+        (completed !== undefined && typeof completed !== 'boolean')) {
+      return res.status(400).json({ success: false, message: 'Invalid watch time or completion status' });
+    }
+
     const totalLessons = course.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
 
     let enrollment = await Enrollment.findOne({ user: req.user._id, course: courseId });
@@ -46,7 +54,7 @@ export const updateLessonProgress = async (req, res, next) => {
     const unlockBadgeIds = [];
     if (totalLessons > 0) {
       enrollment.progress = Math.min(100, Math.round((enrollment.completedLessons.length / totalLessons) * 100));
-      if (enrollment.progress === 100 && !enrollment.completedAt) {
+      if (enrollment.completedLessons.length === totalLessons && !enrollment.completedAt) {
         enrollment.completedAt = new Date();
         xpAwarded += 200;
         unlockBadgeIds.push('b4');

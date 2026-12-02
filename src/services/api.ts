@@ -4,7 +4,7 @@
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
-  `http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:5000/api`;
+  '/api';
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -83,6 +83,7 @@ export const authApi = {
 
 // 2. Courses Endpoints
 export const coursesApi = {
+  getFeatured: () => request('/courses/featured'),
   getAll: (params?: { category?: string; level?: string; search?: string; sort?: string; page?: number; limit?: number }) => {
     const query = new URLSearchParams();
     if (params?.category && params.category !== 'All') query.append('category', params.category);
@@ -245,10 +246,10 @@ export const chatApi = {
   deleteConversation: (id: string) =>
     request(`/chat/conversations/${id}`, { method: 'DELETE' }),
 
-  sendMessage: (conversationId: string, content: string) =>
+  sendMessage: (conversationId: string, content: string, language: string) =>
     request(`/chat/conversations/${conversationId}/messages`, {
       method: 'POST',
-      body: JSON.stringify({ content }),
+      body: JSON.stringify({ content, language }),
     }),
 };
 

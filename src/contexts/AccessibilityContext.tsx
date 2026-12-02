@@ -6,7 +6,7 @@ interface AccessibilityContextType {
   settings: AccessibilitySettings;
   updateSetting: <K extends keyof AccessibilitySettings>(key: K, value: AccessibilitySettings[K]) => void;
   resetSettings: () => void;
-  speak: (text: string) => void;
+  speak: (text: string, requested?: boolean) => void;
   stopSpeaking: () => void;
   isSpeaking: boolean;
 }
@@ -51,6 +51,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     root.classList.toggle('high-contrast', settings.highContrast);
     root.classList.toggle('colorblind-friendly', settings.colorBlindMode);
     root.classList.toggle('dyslexia-friendly', settings.dyslexiaFont);
+    root.classList.toggle('enhanced-focus', settings.focusHighlight);
     root.classList.toggle('large-text', settings.largeText);
     root.classList.toggle('increased-spacing', settings.increasedSpacing);
     root.classList.toggle('reduce-motion', settings.reduceMotion);
@@ -89,8 +90,8 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     persistToBackend(defaultAccessibilitySettings);
   };
 
-  const speak = (text: string) => {
-    if (!settings.textToSpeech || !('speechSynthesis' in window)) return;
+  const speak = (text: string, requested = false) => {
+    if ((!requested && !settings.textToSpeech) || !('speechSynthesis' in window)) return;
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);

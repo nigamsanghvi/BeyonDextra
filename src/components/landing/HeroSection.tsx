@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Play, CheckCircle2, Users, BookOpen, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HeroScene } from '@/components/3d/HeroScene';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { platformApi } from '@/services/api';
 
@@ -15,6 +16,7 @@ const features = [
 ];
 
 export function HeroSection() {
+  const { t } = useLanguage();
   const { settings, speak } = useAccessibility();
   const [liveStats, setLiveStats] = useState({
     totalUsers: 6,
@@ -88,11 +90,7 @@ export function HeroSection() {
             variants={itemVariants}
             className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold leading-tight mb-6"
           >
-            Learn Without{' '}
-            <span className="text-gradient">Limits</span>
-            <br />
-            Grow Beyond{' '}
-            <span className="text-gradient-warm">Expectations</span>
+            {t('home.heading')}
           </motion.h1>
 
           <motion.p
@@ -100,11 +98,10 @@ export function HeroSection() {
             className="text-lg sm:text-xl text-muted-foreground max-w-2xl mb-8"
             onMouseEnter={() =>
               settings.textToSpeech &&
-              speak("BeyonDextra is the world's most accessible learning platform, designed for every ability and learning style.")
+              speak(t('home.summary'))
             }
           >
-            BeyonDextra is an inclusive learning platform built with WCAG 2.2 accessibility,
-            synchronized sign language PiP, transcripts, and AI tutoring.
+            {t('home.summary')}
           </motion.p>
 
           <motion.ul
@@ -127,7 +124,7 @@ export function HeroSection() {
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-12">
             <Button asChild size="lg" className="btn-hero">
               <Link to="/courses">
-                Start Learning Free
+                {t('home.start')}
                 <ArrowRight className="w-5 h-5 ml-2" aria-hidden="true" />
               </Link>
             </Button>

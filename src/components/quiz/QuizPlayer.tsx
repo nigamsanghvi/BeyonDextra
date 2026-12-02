@@ -21,6 +21,8 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
     selectedAnswers,
     loading,
     submitting,
+    error,
+    refetch,
     selectAnswer,
     submitQuiz,
     resetQuiz,
@@ -52,13 +54,18 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12">
+      <div role="status" className="flex items-center justify-center py-12">
+        <span className="sr-only">Loading quiz</span>
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
 
-  if (!quiz) {
+  if (error) {
+    return <div><p role="alert">{error}</p><Button onClick={refetch}>Retry loading quiz</Button></div>;
+  }
+
+  if (!quiz || !quiz.questions.length) {
     return (
       <div className="text-center py-12 text-muted-foreground">
         <p>No quiz available for this lesson.</p>
@@ -116,7 +123,7 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
                   }`}
                 >
                   <p className="font-medium mb-1">
-                    {idx + 1}. {q.question_text}
+                    {fb.isCorrect ? 'Correct' : 'Incorrect'} · {idx + 1}. {q.question_text}
                   </p>
                   {fb.explanation && <p className="text-muted-foreground text-xs">{fb.explanation}</p>}
                 </div>
@@ -165,9 +172,10 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
             transition={{ delay: qIndex * 0.08 }}
             className="p-4 bg-muted/50 rounded-lg"
           >
-            <p className="font-medium mb-3">
+            <fieldset>
+            <legend className="font-medium mb-3">
               {qIndex + 1}. {question.question_text}
-            </p>
+            </legend>
             <div className="space-y-2">
               {question.answers.map((answer) => {
                 const isSelected = selectedAnswers[question.id] === answer.id;
@@ -194,6 +202,7 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
                 );
               })}
             </div>
+            </fieldset>
           </motion.div>
         ))}
       </div>

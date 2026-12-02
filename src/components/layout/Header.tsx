@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useAccessibility } from '@/contexts/AccessibilityContext';
+import { useVoice } from '@/hooks/useVoice';
+import { useToast } from '@/hooks/use-toast';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, User, Settings, LogOut, ChevronDown, Trophy, Shield, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -9,7 +12,27 @@ import { AccessibilityToggle } from '@/components/accessibility/AccessibilityTog
 import { LanguageSelector } from '@/components/language/LanguageSelector';
 import { Logo } from '@/components/brand/Logo';
 
+function VoiceNavigation({ links }: { links: { href: string; label: string }[] }) {
+  const { isRecording, isProcessing, startRecording, stopRecording } = useVoice();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const destinations = links.map((link) => link.label).join(', ');
+  const normalize = (value: string) => value.toLowerCase().replace(/[.!?]+$/, '').trim();
+  function listen() {
+    toast({ title: 'Say a page name, then press Finish', description: destinations });
+    startRecording((text) => {
+      const link = links.find((item) => normalize(item.label) === normalize(text));
+      if (link) navigate(link.href);
+      else toast({ title: 'Page name unrecognized', description: destinations });
+    }, (message) => toast({ title: message }));
+  }
+  return <Button variant="outline" disabled={isProcessing} onClick={isRecording ? stopRecording : listen}>
+    {isRecording ? 'Finish' : 'Voice navigation'}
+  </Button>;
+}
+
 export function Header() {
+  const { settings } = useAccessibility();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const { user, profile, role, isAuthenticated, logout } = useAuth();
@@ -61,6 +84,7 @@ export function Header() {
               <LanguageSelector />
             </div>
 
+            {settings.speechToText && <VoiceNavigation links={navLinks} />}
             <AccessibilityToggle />
 
             {isAuthenticated ? (
@@ -195,6 +219,7 @@ export function Header() {
               className="lg:hidden border-t border-border"
             >
               <div className="py-4 space-y-1">
+                  <div className="sm:hidden px-4"><LanguageSelector /></div>
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}

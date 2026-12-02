@@ -68,14 +68,14 @@ async function fetchExternalFactualSummary(query) {
 
   try {
     const searchRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&format=json&srlimit=3`
+      `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&format=json&srlimit=3`, { signal: AbortSignal.timeout(5000) }
     );
     if (searchRes.ok) {
       const searchJson = await searchRes.json();
       const topTitle = searchJson?.query?.search?.[0]?.title;
       if (topTitle) {
         const sumRes = await fetch(
-          `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`
+          `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`, { signal: AbortSignal.timeout(5000) }
         );
         if (sumRes.ok) {
           const sumJson = await sumRes.json();
@@ -96,7 +96,7 @@ async function fetchExternalFactualSummary(query) {
 
   try {
     const ddgRes = await fetch(
-      `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_html=1&skip_disambig=1`
+      `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_html=1&skip_disambig=1`, { signal: AbortSignal.timeout(5000) }
     );
     if (ddgRes.ok) {
       const ddg = await ddgRes.json();
@@ -121,12 +121,31 @@ async function fetchExternalFactualSummary(query) {
 async function callConfiguredLLM(systemPrompt, history, query) {
   const msgs = history.slice(-6).map((m) => ({ role: m.role, content: m.content }));
 
+  if (process.env.OLLAMA_MODEL) {
+    try {
+      const endpoint = new URL('/api/chat', process.env.OLLAMA_URL || 'http://127.0.0.1:11434');
+      const response = await fetch(endpoint, {
+        method: 'POST', signal: AbortSignal.timeout(60000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: process.env.OLLAMA_MODEL, stream: false,
+          messages: [{ role: 'system', content: systemPrompt }, ...msgs, { role: 'user', content: query }] }),
+      });
+      if (response.ok) {
+        const reply = (await response.json()).message?.content;
+        if (reply?.trim()) return reply;
+      }
+    } catch {
+      // Continue to the next configured provider.
+    }
+  }
+
   if (process.env.GEMINI_API_KEY) {
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || 'gemini-2.5-flash')}:generateContent?key=${process.env.GEMINI_API_KEY}`,
         {
           method: 'POST',
+          signal: AbortSignal.timeout(20000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [
@@ -158,11 +177,12 @@ async function callConfiguredLLM(systemPrompt, history, query) {
       ? 'https://api.groq.com/openai/v1/chat/completions'
       : 'https://api.openai.com/v1/chat/completions';
     const apiKey = process.env.OPENAI_API_KEY || process.env.GROQ_API_KEY;
-    const model = isGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
+    const model = isGroq ? (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile') : (process.env.OPENAI_MODEL || 'gpt-4o-mini');
 
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
+          signal: AbortSignal.timeout(20000),
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
@@ -187,6 +207,7 @@ async function callConfiguredLLM(systemPrompt, history, query) {
     try {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
+          signal: AbortSignal.timeout(20000),
         headers: {
           'Content-Type': 'application/json',
           'x-api-key': process.env.ANTHROPIC_API_KEY,
@@ -212,7 +233,7 @@ async function callConfiguredLLM(systemPrompt, history, query) {
   return null;
 }
 
-async function generateTutorReply(userId, query, history = []) {
+async function generateTutorReply(userId, query, history = [], language = 'en') {
   const qTrim = query.trim();
   const qLower = qTrim.toLowerCase();
 
@@ -387,7 +408,7 @@ Would you like to jump right back into your next lesson or take a practice quiz?
   }
 
   // 2. Upcoming events / workshops
-  if (/\b(events?|workshops?|live|q&a|scheduled?|webinars?|upcoming)\b/.test(qLower)) {
+  if (/\b(upcoming events?|platform events?|workshops?|webinars?)\b/.test(qLower)) {
     const list = (rankedEvents.length > 0 ? rankedEvents.map((r) => r.event) : events).slice(0, 3);
     const lines = list
       .map(
@@ -425,22 +446,11 @@ Would you like to jump right back into your next lesson or take a practice quiz?
     process.env.GEMINI_API_KEY ||
     process.env.OPENAI_API_KEY ||
     process.env.GROQ_API_KEY ||
-    process.env.ANTHROPIC_API_KEY
+    process.env.ANTHROPIC_API_KEY || process.env.OLLAMA_MODEL
   ) {
-    const ytVideos = await fetchLiveYouTubeVideos(`${effectiveQuery} tutorial`, 2);
-    const systemPrompt = `You are BeyonDextra AI, a warm, articulate, ChatGPT/Claude-level learning & accessibility tutor. Use clean Markdown headings, bullet lists, and code blocks when helpful. Student: ${userName} (Level ${userLevel}, ${userXp} XP). Enrolled courses: ${JSON.stringify(enrolledSummaries)}. Platform courses: ${courses.map((c) => c.title).join(', ')}.`;
-    const llmText = await callConfiguredLLM(systemPrompt, history, query);
-    if (llmText) {
-      ytVideos.forEach((v) =>
-        sources.push({
-          type: 'lesson',
-          title: v.title,
-          subtitle: `YouTube • ${v.channelTitle}`,
-          route: `https://www.youtube.com/watch?v=${v.videoId}`,
-        })
-      );
-      return { content: llmText, sources: sources.slice(0, 3) };
-    }
+    const systemPrompt = `You are a learning tutor. Answer the student's actual question in the selected interface language (${language}). Use the conversation for follow-ups. Explain with a worked example when helpful. Available courses: ${courses.map(c => c.title).join(', ')}.`;
+    const answer = await callConfiguredLLM(systemPrompt, history, query);
+    if (answer) return { content: answer, sources: [] };
   }
 
   // 5. Playbook (ChatGPT/Claude-quality structured technical explanations + real YouTube tutorials)
@@ -514,10 +524,9 @@ Would you like to jump right back into your next lesson or take a practice quiz?
   }
 
   // 7. Live Conversational Synthesis from Wikipedia/DDG + Live YouTube Tutorials + MongoDB Auto-Cache
-  const [externalFact, ytVideos] = await Promise.all([
-    fetchExternalFactualSummary(effectiveQuery),
-    fetchLiveYouTubeVideos(`${effectiveQuery} tutorial`, 2),
-  ]);
+  const externalFact = await fetchExternalFactualSummary(effectiveQuery);
+  const ytVideos = /\b(video|youtube|playlist|tutorial)\b/i.test(query)
+    ? await fetchLiveYouTubeVideos(`${effectiveQuery} tutorial`, 2) : [];
 
   if (externalFact) {
     if (rankedCourses[0]) {
@@ -697,7 +706,8 @@ export const sendChatMessage = async (req, res, next) => {
     const { content: replyText, sources } = await generateTutorReply(
       req.user._id,
       content.trim(),
-      conversation.messages.slice(-6)
+      conversation.messages.slice(-7, -1),
+      ['en', 'hi', 'ja', 'es', 'fr', 'de'].includes(req.body.language) ? req.body.language : 'en'
     );
 
     const assistantMsg = {

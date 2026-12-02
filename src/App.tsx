@@ -2,9 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
-import { AuthProvider } from "@/contexts/AuthContext";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
@@ -27,6 +27,14 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+function RequireAccount() {
+  const { isLoading, isAuthenticated } = useAuth();
+  const location = useLocation();
+  if (isLoading) return <p role="status">Checking your session…</p>;
+  if (!isAuthenticated) return <Navigate to="/login" replace state={{ returnTo: location.pathname + location.search }} />;
+  return <Outlet />;
+}
+
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
@@ -41,9 +49,11 @@ const App = () => (
                   <Route path="/" element={<Index />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/features" element={<Features />} />
-                  <Route path="/courses" element={<Courses />} />
-                  <Route path="/courses/:courseId" element={<CourseDetail />} />
-                  <Route path="/courses/:courseId/lessons/:lessonId" element={<LessonPlayer />} />
+                  <Route element={<RequireAccount />}>
+                    <Route path="/courses" element={<Courses />} />
+                    <Route path="/courses/:courseId" element={<CourseDetail />} />
+                    <Route path="/courses/:courseId/lessons/:lessonId" element={<LessonPlayer />} />
+                  </Route>
                   <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/community" element={<Community />} />
                   <Route path="/gamification" element={<Gamification />} />

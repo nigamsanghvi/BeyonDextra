@@ -73,14 +73,6 @@ export default function CourseDetailPage() {
   };
 
   const handleLessonClick = async (lessonId: string) => {
-    if (!user) {
-      toast({
-        title: 'Sign in to track progress',
-        description: 'Opening lesson preview — sign in anytime to save XP and progress.',
-      });
-      navigate(`/courses/${courseId}/lessons/${lessonId}`);
-      return;
-    }
     if (!enrollment) {
       await enrollInCourse();
     }
@@ -283,10 +275,10 @@ export default function CourseDetailPage() {
                     {module.lessons.map((lesson) => {
                       const Icon = lessonTypeIcons[lesson.content_type as keyof typeof lessonTypeIcons] || Video;
                       const isCompleted = lessonProgress.get(lesson.id)?.completed;
-                      const isLocked = !enrollment && !user;
+
 
                       return (
-                        <motion.div
+                        <motion.button type="button"
                           key={lesson.id}
                           whileHover={{ x: 4 }}
                           className={`flex items-center gap-3 p-3 rounded-lg transition-colors cursor-pointer ${
@@ -300,11 +292,11 @@ export default function CourseDetailPage() {
                             <Icon className="w-4 h-4 text-muted-foreground" />
                           )}
                           <span className="flex-1">{lesson.title}</span>
-                          {isLocked && <Lock className="w-4 h-4 text-muted-foreground" />}
+
                           {lesson.duration_minutes && (
                             <span className="text-sm text-muted-foreground">{lesson.duration_minutes} min</span>
                           )}
-                        </motion.div>
+                        </motion.button>
                       );
                     })}
                   </div>

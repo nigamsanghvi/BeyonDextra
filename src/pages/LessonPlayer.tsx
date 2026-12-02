@@ -29,7 +29,7 @@ export default function LessonPlayer() {
   const { courseId, lessonId } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { speak, stopSpeaking, isSpeaking, settings } = useAccessibility();
+  const { speak, stopSpeaking, isSpeaking } = useAccessibility();
   const {
     course,
     lessonProgress,
@@ -60,6 +60,8 @@ export default function LessonPlayer() {
         }
       }
     }
+    setCurrentLesson(null);
+    setPreviewResource(null);
   }, [course, lessonId]);
 
   const handleProgress = (seconds: number) => {
@@ -99,18 +101,17 @@ export default function LessonPlayer() {
   };
 
   const handleReadTranscript = () => {
-    if (!currentLesson?.transcript) return;
+    const text = currentLesson?.transcript || currentLesson?.lesson_notes;
+    if (!text) return;
     if (isSpeaking) {
       stopSpeaking();
       return;
     }
-    if (!settings.textToSpeech && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(currentLesson.transcript);
-      window.speechSynthesis.speak(u);
+    if (!('speechSynthesis' in window)) {
+      toast({ title: 'Read aloud is unavailable in this browser.' });
       return;
     }
-    speak(currentLesson.transcript);
+    speak(text, true);
   };
 
   const handleDownloadResource = (res: LessonResource) => {
@@ -242,10 +243,10 @@ export default function LessonPlayer() {
             <div className="lg:col-span-2 space-y-6">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 <VideoPlayer
+                  key={currentLesson.id}
                   src={currentLesson.content_url || undefined}
                   title={currentLesson.title}
                   signLanguageSrc={currentLesson.sign_language_url || undefined}
-                  hasSignLanguage={currentLesson.hasSignLanguage ?? true}
                   onProgress={handleProgress}
                   onComplete={handleVideoComplete}
                   initialTime={lessonProgress.get(lessonId!)?.watch_time_seconds || 0}
@@ -257,7 +258,7 @@ export default function LessonPlayer() {
                 <TabsList className="w-full justify-start bg-muted/50 p-1 rounded-lg">
                   <TabsTrigger value="transcript" className="flex items-center gap-2">
                     <FileText className="w-4 h-4" />
-                    Transcript
+                    {currentLesson.transcript ? 'Transcript' : 'Lesson Notes'}
                   </TabsTrigger>
                   <TabsTrigger value="resources" className="flex items-center gap-2">
                     <Download className="w-4 h-4" />
@@ -272,8 +273,8 @@ export default function LessonPlayer() {
                 <TabsContent value="transcript" className="mt-4">
                   <div className="bg-card rounded-xl p-6 border border-border">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">Lesson Transcript</h3>
-                      {currentLesson.transcript && (
+                      <h3 className="font-semibold">{currentLesson.transcript ? 'Lesson Transcript' : 'Lesson Notes'}</h3>
+                      {(currentLesson.transcript || currentLesson.lesson_notes) && (
                         <Button variant="outline" size="sm" onClick={handleReadTranscript}>
                           {isSpeaking ? (
                             <>
@@ -288,7 +289,7 @@ export default function LessonPlayer() {
                       )}
                     </div>
                     <div className="prose prose-sm max-w-none text-muted-foreground whitespace-pre-line">
-                      {currentLesson.transcript || 'No transcript available for this lesson.'}
+                      {currentLesson.transcript || currentLesson.lesson_notes || 'No written materials are available for this lesson.'}
                     </div>
                   </div>
                 </TabsContent>
@@ -351,6 +352,7 @@ export default function LessonPlayer() {
                 <TabsContent value="quiz" className="mt-4">
                   <div className="bg-card rounded-xl p-6 border border-border">
                     <QuizPlayer
+                      key={lessonId}
                       courseId={courseId!}
                       lessonId={lessonId!}
                       onComplete={(passed) => {

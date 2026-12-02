@@ -22,10 +22,11 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { useYouTubePlaylists, YouTubeVideo, QuizQuestion } from '@/hooks/useYouTubePlaylists';
+import { useYouTubePlaylists, YouTubePlaylist, YouTubeVideo, QuizQuestion } from '@/hooks/useYouTubePlaylists';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { coursesApi, userApi, platformApi } from '@/services/api';
+import { useVoice } from '@/hooks/useVoice';
 import { useToast } from '@/hooks/use-toast';
 
 function getProgress(): Record<string, boolean> {
@@ -52,10 +53,20 @@ function getPlaylistProgress(videos: YouTubeVideo[]) {
   };
 }
 
+function VoiceSearch({ onResult }: { onResult: (text: string) => void }) {
+  const { startRecording, stopRecording, isRecording, isProcessing } = useVoice();
+  const { toast } = useToast();
+  const { t } = useLanguage();
+  return <Button type="button" variant="outline" aria-pressed={isRecording} disabled={isProcessing}
+    onClick={() => isRecording ? stopRecording() : startRecording(onResult, (description) => toast({ title: t('catalog.voice'), description }), false)}>
+    {t(isRecording ? 'catalog.stop' : 'catalog.voice')}
+  </Button>;
+}
+
 export default function CoursesPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, t } = useLanguage();
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const {
@@ -121,7 +132,7 @@ export default function CoursesPage() {
     coursesApi
       .getAll({ limit: 50 })
       .then((res) => {
-        if (res.success && Array.isArray(res.data)) {
+        if (res.success && Array.isArray(res.data) && res.data.length) {
           setPlatformCourses(res.data);
         }
       })
@@ -152,6 +163,7 @@ export default function CoursesPage() {
     const q = searchParams.get('q');
     if (q) {
       setSearchQuery(q);
+      setCourseFilterSearch(q);
       setHasSearched(true);
       setExpandedPlaylist(null);
       const langSuffix = currentLanguage !== 'en' ? ` ${currentLanguage}` : '';
@@ -160,7 +172,7 @@ export default function CoursesPage() {
       fetchSuggestions();
       searchPlaylists('Accessible Web Development Python', 4);
     }
-  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [user?.id, searchParams, currentLanguage]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(platformCourses.map((c) => c.category).filter(Boolean)));
@@ -279,19 +291,19 @@ export default function CoursesPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <h1 className="text-4xl sm:text-5xl font-display font-bold mb-4">
-              Inclusive <span className="text-gradient">Courses & Playlists</span>
+              {t('catalog.title')}
             </h1>
             <p className="text-lg text-muted-foreground mb-8">
-              Explore full accessible courses with Sign Language PiP, transcripts, and graded quizzes — or search curated YouTube playlists on any topic.
+              {t('catalog.description')}
             </p>
 
             {/* Search YouTube */}
-            <div className="flex gap-3">
-              <div className="relative flex-1">
+            <div className="flex flex-wrap gap-3">
+              <div className="relative min-w-48 flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search YouTube playlists..."
+                  placeholder={t('catalog.playlists')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -299,8 +311,9 @@ export default function CoursesPage() {
                   aria-label="Search YouTube playlists"
                 />
               </div>
+              <VoiceSearch onResult={handleSearch} />
               <Button onClick={() => handleSearch()} size="lg" disabled={loading} className="h-12">
-                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Search'}
+                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : t('catalog.search')}
               </Button>
             </div>
 
@@ -358,11 +371,9 @@ export default function CoursesPage() {
                   Accessible Curriculum
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
-                  Inclusive Courses & Sign Language Tracks
+                  {t('catalog.curriculum')}
                 </h2>
-                <p className="text-muted-foreground text-sm mt-1">
-                  Synchronized Sign Language PiP video players, downloadable resources, transcripts, and XP quizzes.
-                </p>
+
               </div>
 
               {/* Filter Bar */}
@@ -371,13 +382,14 @@ export default function CoursesPage() {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     type="search"
-                    placeholder="Filter courses..."
+                    placeholder={t('catalog.filter')}
                     value={courseFilterSearch}
                     onChange={(e) => setCourseFilterSearch(e.target.value)}
                     className="pl-9 w-48"
                     aria-label="Filter platform courses"
                   />
                 </div>
+                <VoiceSearch onResult={setCourseFilterSearch} />
                 <select
                   aria-label="Filter by level"
                   value={selectedLevel}
@@ -409,7 +421,7 @@ export default function CoursesPage() {
               ))}
             </div>
 
-            {loadingPlatform ? (
+            {loadingPlatform && !platformCourses.length ? (
               <div className="flex justify-center py-12">
                 <Loader2 className="w-8 h-8 animate-spin text-primary" />
               </div>
@@ -438,10 +450,10 @@ export default function CoursesPage() {
                         <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-2.5 py-1 rounded-full shadow">
                           {c.category}
                         </span>
-                        <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow">
+                        {c.modules?.some((m: any) => m.lessons?.some((l: any) => l.hasSignLanguage)) && <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow">
                           <HandMetal className="w-3.5 h-3.5 text-secondary" />
                           Sign Language Ready
-                        </span>
+                        </span>}
                       </div>
                       <div className="p-6 flex-1 flex flex-col justify-between">
                         <div>
@@ -477,7 +489,7 @@ export default function CoursesPage() {
                         <Button asChild className="w-full">
                           <Link to={`/courses/${cid}`}>
                             <Play className="w-4 h-4 mr-2" />
-                            {isEnrolled ? 'Continue Course' : 'Explore & Enroll'}
+                            {isEnrolled ? 'Continue Course' : t('catalog.open')}
                           </Link>
                         </Button>
                       </div>

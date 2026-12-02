@@ -25,9 +25,9 @@ router.get('/knowledge', getKnowledgeArticles);
 router.get('/events', getEvents);
 router.post('/events/:id/rsvp', protect, toggleEventRsvp);
 
-router.get('/youtube/search', searchYoutubePlaylists);
+router.get('/youtube/search', protect, searchYoutubePlaylists);
 router.get('/youtube/suggestions', getYoutubeSuggestions);
-router.post('/youtube/quiz', generateYoutubeQuiz);
+router.post('/youtube/quiz', protect, generateYoutubeQuiz);
 router.post('/youtube/progress', protect, recordYoutubeLearningXp);
 
 router.post('/contact', submitSupportRequest);

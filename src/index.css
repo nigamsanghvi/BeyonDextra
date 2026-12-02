@@ -261,6 +261,11 @@
     transition: top var(--duration-fast) ease;
   }
 
+  .enhanced-focus :focus-visible {
+    outline: 3px solid currentColor !important;
+    outline-offset: 3px;
+  }
+
   .skip-link:focus {
     @apply top-4;
   }

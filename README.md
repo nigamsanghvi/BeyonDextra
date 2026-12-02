@@ -17,8 +17,8 @@ Many individuals with physical, sensory, or cognitive disabilities face signific
 
 ### ✨ Key Features
 - **Assistive Vision & Reading**: High-Contrast Mode, Colorblind-Friendly Mode, OpenDyslexic Typography, Adjustable Text Sizing (120%+), and Increased Letter/Line Spacing.
-- **Audio & Speech Tools**: Native Web Speech API & ElevenLabs Text-to-Speech (TTS), plus speech recognition (STT) for accessible voice commands and AI tutoring.
-- **Sign Language Support**: Dedicated Picture-in-Picture (PiP) and overlay sign language video track synchronized with lesson playback.
+- **Audio & Speech Tools**: Native Web Speech API Text-to-Speech (TTS), plus speech recognition (STT) for accessible voice commands and AI tutoring.
+- **Sign Language Support**: Lessons with an instructor-supplied interpreter video URL support a synchronized overlay and picture-in-picture in compatible browsers. The seed catalog does not include interpreter recordings.
 - **Cognitive & Motor Friendly**: Keyboard focus highlighting, reduced-motion preferences, clean step-by-step navigation, and distraction-free layouts.
 - **Interactive Lessons & Assessments**: Video playback with speed control, transcript reader, and knowledge-check quizzes.
 - **Gamification & Engagement**: XP rewards, levels, streaks, badges (*"First Steps"*, *"Quick Learner"*, *"Streak Master"*), and a community leaderboard.
@@ -166,6 +166,8 @@ CLIENT_URL=http://localhost:5173
 ```
 
 ### Step 3: Seed Database with Initial Data
+Use a fresh development database. Seeding replaces existing data.
+
 Run the database seed script to populate all 15 MongoDB collections (users, courses, quizzes, enrollments, community threads, AI chat, knowledge base, events, testimonials, languages, playlists, site content, badges, rewards, tickets, and settings):
 ```bash
 npm run seed
@@ -250,7 +252,7 @@ This tests all major endpoints including invalid authentication, bad input reque
 
 ### Option B: Postman Collection
 1. Open **Postman**.
-2. Click **Import** and choose [BeyonDextra_API_Postman_Collection.json](file:///d:/Sem%20-%203/Projects/BeyonDextra/backend/tests/BeyonDextra_API_Postman_Collection.json).
+2. Click **Import** and choose [BeyonDextra_API_Postman_Collection.json](backend/tests/BeyonDextra_API_Postman_Collection.json).
 3. The collection is pre-configured with environment variables (`{{baseUrl}}`, `{{authToken}}`).
 4. Running the collection executes successful (200, 201) and unsuccessful (400, 401, 403, 404) requests.
 
@@ -260,3 +262,13 @@ This tests all major endpoints including invalid authentication, bad input reque
 - **Frontend**: Can be deployed on Vercel, Netlify, or GitHub Pages.
 - **Backend**: Can be deployed on Render, Railway, or AWS EC2.
 - **Database**: MongoDB Atlas cloud cluster.
+
+### Catalog, language, voice search and tutor setup
+
+A new empty MongoDB database receives six courses with graded lessons on API startup. Sign in to open the course catalog, lessons, videos, or quizzes. Visitors can see featured course summaries on the home page.
+
+With MongoDB running, `npm run client -- --open` starts Vite and the Express API together on one port. If MongoDB is unavailable, the app reports this and retries the connection. For separate production deployments, set `VITE_API_URL` to the HTTPS API URL ending in `/api` before building the frontend, and set the API's `CLIENT_URL` to the frontend origin.
+
+Guests can ask topic questions using Wikipedia reference search. For open-ended tutoring and follow-ups, sign in and configure one provider in `backend/.env` (for example `GROQ_API_KEY` or `OPENAI_API_KEY`). Alternatively, run Ollama locally and set `OLLAMA_MODEL` to an installed model. Restart the API after changing these settings. Course videos and online reference answers require network access.
+
+The language menu changes translated interface labels. Course material stays in its authored language. Both search boxes on Courses support dictation in browsers with speech recognition. Grant microphone access on HTTPS or localhost. The accessibility button in the header opens display, reading and keyboard settings.

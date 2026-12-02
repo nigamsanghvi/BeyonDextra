@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { referenceAnswer } from '@/services/referenceAnswer';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Send,
@@ -63,7 +65,7 @@ const starterPrompts = [
 const AIChat = () => {
   const { user, isLoading: authLoading } = useAuth();
   const { settings } = useAccessibility();
-  const navigate = useNavigate();
+  const { currentLanguage, t } = useLanguage();
   const { toast } = useToast();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -73,7 +75,7 @@ const AIChat = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [loadingConversations, setLoadingConversations] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -91,11 +93,7 @@ const AIChat = () => {
     stopRecording,
   } = useVoice();
 
-  useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/login');
-    }
-  }, [user, authLoading, navigate]);
+
 
   const fetchConversations = async () => {
     try {
@@ -199,7 +197,22 @@ const AIChat = () => {
 
   const sendMessage = async (messageText?: string) => {
     const textToSend = (messageText ?? inputMessage).trim();
-    if (!textToSend || isLoading || !user) return;
+    if (!textToSend || isLoading) return;
+    if (!user) {
+      setMessages(prev => [...prev, { role: 'user', content: textToSend }]);
+      setInputMessage('');
+      setIsLoading(true);
+      try {
+        const answer = await referenceAnswer(textToSend, currentLanguage);
+        setMessages(prev => [...prev, { role: 'assistant', ...answer }]);
+        if (settings.textToSpeech) void playText(answer.content);
+      } catch {
+        setMessages(prev => [...prev, { role: 'assistant', content: 'Reference search could not connect. Try again when online, or browse the starter courses.' }]);
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
 
     let conversationId = currentConversation?._id;
     if (!conversationId) {
@@ -230,7 +243,7 @@ const AIChat = () => {
     setMessages((prev) => [...prev, tempUserMessage]);
 
     try {
-      const res = await chatApi.sendMessage(conversationId, textToSend);
+      const res = await chatApi.sendMessage(conversationId, textToSend, currentLanguage);
       if (res.success && res.data) {
         const { userMessage, assistantMessage, conversationTitle } = res.data;
         const aId = assistantMessage._id || `a-${Date.now()}`;
@@ -289,23 +302,11 @@ const AIChat = () => {
     }
   };
 
-  const handleStartRecording = async () => {
-    try {
-      await startRecording();
-    } catch {
-      toast({
-        title: 'Microphone access denied',
-        description: 'Please allow microphone access to use voice input.',
-        variant: 'destructive',
-      });
-    }
-  };
-
-  const handleStopRecording = async () => {
-    const transcription = await stopRecording();
-    if (transcription) {
-      setInputMessage(transcription);
-    }
+  const handleStartRecording = () => {
+    startRecording(
+      (transcription) => setInputMessage((draft) => draft ? `${draft} ${transcription}` : transcription),
+      (description) => toast({ title: 'Dictation', description, variant: 'destructive' }),
+    );
   };
 
   if (authLoading) {
@@ -323,7 +324,7 @@ const AIChat = () => {
       <div className="flex h-[calc(100vh-4rem)] bg-background">
         {/* Sidebar */}
         <AnimatePresence>
-          {isSidebarOpen && (
+          {user && isSidebarOpen && (
             <motion.aside
               initial={{ x: -300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -383,14 +384,14 @@ const AIChat = () => {
         {/* Main Chat Area */}
         <div className="flex-1 flex flex-col">
           <header className="h-14 border-b border-border flex items-center px-4 gap-4">
-            <Button
+            {user && <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               aria-label={isSidebarOpen ? 'Hide chat history' : 'Show chat history'}
             >
               {isSidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
+            </Button>}
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-primary" />
               <h1 className="font-semibold">BeyonDextra AI</h1>
@@ -406,7 +407,7 @@ const AIChat = () => {
                 onPlayLastMessage={handlePlayLastMessage}
                 onStopPlaying={stopPlaying}
                 onStartRecording={handleStartRecording}
-                onStopRecording={handleStopRecording}
+                onStopRecording={stopRecording}
                 hasLastAssistantMessage={!!getLastAssistantMessage()}
               />
             </div>
@@ -419,12 +420,12 @@ const AIChat = () => {
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                     <Bot className="h-9 w-9 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-display font-bold mb-2">How can I help you learn today?</h2>
+                  <h2 className="text-2xl font-display font-bold mb-2">{t('chat.welcome')}</h2>
                   <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
                     Ask coding questions, get step-by-step explanations with examples, check your course progress, or discover real YouTube tutorials.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left">
-                    {starterPrompts.map((prompt) => (
+                    {(user ? starterPrompts : ['What is photosynthesis?', 'Define machine learning']).map((prompt) => (
                       <button
                         key={prompt}
                         onClick={() => sendMessage(prompt)}
@@ -566,13 +567,14 @@ const AIChat = () => {
           </ScrollArea>
 
           <div className="border-t border-border p-4">
+            {!user && <p className="mx-auto mb-2 max-w-3xl text-sm">Guest reference search uses Wikipedia. <Link className="underline" to="/login">Sign in for the AI tutor and saved chats.</Link></p>}
             <div className="max-w-3xl mx-auto flex gap-2">
               <Input
                 ref={inputRef}
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={isRecording ? 'Recording... Click stop to transcribe' : 'Message BeyonDextra AI...'}
+                placeholder={isRecording ? 'Recording... Click stop to transcribe' : t('chat.input')}
                 disabled={isLoading || isRecording}
                 className={`flex-1 h-11 ${isRecording ? 'border-destructive bg-destructive/10' : ''}`}
                 aria-label="Chat message input"

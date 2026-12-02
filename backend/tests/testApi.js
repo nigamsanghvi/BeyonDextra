@@ -99,7 +99,7 @@ async function runTests() {
 
   // Test 7: Courses GET with query parameters
   await test('GET /courses - Query filtering & pagination (200 OK)', async () => {
-    const res = await fetch(`${BASE_URL}/courses?category=Web Development&sort=rating&page=1&limit=5`);
+    const res = await fetch(`${BASE_URL}/courses?category=Web Development&sort=rating&page=1&limit=5`, { headers: { Authorization: `Bearer ${authToken}` } });
     if (res.status !== 200) throw new Error(`Expected status 200, got ${res.status}`);
     const data = await res.json();
     if (typeof data.total !== 'number') throw new Error('Expected total count field');

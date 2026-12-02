@@ -54,6 +54,10 @@ const lessonSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  lesson_notes: {
+    type: String,
+    default: '',
+  },
   transcript: {
     type: String,
     default: '',
@@ -151,7 +155,7 @@ const courseSchema = new mongoose.Schema(
     },
     accessibilityFeatures: {
       type: [String],
-      default: ['Sign Language Videos', 'Audio Descriptions', 'Full Transcripts', 'Keyboard Navigation', 'Screen Reader Ready'],
+      default: ['Keyboard Navigation', 'Screen Reader Ready'],
     },
     modules: [moduleSchema],
   },

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -22,12 +22,15 @@ export default function LoginPage() {
   
   const { login, isAuthenticated, isLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const requested = location.state?.returnTo;
+  const destination = typeof requested === 'string' && /^\/courses(?:[/?]|$)/.test(requested) ? requested : '/dashboard';
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      navigate('/dashboard');
+      navigate(destination, { replace: true });
     }
-  }, [isAuthenticated, isLoading, navigate]);
+  }, [isAuthenticated, isLoading, navigate, destination]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +53,7 @@ export default function LoginPage() {
     setIsSubmitting(false);
 
     if (!error) {
-      navigate('/dashboard');
+      navigate(destination, { replace: true });
     }
   };
 
@@ -146,7 +149,7 @@ export default function LoginPage() {
           
           <p className="text-center mt-8 text-muted-foreground">
             Don't have an account?{' '}
-            <Link to="/register" className="text-primary hover:underline">
+            <Link state={location.state} to="/register" className="text-primary hover:underline">
               Sign up free
             </Link>
           </p>

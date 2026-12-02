@@ -10,15 +10,7 @@ import {
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export function LanguageSelector() {
-  const { currentLanguage, setCurrentLanguage, languages, loading } = useLanguage();
-
-  if (loading) {
-    return (
-      <div className="flex items-center gap-2 px-3 py-2">
-        <Globe className="w-4 h-4 text-muted-foreground animate-pulse" />
-      </div>
-    );
-  }
+  const { currentLanguage, setCurrentLanguage, languages } = useLanguage();
 
   return (
     <Select value={currentLanguage} onValueChange={setCurrentLanguage}>

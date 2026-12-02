@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,7 @@ interface AccessibilityPanelProps {
 }
 
 export function AccessibilityPanel({ onClose }: AccessibilityPanelProps) {
+  const { t } = useLanguage();
   const { settings, updateSetting, resetSettings } = useAccessibility();
 
   const accessibilityOptions = [
@@ -117,9 +119,9 @@ export function AccessibilityPanel({ onClose }: AccessibilityPanelProps) {
                       htmlFor={option.id}
                       className="font-medium cursor-pointer"
                     >
-                      {option.label}
+                      {t('access.' + option.id, option.label)}
                     </label>
-                    <p className="text-sm text-muted-foreground mt-0.5">
+                    <p id={`${option.id}-description`} className="text-sm text-muted-foreground mt-0.5">
                       {option.description}
                     </p>
                   </div>

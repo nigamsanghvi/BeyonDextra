@@ -67,6 +67,9 @@ export default function Admin() {
   const [cCategory, setCCategory] = useState('Web Development');
   const [cLevel, setCLevel] = useState('beginner');
   const [cDuration, setCDuration] = useState('3 weeks');
+  const [lessonVideoUrl, setLessonVideoUrl] = useState('');
+  const [interpreterUrl, setInterpreterUrl] = useState('');
+  const [lessonTranscript, setLessonTranscript] = useState('');
   const [cLessonTitle, setCLessonTitle] = useState('Introduction & Accessibility Overview');
 
   useEffect(() => {
@@ -219,14 +222,15 @@ export default function Admin() {
             lessons: [
               {
                 title: cLessonTitle,
-                type: 'video',
+                type: lessonVideoUrl.trim() ? 'video' : 'text',
                 duration: '10 min',
                 duration_minutes: 10,
-                content_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
-                sign_language_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-                transcript: `Welcome to ${cTitle}. ${cDesc}`,
-                hasTranscript: true,
-                hasSignLanguage: true,
+                content_url: lessonVideoUrl.trim(),
+                sign_language_url: lessonVideoUrl.trim() ? interpreterUrl.trim() : '',
+                transcript: lessonVideoUrl.trim() ? lessonTranscript.trim() : '',
+                lesson_notes: lessonVideoUrl.trim() ? '' : lessonTranscript.trim(),
+                hasTranscript: Boolean(lessonVideoUrl.trim() && lessonTranscript.trim()),
+                hasSignLanguage: Boolean(lessonVideoUrl.trim() && interpreterUrl.trim()),
                 order: 1,
               },
             ],
@@ -839,7 +843,7 @@ export default function Admin() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-card border border-border rounded-2xl max-w-lg w-full p-6 relative"
+              className="bg-card border border-border rounded-2xl max-w-lg w-full p-6 relative max-h-[90dvh] overflow-y-auto"
             >
               <button
                 onClick={() => setCourseModalOpen(false)}
@@ -894,6 +898,21 @@ export default function Admin() {
                 <div>
                   <label className="block text-sm font-medium mb-1">First Lesson Title</label>
                   <Input required value={cLessonTitle} onChange={(e) => setCLessonTitle(e.target.value)} />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1" htmlFor="lesson-video-url">Lesson video URL</label>
+                  <Input id="lesson-video-url" type="url" pattern="https?://.+" value={lessonVideoUrl} onChange={(e) => setLessonVideoUrl(e.target.value)} />
+                </div>
+                {lessonVideoUrl.trim() && (
+                  <div>
+                    <label className="block text-sm font-medium mb-1" htmlFor="interpreter-url">Sign language video URL</label>
+                    <Input id="interpreter-url" type="url" pattern="https?://.+" value={interpreterUrl} onChange={(e) => setInterpreterUrl(e.target.value)} aria-describedby="interpreter-url-help" />
+                    <p id="interpreter-url-help" className="mt-1 text-sm text-muted-foreground">Use a direct video file timed to the lesson from the beginning.</p>
+                  </div>
+                )}
+                <div>
+                  <label className="block text-sm font-medium mb-1" htmlFor="lesson-transcript">{lessonVideoUrl.trim() ? 'Lesson transcript' : 'Lesson notes'}</label>
+                  <Textarea id="lesson-transcript" required={!lessonVideoUrl.trim()} rows={3} value={lessonTranscript} onChange={(e) => setLessonTranscript(e.target.value)} />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
                   <Button type="button" variant="outline" onClick={() => setCourseModalOpen(false)}>

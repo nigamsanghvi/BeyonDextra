@@ -22,6 +22,7 @@ export interface Lesson {
   duration_minutes?: number | null;
   order_index?: number;
   transcript: string | null;
+  lesson_notes?: string;
   hasTranscript?: boolean;
   hasSignLanguage?: boolean;
   hasAudioDescription?: boolean;
@@ -102,6 +103,7 @@ export function useCourseData(courseId: string | undefined) {
             duration_minutes: l.duration_minutes || 10,
             order_index: l.order || lIdx,
             transcript: l.transcript,
+            lesson_notes: l.lesson_notes,
             hasTranscript: l.hasTranscript,
             hasSignLanguage: l.hasSignLanguage,
             hasAudioDescription: l.hasAudioDescription,

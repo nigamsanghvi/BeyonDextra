@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -8,15 +9,16 @@ import { coursesApi, platformApi } from '@/services/api';
 
 export function CoursesSection() {
   const { settings } = useAccessibility();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [featuredCourses, setFeaturedCourses] = useState<any[]>([]);
   const [topicSuggestions, setTopicSuggestions] = useState<string[]>([]);
 
   useEffect(() => {
     coursesApi
-      .getAll({ sort: 'popular', limit: 3 })
+      .getFeatured()
       .then((res) => {
-        if (res.success && Array.isArray(res.data)) {
+        if (res.success && Array.isArray(res.data) && res.data.length) {
           setFeaturedCourses(res.data);
         }
       })
@@ -58,7 +60,7 @@ export function CoursesSection() {
             transition={{ duration: settings.reduceMotion ? 0 : 0.5, delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold"
           >
-            Explore <span className="text-gradient-warm">Inclusive Courses</span>
+            {t('catalog.curriculum')}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -67,7 +69,7 @@ export function CoursesSection() {
             transition={{ duration: settings.reduceMotion ? 0 : 0.5, delay: 0.2 }}
             className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg"
           >
-            Learn with Sign Language PiP, full transcripts, live YouTube playlists, and interactive quizzes.
+            {t('catalog.description')}
           </motion.p>
         </div>
 
@@ -88,9 +90,7 @@ export function CoursesSection() {
                   <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-2.5 py-1 rounded-full">
                     {c.category}
                   </span>
-                  <span className="absolute top-3 right-3 bg-black/80 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <HandMetal className="w-3 h-3 text-secondary" /> ASL PiP
-                  </span>
+
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -102,7 +102,7 @@ export function CoursesSection() {
                   </div>
                   <Button asChild size="sm" className="w-full">
                     <Link to={`/courses/${c._id}`}>
-                      <Play className="w-4 h-4 mr-1" /> Start Course
+                      <Play className="w-4 h-4 mr-1" /> {t('catalog.open')}
                     </Link>
                   </Button>
                 </div>

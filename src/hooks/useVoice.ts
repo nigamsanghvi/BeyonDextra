@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 
 // SpeechRecognition type definitions for standard & webkit implementations
 interface SpeechRecognitionEvent extends Event {
@@ -31,7 +31,7 @@ interface SpeechRecognitionInstance extends EventTarget {
   stop: () => void;
   abort: () => void;
   onresult: ((event: SpeechRecognitionEvent) => void) | null;
-  onerror: ((event: any) => void) | null;
+  onerror: ((event: Event & { error: string }) => void) | null;
   onend: (() => void) | null;
 }
 
@@ -84,93 +84,76 @@ export function useVoice() {
     setIsPlaying(false);
   }, []);
 
-  // 2. Speech-to-Text (STT) using Browser Web Speech Recognition API
-  const startRecording = useCallback(async () => {
-    transcriptAccumulatorRef.current = '';
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
+  const startRecording = useCallback((
+    onTranscript: (text: string) => void,
+    onError: (message: string) => void,
+    continuous = true,
+  ) => {
+    if (recognitionRef.current) return;
+    const browser = window as Window & {
+      SpeechRecognition?: new () => SpeechRecognitionInstance;
+      webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+    };
+    const SpeechRecognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      console.warn('Web Speech Recognition API is not supported in this browser. Please use Chrome/Edge or type your message.');
-      setIsRecording(true);
+      onError('Speech recognition is unavailable in this browser. You can type your message.');
       return;
     }
 
+    const recognition = new SpeechRecognition();
+    transcriptAccumulatorRef.current = '';
+    recognition.continuous = continuous;
+    recognition.interimResults = false;
+    recognition.lang = document.documentElement.lang || 'en-US';
+    let failed = false;
+
+    recognition.onresult = (event) => {
+      transcriptAccumulatorRef.current = Array.from(event.results)
+        .filter((result) => result.isFinal)
+        .map((result) => result[0].transcript)
+        .join(' ');
+    };
+    recognition.onerror = (event) => {
+      failed = true;
+      onError(event.error === 'not-allowed'
+        ? 'Allow microphone access in your browser to use dictation.'
+        : event.error === 'no-speech'
+          ? 'No speech was detected. Try again or type your message.'
+          : 'Speech recognition stopped. Try again or type your message.');
+    };
+    recognition.onend = () => {
+      recognitionRef.current = null;
+      setIsRecording(false);
+      setIsProcessing(false);
+      if (failed) return;
+      const transcript = transcriptAccumulatorRef.current.trim();
+      if (transcript) onTranscript(transcript);
+      else onError('No speech was detected. Try again or type your message.');
+    };
+
     try {
-      // Request microphone permission
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-
-      const recognition: SpeechRecognitionInstance = new SpeechRecognition();
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.lang = 'en-US';
-
-      recognition.onresult = (event: SpeechRecognitionEvent) => {
-        let interim = '';
-        for (let i = 0; i < event.results.length; i++) {
-          const result = event.results[i];
-          if (result.isFinal) {
-            transcriptAccumulatorRef.current += result[0].transcript + ' ';
-          } else {
-            interim += result[0].transcript;
-          }
-        }
-      };
-
-      recognition.onerror = (event: any) => {
-        console.warn('Speech recognition warning:', event.error);
-        if (event.error === 'not-allowed') {
-          setIsRecording(false);
-        }
-      };
-
-      recognition.onend = () => {
-        setIsRecording(false);
-      };
-
       recognition.start();
       recognitionRef.current = recognition;
       setIsRecording(true);
-    } catch (error) {
-      console.error('Error starting speech recognition:', error);
-      setIsRecording(false);
-      throw error;
+    } catch {
+      onError('Could not start dictation. Check microphone access or type your message.');
     }
   }, []);
 
-  const stopRecording = useCallback(async (): Promise<string> => {
+  const stopRecording = useCallback(() => {
+    if (!recognitionRef.current) return;
+    recognitionRef.current.stop();
     setIsProcessing(true);
-
-    return new Promise((resolve) => {
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.stop();
-        } catch {
-          // ignore if already stopped
-        }
-        recognitionRef.current = null;
-      }
-
-      setTimeout(() => {
-        const result = transcriptAccumulatorRef.current.trim();
-        setIsRecording(false);
-        setIsProcessing(false);
-        resolve(result || 'How can I make web applications more accessible for screen reader users?');
-      }, 300);
-    });
   }, []);
 
-  const cancelRecording = useCallback(() => {
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.abort();
-      } catch {
-        // ignore
-      }
-      recognitionRef.current = null;
-    }
-    transcriptAccumulatorRef.current = '';
-    setIsRecording(false);
-    setIsProcessing(false);
+  useEffect(() => () => {
+    const recognition = recognitionRef.current;
+    if (!recognition) return;
+    recognition.onend = null;
+    recognition.onerror = null;
+    recognition.onresult = null;
+    recognitionRef.current = null;
+    recognition.abort();
   }, []);
 
   return {
@@ -181,6 +164,5 @@ export function useVoice() {
     stopPlaying,
     startRecording,
     stopRecording,
-    cancelRecording,
   };
 }

@@ -11,6 +11,15 @@ const sanitizeCourseForStudent = (courseDoc) => {
     c.modules = c.modules.map((mod) => ({
       ...mod,
       lessons: (mod.lessons || []).map((les) => {
+        // Older seeds and imports stored a sample flower video as the interpreter track.
+        if (les.sign_language_url === 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4') {
+          les.sign_language_url = '';
+          les.lesson_notes ||= les.transcript;
+          les.transcript = '';
+        }
+        if (les.content_url === 'https://www.w3schools.com/html/mov_bbb.mp4') les.content_url = '';
+        les.hasSignLanguage = Boolean(les.sign_language_url);
+        les.hasTranscript = Boolean(les.transcript);
         if (!les.quiz) return les;
         return {
           ...les,
@@ -483,10 +492,9 @@ export const importYouTubeCourse = async (req, res, next) => {
       duration: '15 min',
       duration_minutes: 15,
       content_url: `https://www.youtube.com/watch?v=${v.videoId}`,
-      sign_language_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      transcript: v.description || `YouTube video lesson: ${v.title} by ${v.channelTitle || channelTitle || 'YouTube Educator'}.`,
-      hasTranscript: true,
-      hasSignLanguage: true,
+      lesson_notes: v.description || `YouTube video lesson: ${v.title} by ${v.channelTitle || channelTitle || 'YouTube Educator'}.`,
+      hasTranscript: false,
+      hasSignLanguage: false,
       hasAudioDescription: false,
       order: idx + 1,
       resources: [
@@ -536,7 +544,7 @@ export const importYouTubeCourse = async (req, res, next) => {
       category: category || 'YouTube Courses',
       rating: 4.9,
       enrolledCount: 1,
-      accessibilityFeatures: ['YouTube HD Video', 'Sign Language PiP', 'Transcripts', 'Interactive Quizzes'],
+      accessibilityFeatures: ['YouTube Video', 'Lesson Notes', 'Interactive Quizzes'],
       modules: [
         {
           title: 'Module 1: Course Video Lessons',
