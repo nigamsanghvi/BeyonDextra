@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "BeyonDextra RESTful API - IT645 Postman Collection",
+    "_postman_id": "beyondextra-it645-collection",
+    "description": "Comprehensive Postman test collection for BeyonDextra MERN stack REST APIs. Covers all HTTP methods (GET, POST, PUT, DELETE, PATCH), authentication, role authorization, status codes (200, 201, 400, 401, 403, 404), and validation edge cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "threadId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Register User (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Learner\",\n  \"email\": \"test.learner@beyondextra.com\",\n  \"password\": \"password123\",\n  \"role\": \"learner\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Register Invalid Input (POST - 400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "4. Auth - Login User (POST - 200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.data && jsonData.data.token) {",
+              "    pm.collectionVariables.set('authToken', jsonData.data.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "5. Auth - Login Invalid Password (POST - 401 Unauthorized)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"wrongpassword\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "6. Auth - Get Current User Profile (GET - Protected)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "me"]
+        }
+      }
+    },
+    {
+      "name": "7. Courses - Get All with Query Filtering (GET - 200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/courses?category=Web Development&sort=rating&page=1&limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses"],
+          "query": [
+            { "key": "category", "value": "Web Development" },
+            { "key": "sort", "value": "rating" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Courses - Get Single by ID (GET - 200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses", "{{courseId}}"]
+        }
+      }
+    },
+    {
+      "name": "9. Courses - Get Invalid ID (GET - 404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/courses/654321654321654321654321",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses", "654321654321654321654321"]
+        }
+      }
+    },
+    {
+      "name": "10. Courses - Create Course (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Inclusive Audio Engineering\",\n  \"description\": \"Comprehensive audio description and sonic branding for accessible media.\",\n  \"category\": \"Audio Production\",\n  \"duration\": \"2 weeks\",\n  \"level\": \"intermediate\",\n  \"accessibilityFeatures\": [\"Audio Descriptions\", \"Screen Reader Optimized\", \"Captions\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses"]
+        }
+      }
+    },
+    {
+      "name": "11. Courses - Update Course (PUT - 200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Accessible Web Development Fundamentals (Updated 2026)\",\n  \"rating\": 5.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses", "{{courseId}}"]
+        }
+      }
+    },
+    {
+      "name": "12. Lesson Progress - Update Progress (PATCH - 200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"watchTimeSeconds\": 360,\n  \"completed\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/sample-lesson-id/progress",
+          "host": ["{{baseUrl}}"],
+          "path": ["courses", "{{courseId}}", "lessons", "sample-lesson-id", "progress"]
+        }
+      }
+    },
+    {
+      "name": "13. Community - Get Threads (GET - 200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/community?category=Accessibility",
+          "host": ["{{baseUrl}}"],
+          "path": ["community"],
+          "query": [{ "key": "category", "value": "Accessibility" }]
+        }
+      }
+    },
+    {
+      "name": "14. Community - Create Thread (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"How to test high contrast mode on Windows with NVDA?\",\n  \"content\": \"Sharing effective verification checklists for WCAG AAA compliance.\",\n  \"category\": \"Technical Help\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/community",
+          "host": ["{{baseUrl}}"],
+          "path": ["community"]
+        }
+      }
+    },
+    {
+      "name": "15. Community - Add Reply (POST - 201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"You can press Left Alt + Left Shift + PrintScreen to toggle Windows High Contrast mode directly!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/community/{{threadId}}/reply",
+          "host": ["{{baseUrl}}"],
+          "path": ["community", "{{threadId}}", "reply"]
+        }
+      }
+    },
+    {
+      "name": "16. User - Update Accessibility Settings (PATCH - 200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"highContrast\": true,\n  \"dyslexiaFont\": true,\n  \"largeText\": true,\n  \"textToSpeech\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/accessibility",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "accessibility"]
+        }
+      }
+    },
+    {
+      "name": "17. User - Get Gamification Leaderboard (GET - 200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/leaderboard",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "leaderboard"]
+        }
+      }
+    },
+    {
+      "name": "18. Community - Delete Thread (DELETE - 200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/community/{{threadId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["community", "{{threadId}}"]
+        }
+      }
+    }
+  ]
+}

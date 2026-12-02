@@ -1,0 +1,2490 @@
+{
+  "users": [
+    {
+      "_id": "65f000000000000000000001",
+      "name": "Diya Shah",
+      "email": "learner@beyondextra.com",
+      "password": "$2a$10$L7vNBtHSUnhHh2dNI.Riyu/e7WoHj0mIChwpSJv9XjpBY3DbcJ16m",
+      "role": "learner",
+      "status": "active",
+      "avatar": "👩‍🎓",
+      "bio": "Enthusiastic learner exploring accessible web development, Python, and inclusive digital design.",
+      "phone": "+91 98765 43210",
+      "location": "Ahmedabad, India",
+      "xp": 2450,
+      "level": 10,
+      "streak": 7,
+      "twoFactorEnabled": true,
+      "notificationsEnabled": true,
+      "badges": [
+        {
+          "id": "b1",
+          "name": "First Steps",
+          "description": "Complete your first lesson",
+          "icon": "Star",
+          "_id": "6b100af2f5e9218b5b7193ef",
+          "earnedAt": "2026-12-02T12:11:30.495Z"
+        },
+        {
+          "id": "b2",
+          "name": "Quick Learner",
+          "description": "Complete 2+ lessons in a day or earn 500+ XP",
+          "icon": "Zap",
+          "_id": "6b100af2f5e9218b5b7193f0",
+          "earnedAt": "2026-12-02T12:11:30.496Z"
+        },
+        {
+          "id": "b3",
+          "name": "Streak Master",
+          "description": "Maintain a 7-day learning streak",
+          "icon": "Flame",
+          "_id": "6b100af2f5e9218b5b7193f1",
+          "earnedAt": "2026-12-02T12:11:30.496Z"
+        },
+        {
+          "id": "b4",
+          "name": "Course Champion",
+          "description": "Complete a full course",
+          "icon": "Trophy",
+          "_id": "6b100af2f5e9218b5b7193f2",
+          "earnedAt": "2026-12-02T12:11:30.496Z"
+        }
+      ],
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": true,
+        "textToSpeech": true,
+        "speechToText": true,
+        "focusHighlight": true
+      },
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.502Z",
+      "updatedAt": "2026-12-02T12:11:30.502Z",
+      "__v": 0
+    },
+    {
+      "_id": "65f000000000000000000002",
+      "name": "Dr. Sarah Mitchell",
+      "email": "instructor@beyondextra.com",
+      "password": "$2a$10$0FfFdraKrUGDTGoMBjM99u36dXJnuYC8DuF6Eq0WlUGoCyaANWjsC",
+      "role": "instructor",
+      "status": "active",
+      "avatar": "👩‍🏫",
+      "bio": "Accessibility Specialist and Full-Stack Engineering Instructor with 10+ years experience.",
+      "phone": "",
+      "location": "Boston, MA",
+      "xp": 4850,
+      "level": 20,
+      "streak": 14,
+      "twoFactorEnabled": false,
+      "notificationsEnabled": true,
+      "badges": [
+        {
+          "id": "b1",
+          "name": "First Steps",
+          "description": "Complete your first lesson",
+          "icon": "Star",
+          "_id": "6b100af2f5e9218b5b7193f5",
+          "earnedAt": "2026-12-02T12:11:30.579Z"
+        },
+        {
+          "id": "b5",
+          "name": "Community Helper",
+          "description": "Post or reply in the community forum",
+          "icon": "Award",
+          "_id": "6b100af2f5e9218b5b7193f6",
+          "earnedAt": "2026-12-02T12:11:30.579Z"
+        }
+      ],
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": false,
+        "textToSpeech": false,
+        "speechToText": false,
+        "focusHighlight": true
+      },
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.580Z",
+      "updatedAt": "2026-12-02T12:11:30.580Z",
+      "__v": 0
+    },
+    {
+      "_id": "65f000000000000000000003",
+      "name": "Admin User",
+      "email": "admin@beyondextra.com",
+      "password": "$2a$10$N66XBsK/bfte9YF8ZJQmSO.ft8zmGlreYD/5tvIJU7zv3J1kMjS.W",
+      "role": "admin",
+      "status": "active",
+      "avatar": "🛡️",
+      "bio": "BeyonDextra Platform Administrator",
+      "phone": "",
+      "location": "San Francisco, CA",
+      "xp": 6200,
+      "level": 25,
+      "streak": 21,
+      "twoFactorEnabled": true,
+      "notificationsEnabled": true,
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": false,
+        "textToSpeech": false,
+        "speechToText": false,
+        "focusHighlight": true
+      },
+      "badges": [],
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.655Z",
+      "updatedAt": "2026-12-02T12:11:30.655Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193fa",
+      "name": "Marcus Thompson",
+      "email": "marcus@beyondextra.com",
+      "password": "$2a$10$D6Aph.C4r7tBu/axpTHg2uR0xNzlOmayE1xciKmxXAd2qRR7WSWui",
+      "role": "learner",
+      "status": "active",
+      "avatar": "👨‍🦯",
+      "bio": "Screen reader power user and Python automation enthusiast.",
+      "phone": "",
+      "location": "Chicago, IL",
+      "xp": 3120,
+      "level": 13,
+      "streak": 9,
+      "twoFactorEnabled": false,
+      "notificationsEnabled": true,
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": false,
+        "textToSpeech": false,
+        "speechToText": false,
+        "focusHighlight": true
+      },
+      "badges": [],
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.731Z",
+      "updatedAt": "2026-12-02T12:11:30.731Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193fc",
+      "name": "Emily Rodriguez",
+      "email": "emily@beyondextra.com",
+      "password": "$2a$10$KA.jfOge20Kbd0HZgFly6umr8SWQwPo5N3p5cNykX8wmIIwtRZblu",
+      "role": "learner",
+      "status": "active",
+      "avatar": "👩‍💻",
+      "bio": "Advocating for dyslexia-friendly typography and inclusive UX.",
+      "phone": "",
+      "location": "Austin, TX",
+      "xp": 2890,
+      "level": 12,
+      "streak": 5,
+      "twoFactorEnabled": false,
+      "notificationsEnabled": true,
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": false,
+        "textToSpeech": false,
+        "speechToText": false,
+        "focusHighlight": true
+      },
+      "badges": [],
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.796Z",
+      "updatedAt": "2026-12-02T12:11:30.796Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193fe",
+      "name": "Aisha Patel",
+      "email": "aisha@beyondextra.com",
+      "password": "$2a$10$A1LfqxT4RWDt41pB9nZqQuSnzmtgKVgs7w2knPhCJQXReyubcJiLy",
+      "role": "learner",
+      "status": "active",
+      "avatar": "👩‍🎨",
+      "bio": "UI/UX designer focusing on Deaf-accessible visual communication.",
+      "phone": "",
+      "location": "London, UK",
+      "xp": 1940,
+      "level": 8,
+      "streak": 4,
+      "twoFactorEnabled": false,
+      "notificationsEnabled": true,
+      "recentSearches": [],
+      "dailyActivity": {
+        "lessonsCompleted": 0,
+        "quizzesPassed": 0,
+        "communityPosts": 0,
+        "date": "2026-12-02"
+      },
+      "accessibilitySettings": {
+        "highContrast": false,
+        "colorBlindMode": false,
+        "dyslexiaFont": false,
+        "largeText": false,
+        "increasedSpacing": false,
+        "reduceMotion": false,
+        "screenReaderOptimized": false,
+        "textToSpeech": false,
+        "speechToText": false,
+        "focusHighlight": true
+      },
+      "badges": [],
+      "redeemedRewards": [],
+      "watchedYouTubeVideos": [],
+      "createdAt": "2026-12-02T12:11:30.864Z",
+      "updatedAt": "2026-12-02T12:11:30.864Z",
+      "__v": 0
+    }
+  ],
+  "courses": [
+    {
+      "_id": "6b100af2f5e9218b5b719400",
+      "title": "Accessible Web Development Fundamentals",
+      "description": "Master WCAG 2.2 guidelines, ARIA landmarks, keyboard navigation, and semantic HTML for truly inclusive web applications.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Dr. Sarah Mitchell",
+      "thumbnail": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60",
+      "duration": "4 weeks",
+      "duration_hours": 6,
+      "level": "beginner",
+      "category": "Web Development",
+      "rating": 4.9,
+      "enrolledCount": 1420,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Sign Language Videos",
+        "Audio Descriptions",
+        "Full Transcripts",
+        "Screen Reader Optimized",
+        "Keyboard Focus"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Introduction to Web Accessibility",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Understanding Digital Barriers & Universal Design",
+              "type": "video",
+              "duration": "8 min",
+              "duration_minutes": 8,
+              "content_url": "https://www.youtube.com/watch?v=mU6anWqZJcc",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Welcome to Accessible Web Development! In this introductory lesson, we explore why digital accessibility is a fundamental human right. Over 1 billion individuals globally live with some form of disability. Universal design ensures that our digital experiences accommodate everyone seamlessly—from screen reader users and keyboard-only navigators to learners who rely on captions and sign language.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Universal Design & WCAG 2.2 Quick Reference",
+                  "type": "checklist",
+                  "description": "Printable checklist covering Perceivable, Operable, Understandable, and Robust (POUR) principles.",
+                  "content": "POUR Principles Summary:\n1. Perceivable: Text alternatives (alt), captions, adaptable layouts.\n2. Operable: Full keyboard support, no keyboard traps, sufficient time.\n3. Understandable: Readable copy, predictable navigation, input error guidance.\n4. Robust: Clean semantic HTML and valid ARIA roles.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b719403"
+                }
+              ],
+              "quiz": {
+                "title": "Universal Design Knowledge Check",
+                "description": "Verify your grasp of core digital accessibility principles.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What do the four letters in WCAG POUR stand for?",
+                    "options": [
+                      {
+                        "text": "Perceivable, Operable, Understandable, Robust",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719406"
+                      },
+                      {
+                        "text": "Private, Open, Unified, Responsive",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719407"
+                      },
+                      {
+                        "text": "Portable, Optional, Usable, Rapid",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719408"
+                      }
+                    ],
+                    "explanation": "WCAG 2.2 is organized around four foundational principles: Perceivable, Operable, Understandable, and Robust.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719405"
+                  },
+                  {
+                    "question_text": "Why should accessibility be built from the start rather than added later?",
+                    "options": [
+                      {
+                        "text": "It creates cleaner architecture and prevents exclusion for all users",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b71940a"
+                      },
+                      {
+                        "text": "It eliminates the need for CSS",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b71940b"
+                      },
+                      {
+                        "text": "It is only useful for mobile phones",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b71940c"
+                      }
+                    ],
+                    "explanation": "Universal design benefits everyone and avoids costly retrofits.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719409"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b719404"
+              },
+              "_id": "6b100af2f5e9218b5b719402"
+            },
+            {
+              "title": "Semantic HTML & Keyboard Navigation",
+              "type": "video",
+              "duration": "12 min",
+              "duration_minutes": 12,
+              "content_url": "https://www.youtube.com/watch?v=3elGSZSWTbM",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "In this lesson, we break down semantic markup: header, nav, main, section, and footer elements. We demonstrate how screen readers parse document landmarks and how to maintain logical keyboard tab sequences using native button and anchor tags.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 2,
+              "resources": [
+                {
+                  "title": "Semantic HTML5 Landmark Cheatsheet",
+                  "type": "guide",
+                  "description": "Mapping of HTML5 structural elements to ARIA landmark roles.",
+                  "content": "<header> -> banner\n<nav> -> navigation\n<main> -> main\n<aside> -> complementary\n<footer> -> contentinfo\nAlways use <button> for actions and <a> for navigation.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b71940e"
+                }
+              ],
+              "quiz": {
+                "title": "Semantic HTML & Keyboard Quiz",
+                "description": "Check your understanding of HTML landmarks and keyboard navigation.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which HTML tag should be used for a clickable action that submits or toggles state?",
+                    "options": [
+                      {
+                        "text": "<button>",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719411"
+                      },
+                      {
+                        "text": "<div onclick=\"...\">",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719412"
+                      },
+                      {
+                        "text": "<span>",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719413"
+                      }
+                    ],
+                    "explanation": "Native <button> elements work automatically with Tab, Enter, Space, and screen readers.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719410"
+                  },
+                  {
+                    "question_text": "Which landmark wraps the primary unique content of a page?",
+                    "options": [
+                      {
+                        "text": "<main>",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719415"
+                      },
+                      {
+                        "text": "<div>",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719416"
+                      },
+                      {
+                        "text": "<marquee>",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719417"
+                      }
+                    ],
+                    "explanation": "Screen readers provide a shortcut to jump directly to the <main> landmark.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719414"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b71940f"
+              },
+              "_id": "6b100af2f5e9218b5b71940d"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b719401"
+        },
+        {
+          "title": "Module 2: ARIA & Dynamic Interfaces",
+          "order": 2,
+          "lessons": [
+            {
+              "title": "ARIA Roles, States, and Properties",
+              "type": "video",
+              "duration": "15 min",
+              "duration_minutes": 15,
+              "content_url": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "ARIA (Accessible Rich Internet Applications) bridges gaps when native HTML semantics fall short. We cover aria-live regions, aria-expanded, and accessible modal focus management.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "ARIA Live Regions & Focus Patterns",
+                  "type": "code",
+                  "description": "Example snippets for accessible alerts, accordions, and dialogs.",
+                  "content": "<div role=\"status\" aria-live=\"polite\">Saved successfully</div>\n<button aria-expanded=\"false\" aria-controls=\"menu-list\">Menu</button>",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b71941a"
+                }
+              ],
+              "quiz": {
+                "title": "ARIA Mastery Check",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What does aria-live=\"polite\" do?",
+                    "options": [
+                      {
+                        "text": "Announces dynamic updates when the screen reader finishes its current speech",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b71941d"
+                      },
+                      {
+                        "text": "Hides an element from everyone",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b71941e"
+                      },
+                      {
+                        "text": "Changes background contrast automatically",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b71941f"
+                      }
+                    ],
+                    "explanation": "aria-live=\"polite\" announces changes cleanly without cutting off ongoing speech.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b71941c"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b71941b"
+              },
+              "_id": "6b100af2f5e9218b5b719419"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b719418"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.941Z",
+      "updatedAt": "2026-12-02T12:11:30.941Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719420",
+      "title": "Inclusive UX Design Principles",
+      "description": "Learn how to design empathetic, cognitive-friendly, and colorblind-safe interfaces using modern UX heuristics and high-contrast systems.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Dr. Sarah Mitchell",
+      "thumbnail": "https://images.unsplash.com/photo-1581291518655-9523c93269c3?w=800&auto=format&fit=crop&q=60",
+      "duration": "3 weeks",
+      "duration_hours": 4,
+      "level": "intermediate",
+      "category": "UX Design",
+      "rating": 4.8,
+      "enrolledCount": 980,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Dyslexia Friendly Layouts",
+        "High Contrast Mode",
+        "Sign Language Overlay",
+        "Cognitive Breakdowns"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Color, Contrast, and Typography",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Color Blindness and Contrast Ratios",
+              "type": "video",
+              "duration": "10 min",
+              "duration_minutes": 10,
+              "content_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Explore deuteranopia, protanopia, and tritanopia. We discuss WCAG AA (4.5:1) and AAA (7:1) contrast compliance and typography choices like OpenDyslexic for dyslexic learners.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "WCAG Contrast & Colorblind-Safe Palette Guide",
+                  "type": "guide",
+                  "description": "Minimum contrast ratios and pairing icons/labels with color.",
+                  "content": "Normal text AA: 4.5:1 | Large text AA: 3:1 | Normal text AAA: 7:1.\nNever rely on color alone to convey errors or status—always pair with icons or text.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b719423"
+                }
+              ],
+              "quiz": {
+                "title": "Color & Contrast Check",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What is the minimum WCAG AA contrast ratio for normal body text?",
+                    "options": [
+                      {
+                        "text": "4.5:1",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719426"
+                      },
+                      {
+                        "text": "1.5:1",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719427"
+                      },
+                      {
+                        "text": "2.0:1",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719428"
+                      }
+                    ],
+                    "explanation": "WCAG AA requires at least 4.5:1 contrast for normal text and 3:1 for large text.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719425"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b719424"
+              },
+              "_id": "6b100af2f5e9218b5b719422"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b719421"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.942Z",
+      "updatedAt": "2026-12-02T12:11:30.942Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719429",
+      "title": "Python Programming for Inclusive Tech",
+      "description": "Build clean, readable Python applications from scratch with screen-reader-friendly workflows, automation scripts, and structured exercises.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "James Chen",
+      "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+      "duration": "5 weeks",
+      "duration_hours": 8,
+      "level": "beginner",
+      "category": "Python & Programming",
+      "rating": 4.9,
+      "enrolledCount": 1650,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Full Transcripts",
+        "Code Audio Guides",
+        "Sign Language Videos",
+        "Interactive Quizzes"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Python Foundations",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Variables, Types, and Readable Syntax",
+              "type": "video",
+              "duration": "14 min",
+              "duration_minutes": 14,
+              "content_url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Python emphasizes readability. In this lesson we define variables, strings, numbers, and lists while exploring how indentation makes code structure predictable for screen readers and Braille displays.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Python Starter Workbook",
+                  "type": "code",
+                  "description": "Practice snippets for variables, lists, and loops.",
+                  "content": "name = \"Learner\"\nscores = [95, 88, 100]\nprint(f\"Average: {sum(scores)/len(scores)}\")",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b71942c"
+                }
+              ],
+              "quiz": {
+                "title": "Python Syntax Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "How does Python group statements inside a function or loop?",
+                    "options": [
+                      {
+                        "text": "Indentation (whitespace)",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b71942f"
+                      },
+                      {
+                        "text": "Square brackets",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719430"
+                      },
+                      {
+                        "text": "HTML tags",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719431"
+                      }
+                    ],
+                    "explanation": "Python uses indentation to define code blocks cleanly.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b71942e"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b71942d"
+              },
+              "_id": "6b100af2f5e9218b5b71942b"
+            },
+            {
+              "title": "Functions, Loops & Accessible CLI Tools",
+              "type": "video",
+              "duration": "16 min",
+              "duration_minutes": 16,
+              "content_url": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Learn how to write reusable Python functions with clear docstrings and build keyboard-friendly command line tools with clear prompts.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 2,
+              "resources": [
+                {
+                  "title": "Accessible CLI Patterns in Python",
+                  "type": "guide",
+                  "description": "Design tips for screen-reader-friendly terminal output.",
+                  "content": "Avoid ASCII art spinners; provide clear text status lines and explicit prompts.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b719433"
+                }
+              ],
+              "quiz": {
+                "title": "Functions & Loops Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which keyword defines a reusable function in Python?",
+                    "options": [
+                      {
+                        "text": "def",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719436"
+                      },
+                      {
+                        "text": "func",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719437"
+                      },
+                      {
+                        "text": "create",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719438"
+                      }
+                    ],
+                    "explanation": "The \"def\" keyword defines a Python function.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719435"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b719434"
+              },
+              "_id": "6b100af2f5e9218b5b719432"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b71942a"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.942Z",
+      "updatedAt": "2026-12-02T12:11:30.942Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719439",
+      "title": "Data Science & Accessible Visualization",
+      "description": "Analyze datasets with Python and build charts with colorblind-safe palettes, sonification concepts, and screen-reader data tables.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Dr. Sarah Mitchell",
+      "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60",
+      "duration": "4 weeks",
+      "duration_hours": 5,
+      "level": "intermediate",
+      "category": "Data Science",
+      "rating": 4.7,
+      "enrolledCount": 840,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Colorblind Safe Charts",
+        "Full Transcripts",
+        "Tabular Data Alternatives"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Inclusive Data Storytelling",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Accessible Charts, Alt Text & Data Tables",
+              "type": "video",
+              "duration": "11 min",
+              "duration_minutes": 11,
+              "content_url": "https://www.youtube.com/watch?v=ua-CiDNNj30",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Every chart tells a story—but visual charts alone exclude blind and colorblind readers. Learn how to pair visualizations with concise summary alt text, patterns/textures, and clean HTML data tables.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Accessible Chart Checklist",
+                  "type": "checklist",
+                  "description": "Essential checks for colorblind-safe and screen-reader-friendly charts.",
+                  "content": "1. Use Viridis or Okabe-Ito colorblind-safe palettes.\n2. Add direct data labels.\n3. Provide an accompanying summary & accessible table.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b71943c"
+                }
+              ],
+              "quiz": {
+                "title": "Accessible Data Viz Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What should accompany complex visual charts for screen reader users?",
+                    "options": [
+                      {
+                        "text": "A clear text summary and accessible underlying data table",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b71943f"
+                      },
+                      {
+                        "text": "Only a decorative CSS animation",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719440"
+                      },
+                      {
+                        "text": "Removing axis labels",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719441"
+                      }
+                    ],
+                    "explanation": "Providing a takeaway summary plus structured tabular data ensures full comprehension.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b71943e"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b71943d"
+              },
+              "_id": "6b100af2f5e9218b5b71943b"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b71943a"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.943Z",
+      "updatedAt": "2026-12-02T12:11:30.943Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719442",
+      "title": "Assistive Technology & Screen Reader Mastery",
+      "description": "Hands-on mastery of NVDA, VoiceOver, keyboard-first workflows, Braille displays, and voice-driven productivity tools.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Sarah Williams",
+      "thumbnail": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60",
+      "duration": "2 weeks",
+      "duration_hours": 3,
+      "level": "beginner",
+      "category": "Accessibility",
+      "rating": 5,
+      "enrolledCount": 1120,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Audio Descriptions",
+        "Keyboard Shortcuts",
+        "Sign Language Videos",
+        "Screen Reader Ready"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Navigating the Modern Web",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "NVDA & VoiceOver Essential Shortcuts",
+              "type": "video",
+              "duration": "9 min",
+              "duration_minutes": 9,
+              "content_url": "https://www.youtube.com/watch?v=3elGSZSWTbM",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "Master rapid navigation using headings (H), landmarks (D), links (K), and form fields (F) in NVDA and VoiceOver rotor controls.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "NVDA & VoiceOver Shortcut Card",
+                  "type": "guide",
+                  "description": "Quick reference for web navigation keys.",
+                  "content": "NVDA: H = Next Heading | D = Next Landmark | F = Form Field | Insert+F7 = Elements List.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b719445"
+                }
+              ],
+              "quiz": {
+                "title": "Assistive Navigation Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which key commonly jumps to the next heading in browse mode on NVDA/JAWS?",
+                    "options": [
+                      {
+                        "text": "H",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719448"
+                      },
+                      {
+                        "text": "Q",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719449"
+                      },
+                      {
+                        "text": "Z",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b71944a"
+                      }
+                    ],
+                    "explanation": "Pressing H cycles through page headings when using NVDA or JAWS in browse mode.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719447"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b719446"
+              },
+              "_id": "6b100af2f5e9218b5b719444"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b719443"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.943Z",
+      "updatedAt": "2026-12-02T12:11:30.943Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b71944b",
+      "title": "Accessible React & Modern Frontend Architecture",
+      "description": "Build production React apps with accessible dialogs, focus trapping, custom hooks, and automated accessibility testing.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Dr. Sarah Mitchell",
+      "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60",
+      "duration": "4 weeks",
+      "duration_hours": 7,
+      "level": "advanced",
+      "category": "Web Development",
+      "rating": 4.9,
+      "enrolledCount": 730,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Sign Language Videos",
+        "Code Examples",
+        "Full Transcripts",
+        "Interactive Quizzes"
+      ],
+      "modules": [
+        {
+          "title": "Module 1: Accessible Component Patterns",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Focus Management & Accessible Modals in React",
+              "type": "video",
+              "duration": "15 min",
+              "duration_minutes": 15,
+              "content_url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "transcript": "When a modal dialog opens in React, keyboard focus must move inside it, Escape must close it, and focus must return to the trigger button upon closing.",
+              "hasTranscript": true,
+              "hasSignLanguage": true,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "React Modal Focus Hook Example",
+                  "type": "code",
+                  "description": "Reusable pattern for returning focus on modal close.",
+                  "content": "Use Radix Dialog or track triggerRef.current.focus() in a cleanup effect.",
+                  "url": "",
+                  "_id": "6b100af2f5e9218b5b71944e"
+                }
+              ],
+              "quiz": {
+                "title": "React Accessibility Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Where should keyboard focus go immediately after closing an accessible modal dialog?",
+                    "options": [
+                      {
+                        "text": "Back to the button or element that opened the modal",
+                        "is_correct": true,
+                        "_id": "6b100af2f5e9218b5b719451"
+                      },
+                      {
+                        "text": "Nowhere (blurred)",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719452"
+                      },
+                      {
+                        "text": "To the browser address bar",
+                        "is_correct": false,
+                        "_id": "6b100af2f5e9218b5b719453"
+                      }
+                    ],
+                    "explanation": "Returning focus to the trigger preserves the user’s place on the page.",
+                    "points": 1,
+                    "_id": "6b100af2f5e9218b5b719450"
+                  }
+                ],
+                "_id": "6b100af2f5e9218b5b71944f"
+              },
+              "_id": "6b100af2f5e9218b5b71944d"
+            }
+          ],
+          "_id": "6b100af2f5e9218b5b71944c"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.943Z",
+      "updatedAt": "2026-12-02T12:11:30.943Z"
+    }
+  ],
+  "badgedefinitions": [
+    {
+      "_id": "6b100af2f5e9218b5b7193dd",
+      "badgeId": "b1",
+      "name": "First Steps",
+      "description": "Complete your first lesson",
+      "icon": "Star",
+      "order": 1,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193de",
+      "badgeId": "b2",
+      "name": "Quick Learner",
+      "description": "Complete 2+ lessons in a day or earn 500+ XP",
+      "icon": "Zap",
+      "order": 2,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193df",
+      "badgeId": "b3",
+      "name": "Streak Master",
+      "description": "Maintain a 7-day learning streak",
+      "icon": "Flame",
+      "order": 3,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e0",
+      "badgeId": "b4",
+      "name": "Course Champion",
+      "description": "Complete a full course",
+      "icon": "Trophy",
+      "order": 4,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e1",
+      "badgeId": "b5",
+      "name": "Community Helper",
+      "description": "Post or reply in the community forum",
+      "icon": "Award",
+      "order": 5,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e2",
+      "badgeId": "b6",
+      "name": "Quiz Perfectionist",
+      "description": "Score 100% on a lesson quiz",
+      "icon": "Target",
+      "order": 6,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    }
+  ],
+  "knowledgearticles": [
+    {
+      "_id": "6b100af2f5e9218b5b7193c8",
+      "title": "WCAG 2.2 POUR Principles & Contrast Ratios",
+      "slug": "wcag-pour-contrast",
+      "category": "Accessibility",
+      "tags": [
+        "wcag",
+        "pour",
+        "contrast",
+        "color",
+        "accessibility",
+        "aaa",
+        "aa"
+      ],
+      "summary": "Complete guide to Perceivable, Operable, Understandable, Robust design and WCAG contrast targets.",
+      "content": "WCAG 2.2 rests on four pillars (POUR):\n1. Perceivable: Provide alt text for images, verbatim transcripts, captions, and at least 4.5:1 contrast for normal body text (3:1 for large text, 7:1 for AAA).\n2. Operable: Support full keyboard Tab/Shift+Tab/Enter/Esc navigation with visible focus indicators and zero keyboard traps.\n3. Understandable: Use clear copy, consistent menus, and explicit form validation messages linked via aria-describedby.\n4. Robust: Write valid semantic HTML5 (<header>, <nav>, <main>, <button>) so assistive technologies parse interfaces reliably.",
+      "codeExample": "/* Accessible focus indicator */\nbutton:focus-visible {\n  outline: 3px solid #0ea5e9;\n  outline-offset: 2px;\n}",
+      "relatedRoute": "/wcag",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193c9",
+      "title": "Screen Reader Shortcuts (NVDA, JAWS & VoiceOver)",
+      "slug": "screen-reader-shortcuts",
+      "category": "Assistive Technology",
+      "tags": [
+        "screen reader",
+        "nvda",
+        "jaws",
+        "voiceover",
+        "shortcuts",
+        "blind",
+        "keyboard",
+        "aria"
+      ],
+      "summary": "Essential browse-mode keyboard shortcuts and developer rules for screen reader compatibility.",
+      "content": "Screen reader power users navigate pages structurally rather than visually:\n• NVDA / JAWS Browse Mode: H = Next Heading, Shift+H = Previous Heading, D = Next Landmark, F = Next Form Field, K = Next Link, Insert+F7 = Elements List.\n• VS Code Accessibility: Press Alt+F1 for Accessibility Help and enable Screen Reader Mode for audio breakpoint/error cues.\n• macOS VoiceOver: Cmd+F5 toggles VoiceOver; Ctrl+Option+U opens the Web Rotor for headings, landmarks, and links.",
+      "codeExample": "<main aria-label=\"Course Content\">\n  <div role=\"status\" aria-live=\"polite\">Lesson progress saved!</div>\n</main>",
+      "relatedRoute": "/assistive-tech",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193ca",
+      "title": "Accessible Modals, Focus Trapping & ARIA in React",
+      "slug": "accessible-react-modals",
+      "category": "Web Development",
+      "tags": [
+        "react",
+        "modal",
+        "dialog",
+        "focus",
+        "aria",
+        "accessibility",
+        "components",
+        "javascript"
+      ],
+      "summary": "How to manage keyboard focus, Escape closing, and ARIA attributes when building React modals.",
+      "content": "When an accessible React modal opens:\n1. Move keyboard focus inside the dialog (usually the heading or first interactive input).\n2. Trap Tab cycling inside the modal while it is open and mark background content inert/aria-hidden.\n3. Close cleanly when pressing the Escape key.\n4. Return keyboard focus back to the exact trigger button that opened the modal when it closes.\n5. Label the dialog with role=\"dialog\", aria-modal=\"true\", and aria-labelledby.",
+      "codeExample": "useEffect(() => {\n  const onKeyDown = (e: KeyboardEvent) => {\n    if (e.key === \"Escape\") onClose();\n  };\n  window.addEventListener(\"keydown\", onKeyDown);\n  return () => window.removeEventListener(\"keydown\", onKeyDown);\n}, [onClose]);",
+      "relatedRoute": "/courses",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193cb",
+      "title": "Accessible Forms & Error Announcements in React",
+      "slug": "accessible-react-forms",
+      "category": "Web Development",
+      "tags": [
+        "form",
+        "validation",
+        "aria-describedby",
+        "aria-invalid",
+        "react",
+        "label",
+        "input"
+      ],
+      "summary": "Connecting labels, validation errors, and live announcements cleanly in React forms.",
+      "content": "Every input needs an explicit <label htmlFor=\"...\">. On validation failure, set aria-invalid=\"true\" on the input, render the error message with a stable id (e.g. id=\"email-error\"), and connect it using aria-describedby=\"email-error\". Wrap summary alerts in role=\"alert\" or aria-live=\"polite\" so screen readers announce errors immediately.",
+      "codeExample": "<label htmlFor=\"email\">Email</label>\n<input id=\"email\" aria-invalid={!!err} aria-describedby={err ? \"email-error\" : undefined} />\n{err && <p id=\"email-error\" role=\"alert\">{err}</p>}",
+      "relatedRoute": "/community",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193cc",
+      "title": "Python Foundations: Clean Syntax, Functions & Data Structures",
+      "slug": "python-foundations",
+      "category": "Python & Programming",
+      "tags": [
+        "python",
+        "function",
+        "def",
+        "list",
+        "dictionary",
+        "loop",
+        "indentation",
+        "coding"
+      ],
+      "summary": "Core Python building blocks designed for high readability with screen readers and Braille displays.",
+      "content": "Python uses consistent 4-space indentation instead of curly braces to define code blocks, making logic straightforward to follow audibly:\n• Variables store values dynamically (xp = 250).\n• Lists ([10, 20, 30]) store ordered, mutable sequences.\n• Dictionaries ({\"role\": \"learner\", \"xp\": 250}) store key-value pairs for O(1) lookup.\n• Functions use \"def greet(name):\" with clear docstrings and explicit return values.",
+      "codeExample": "def calculate_average(scores: list[int]) -> float:\n    \"\"\"Return average quiz score.\"\"\"\n    return sum(scores) / len(scores) if scores else 0.0",
+      "relatedRoute": "/courses",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193cd",
+      "title": "Sign Language PiP, Transcripts & Audio Accessibility on BeyonDextra",
+      "slug": "sign-language-pip-guide",
+      "category": "Platform Guide",
+      "tags": [
+        "sign language",
+        "asl",
+        "pip",
+        "transcript",
+        "captions",
+        "deaf",
+        "video",
+        "tts",
+        "speech"
+      ],
+      "summary": "How to use BeyonDextra Sign Language Picture-in-Picture, transcripts, TTS, and voice commands.",
+      "content": "Inside any BeyonDextra Lesson Player:\n• Toggle the Sign Language PiP button in the video controls to show a synchronized Sign Language interpreter video track alongside the main lesson.\n• Adjust playback speed (0.5x to 2x) — both the main video and sign language video stay synchronized.\n• Open the Transcript tab below the video and click \"Listen\" to read the transcript aloud via Web Speech API Text-to-Speech.\n• Open the Resources tab to read or download lesson study guides and checklists.",
+      "codeExample": "",
+      "relatedRoute": "/features",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193ce",
+      "title": "Dyslexia-Friendly Typography, High Contrast & Cognitive Support",
+      "slug": "dyslexia-contrast-settings",
+      "category": "Platform Guide",
+      "tags": [
+        "dyslexia",
+        "opendyslexic",
+        "font",
+        "high contrast",
+        "colorblind",
+        "large text",
+        "spacing",
+        "motion",
+        "adhd"
+      ],
+      "summary": "How BeyonDextra visual, reading, and cognitive accessibility presets work and sync to MongoDB.",
+      "content": "Open the Accessibility Panel from the top header (or Settings / Profile → Accessibility) to customize:\n• High Contrast Mode & Colorblind-Friendly mode for visual clarity.\n• Dyslexia-Friendly Font (OpenDyslexic), Large Text scaling, and Increased Letter/Word Spacing.\n• Reduce Motion to disable distracting animations.\n• Focus Highlight for clear keyboard outlines.\nWhen signed in, every toggle automatically saves to your MongoDB user profile via PATCH /api/users/accessibility.",
+      "codeExample": "",
+      "relatedRoute": "/settings",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193cf",
+      "title": "Accessible Data Visualization & Colorblind-Safe Charts",
+      "slug": "accessible-data-viz",
+      "category": "Data Science",
+      "tags": [
+        "data science",
+        "chart",
+        "visualization",
+        "colorblind",
+        "table",
+        "alt text",
+        "analytics"
+      ],
+      "summary": "Designing charts and dashboards everyone can interpret regardless of vision.",
+      "content": "Never rely solely on color to distinguish chart series:\n1. Use colorblind-safe palettes (Okabe-Ito or Viridis) paired with direct labels, patterns, or markers.\n2. Provide a concise text takeaway summarizing the key trend.\n3. Include an accessible HTML data table or CSV download alongside visual charts so screen reader users can inspect exact numbers.",
+      "codeExample": "",
+      "relatedRoute": "/courses",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    }
+  ],
+  "communitythreads": [
+    {
+      "_id": "6b100af2f5e9218b5b71945d",
+      "title": "Tips for using screen readers with code editors?",
+      "content": "I am transitioning to full-time web development using NVDA and VS Code. Does anyone have keyboard shortcut sheets or plugin recommendations that speed up debugging?",
+      "author": "65f000000000000000000001",
+      "authorName": "Diya Shah",
+      "authorAvatar": "👩‍🎓",
+      "category": "Accessibility",
+      "replies": [
+        {
+          "author": "65f000000000000000000002",
+          "authorName": "Dr. Sarah Mitchell",
+          "authorAvatar": "👩‍🏫",
+          "content": "Great question, Diya! Enable VS Code Screen Reader Mode (Alt+F1) and turn on audio cues for breakpoint hits and syntax errors.",
+          "createdAt": "2026-12-02T10:11:30.963Z",
+          "_id": "6b100af2f5e9218b5b71945e"
+        },
+        {
+          "author": "6b100af2f5e9218b5b7193fa",
+          "authorName": "Marcus Thompson",
+          "authorAvatar": "👨‍🦯",
+          "content": "Also try Ctrl+Shift+O to jump directly between symbols/functions—it saves so much time!",
+          "createdAt": "2026-12-02T11:11:30.963Z",
+          "_id": "6b100af2f5e9218b5b71945f"
+        }
+      ],
+      "views": 156,
+      "isPinned": true,
+      "isSolved": true,
+      "likes": [
+        "65f000000000000000000002",
+        "6b100af2f5e9218b5b7193fa",
+        "6b100af2f5e9218b5b7193fc"
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.965Z",
+      "updatedAt": "2026-12-02T12:11:30.965Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719460",
+      "title": "Study Group: Accessible React Components with ARIA",
+      "content": "Looking for 3-4 peers to practice building accessible modals, tabs, and carousels from scratch following WCAG 2.2 AA guidelines.",
+      "author": "65f000000000000000000002",
+      "authorName": "Dr. Sarah Mitchell",
+      "authorAvatar": "👩‍🏫",
+      "category": "Study Groups",
+      "replies": [
+        {
+          "author": "6b100af2f5e9218b5b7193fc",
+          "authorName": "Emily Rodriguez",
+          "authorAvatar": "👩‍💻",
+          "content": "Count me in! I would love to pair on accessible form validation.",
+          "createdAt": "2026-12-02T10:41:30.964Z",
+          "_id": "6b100af2f5e9218b5b719461"
+        }
+      ],
+      "views": 89,
+      "isPinned": false,
+      "isSolved": false,
+      "likes": [
+        "65f000000000000000000001",
+        "6b100af2f5e9218b5b7193fe"
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.965Z",
+      "updatedAt": "2026-12-02T12:11:30.965Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719462",
+      "title": "How to implement accessible form error announcements in React?",
+      "content": "What is the cleanest way to connect error messages to inputs using aria-describedby and aria-invalid?",
+      "author": "6b100af2f5e9218b5b7193fc",
+      "authorName": "Emily Rodriguez",
+      "authorAvatar": "👩‍💻",
+      "category": "Technical Help",
+      "replies": [
+        {
+          "author": "65f000000000000000000002",
+          "authorName": "Dr. Sarah Mitchell",
+          "authorAvatar": "👩‍🏫",
+          "content": "Set aria-invalid={Boolean(error)} on the <input>, give the error <p> a stable id, and reference it via aria-describedby.",
+          "createdAt": "2026-12-02T07:11:30.964Z",
+          "_id": "6b100af2f5e9218b5b719463"
+        }
+      ],
+      "views": 124,
+      "isPinned": false,
+      "isSolved": true,
+      "likes": [
+        "65f000000000000000000001"
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.965Z",
+      "updatedAt": "2026-12-02T12:11:30.965Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719464",
+      "title": "Transitioning into an Accessibility Engineer career",
+      "content": "For anyone preparing for CPACC or WAS certifications, what portfolio projects stood out most to hiring teams?",
+      "author": "6b100af2f5e9218b5b7193fe",
+      "authorName": "Aisha Patel",
+      "authorAvatar": "👩‍🎨",
+      "category": "Career Advice",
+      "replies": [],
+      "views": 74,
+      "isPinned": false,
+      "isSolved": false,
+      "likes": [
+        "6b100af2f5e9218b5b7193fa"
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.965Z",
+      "updatedAt": "2026-12-02T12:11:30.965Z"
+    }
+  ],
+  "rewarditems": [
+    {
+      "_id": "6b100af2f5e9218b5b7193e3",
+      "rewardId": "r1",
+      "name": "Premium Course Access",
+      "description": "Unlock exclusive accessibility masterclasses",
+      "cost": 5000,
+      "icon": "Gift",
+      "order": 1,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e4",
+      "rewardId": "r2",
+      "name": "Custom Profile Badge",
+      "description": "Display a golden champion flair on your profile",
+      "cost": 2000,
+      "icon": "Medal",
+      "order": 2,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e5",
+      "rewardId": "r3",
+      "name": "Certificate Frame",
+      "description": "Special embossed border on earned certificates",
+      "cost": 3000,
+      "icon": "Award",
+      "order": 3,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193e6",
+      "rewardId": "r4",
+      "name": "Theme Pack Unlock",
+      "description": "Extra high-contrast & warm reading themes",
+      "cost": 1500,
+      "icon": "Star",
+      "order": 4,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.395Z",
+      "updatedAt": "2026-12-02T12:11:30.395Z"
+    }
+  ],
+  "platformsettings": [
+    {
+      "_id": "6b100af2f5e9218b5b71946d",
+      "key": "global",
+      "requireAdmin2FA": true,
+      "sessionTimeoutMinutes": 30,
+      "emailNotifications": true,
+      "weeklyReports": true,
+      "allowPublicRegistration": true,
+      "createdAt": "2026-12-02T12:11:30.971Z",
+      "updatedAt": "2026-12-02T12:11:30.971Z",
+      "__v": 0
+    }
+  ],
+  "sitecontents": [
+    {
+      "_id": "6b100af2f5e9218b5b7193d0",
+      "key": "about",
+      "badge": "About Us",
+      "title": "Education That Includes Everyone",
+      "subtitle": "BeyonDextra was born from a simple belief: everyone deserves access to world-class education, regardless of their abilities or learning differences.",
+      "data": {
+        "missionParagraph1": "To transform online education by creating the most accessible, inclusive, and empowering learning platform in the world. We believe that disability is not inability—it's simply a different way of learning.",
+        "missionParagraph2": "Every design decision, every feature, and every piece of content is created with accessibility as the foundation, not an afterthought.",
+        "values": [
+          {
+            "icon": "Heart",
+            "title": "Empathy First",
+            "description": "We design every feature with deep understanding of diverse learning needs."
+          },
+          {
+            "icon": "Users",
+            "title": "Inclusive Community",
+            "description": "Everyone belongs here, regardless of ability, background, or learning style."
+          },
+          {
+            "icon": "Globe",
+            "title": "Universal Access",
+            "description": "Education should have no barriers—geographic, physical, or cognitive."
+          },
+          {
+            "icon": "Award",
+            "title": "Excellence",
+            "description": "We maintain the highest standards in both content quality and accessibility."
+          }
+        ],
+        "team": [
+          {
+            "name": "Dr. Maya Patel",
+            "role": "CEO & Founder",
+            "avatar": "👩‍⚕️",
+            "bio": "Former accessibility researcher at MIT"
+          },
+          {
+            "name": "James Chen",
+            "role": "CTO",
+            "avatar": "👨‍💻",
+            "bio": "Built accessible systems at Google"
+          },
+          {
+            "name": "Sarah Williams",
+            "role": "Head of Accessibility",
+            "avatar": "👩‍🦯",
+            "bio": "Blind accessibility advocate & engineer"
+          },
+          {
+            "name": "Marcus Johnson",
+            "role": "Head of Content",
+            "avatar": "👨‍🏫",
+            "bio": "Special education expert, 15+ years"
+          }
+        ],
+        "milestones": [
+          {
+            "year": "2020",
+            "event": "BeyonDextra founded with a mission to democratize accessible education"
+          },
+          {
+            "year": "2022",
+            "event": "Launched synchronized Sign Language PiP and OpenDyslexic reading modes"
+          },
+          {
+            "year": "2024",
+            "event": "Achieved WCAG 2.2 AAA compliance across core learning journeys"
+          },
+          {
+            "year": "2026",
+            "event": "Full MERN architecture with MongoDB-grounded AI Tutor and live gamification"
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d1",
+      "key": "features",
+      "badge": "Features",
+      "title": "Built for Accessibility",
+      "subtitle": "Every feature is designed with inclusivity at its core. Explore our comprehensive accessibility tools and platform capabilities.",
+      "data": {
+        "accessibilityFeatures": [
+          {
+            "category": "Visual Accessibility",
+            "icon": "Eye",
+            "features": [
+              "High contrast mode with persistent MongoDB sync",
+              "Screen reader optimization (NVDA, JAWS, VoiceOver)",
+              "Adjustable text sizes and increased letter spacing",
+              "Focus indicators for keyboard navigation",
+              "Color blind friendly palettes"
+            ]
+          },
+          {
+            "category": "Hearing Support",
+            "icon": "Ear",
+            "features": [
+              "Synchronized Sign Language PiP video overlay",
+              "Full verbatim transcripts with Text-to-Speech",
+              "Downloadable study guides & checklists",
+              "Adjustable playback speed (0.5x - 2x)"
+            ]
+          },
+          {
+            "category": "Cognitive Support",
+            "icon": "Brain",
+            "features": [
+              "OpenDyslexic typography toggle",
+              "Reduce Motion mode for vestibular comfort",
+              "Progress indicators and short modular lessons",
+              "AI Study Tutor with grounded step-by-step explanations"
+            ]
+          },
+          {
+            "category": "Motor Accessibility",
+            "icon": "Hand",
+            "features": [
+              "Full keyboard navigation & skip links",
+              "Voice input (Speech-to-Text) in AI Chat",
+              "Generous interactive click targets",
+              "Predictable, consistent layout landmarks"
+            ]
+          }
+        ],
+        "platformFeatures": [
+          {
+            "icon": "Video",
+            "title": "Adaptive Video Player",
+            "description": "Customizable playback with synchronized sign language PiP and speed controls."
+          },
+          {
+            "icon": "FileText",
+            "title": "Multi-Format Content",
+            "description": "Every lesson includes video, verbatim transcripts, downloadable resources, and quizzes."
+          },
+          {
+            "icon": "BookOpen",
+            "title": "MongoDB-Grounded AI Tutor",
+            "description": "Ask questions and get accurate answers directly from live courses, guides, and your progress."
+          },
+          {
+            "icon": "MessageSquare",
+            "title": "Accessible Community",
+            "description": "Peer-to-peer forum with upvotes, solved answers, and XP rewards."
+          },
+          {
+            "icon": "Award",
+            "title": "Gamification & Certificates",
+            "description": "Earn XP, unlock badges, climb the leaderboard, and download verified certificates."
+          },
+          {
+            "icon": "Shield",
+            "title": "Persistent Preferences",
+            "description": "Your accessibility profile follows you automatically across devices."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d2",
+      "key": "page:pricing",
+      "badge": "Pricing",
+      "title": "Accessible Education for Everyone",
+      "subtitle": "All core courses, accessibility tools, AI tutoring, and community features are free for learners.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Free Learner Access ($0)",
+            "body": "Every individual learner receives unlimited access to inclusive courses, Sign Language PiP, transcripts, and quizzes.",
+            "bullets": [
+              "Full access to all platform courses and YouTube playlist quizzes",
+              "Complete WCAG 2.2 accessibility customization suite",
+              "MongoDB-grounded AI Study Tutor with voice input and Text-to-Speech",
+              "Verified completion certificates & gamified XP rewards"
+            ]
+          },
+          {
+            "heading": "Institutional & University Partnerships",
+            "body": "Deploying BeyonDextra for a campus or accessibility center? Reach out via our Contact page for custom cohorts and instructor tools."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d3",
+      "key": "page:careers",
+      "badge": "Careers",
+      "title": "Build the Future of Inclusive Learning",
+      "subtitle": "Join engineers, educators, and accessibility advocates creating barrier-free education.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Open Roles",
+            "body": "We welcome applicants with lived experience of disability and assistive technologies.",
+            "bullets": [
+              "Senior Accessibility Frontend Engineer (Remote)",
+              "Curriculum Designer — Inclusive Tech & Sign Language Media",
+              "AI & Speech Accessibility Specialist"
+            ]
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d4",
+      "key": "page:blog",
+      "badge": "Blog",
+      "title": "Insights on Universal Design & EdTech",
+      "subtitle": "Guides, engineering deep dives, and stories from our global learner community.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Designing Video Players with Synchronized Sign Language PiP",
+            "body": "How dual-stream synchronization ensures Deaf and hard-of-hearing learners never miss visual nuance while reading captions."
+          },
+          {
+            "heading": "WCAG 2.2 AAA Contrast & Cognitive Load Reduction",
+            "body": "Practical techniques for pairing OpenDyslexic typography, generous line spacing, and reduced-motion presets."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d5",
+      "key": "page:contact",
+      "badge": "Contact Us",
+      "title": "Get in Touch With Our Team",
+      "subtitle": "Have a question, partnership idea, or feedback? Send us a message and our team will respond shortly.",
+      "data": {
+        "sections": [],
+        "showForm": "contact"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d6",
+      "key": "page:accessibility",
+      "badge": "Accessibility Statement",
+      "title": "Our Commitment to Universal Access",
+      "subtitle": "BeyonDextra is built from the ground up to conform with WCAG 2.2 Level AA and AAA guidelines.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Platform Accessibility Standards",
+            "body": "We continuously test with keyboard-only navigation, NVDA, JAWS, VoiceOver, and automated contrast auditors.",
+            "bullets": [
+              "High-Contrast and Colorblind-Friendly visual modes",
+              "OpenDyslexic typography, Large Text scaling, and Increased Spacing",
+              "Synchronized Sign Language PiP and verbatim transcripts",
+              "Full keyboard navigation with visible focus indicators"
+            ]
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d7",
+      "key": "page:wcag",
+      "badge": "WCAG 2.2 Compliance",
+      "title": "How BeyonDextra Implements WCAG 2.2",
+      "subtitle": "A transparent breakdown of Perceivable, Operable, Understandable, and Robust safeguards.",
+      "data": {
+        "sections": [
+          {
+            "heading": "POUR Engineering Checklist",
+            "body": "Every component and page is engineered around the four pillars of WCAG 2.2.",
+            "bullets": [
+              "Perceivable: Alt text, transcripts, captions, Sign Language video tracks, and 7:1 high-contrast mode.",
+              "Operable: Skip-to-content link, logical Tab order, Escape-to-close dialogs, and Reduce Motion.",
+              "Understandable: Consistent navigation, clear error descriptions, and plain-language quizzes.",
+              "Robust: Semantic HTML landmarks and ARIA live regions."
+            ]
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d8",
+      "key": "page:assistive-tech",
+      "badge": "Assistive Tech Support",
+      "title": "Compatible Screen Readers, Braille & Voice Tools",
+      "subtitle": "Recommended configurations for the smoothest learning experience on BeyonDextra.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Tested Assistive Technologies",
+            "body": "BeyonDextra works seamlessly across desktop and mobile assistive ecosystems.",
+            "bullets": [
+              "Screen Readers: NVDA (Windows), JAWS, VoiceOver (macOS/iOS), TalkBack (Android)",
+              "Voice & Dictation: Built-in Web Speech API STT/TTS in AI Chat and Transcript reader",
+              "Motor Support: Full keyboard navigation and switch-friendly click targets"
+            ]
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193d9",
+      "key": "page:accommodations",
+      "badge": "Request Accommodation",
+      "title": "Need a Custom Learning Accommodation?",
+      "subtitle": "Tell us what format, assistive support, or caption/Braille resource will help you succeed.",
+      "data": {
+        "sections": [],
+        "showForm": "accommodation"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193da",
+      "key": "page:privacy",
+      "badge": "Legal",
+      "title": "Privacy Policy",
+      "subtitle": "Your learning data and accessibility preferences belong solely to you.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Data Protection & Preferences",
+            "body": "We store only the account details, course progress, and accessibility preferences needed to personalize your learning experience. Accessibility settings are never sold or shared with third-party advertisers."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193db",
+      "key": "page:terms",
+      "badge": "Legal",
+      "title": "Terms of Service",
+      "subtitle": "Clear, plain-language terms for learners, instructors, and community members.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Respectful & Inclusive Community",
+            "body": "All participants agree to foster a supportive, harassment-free, and accessible learning environment across discussions and live events."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193dc",
+      "key": "page:cookies",
+      "badge": "Legal",
+      "title": "Cookie & Local Storage Policy",
+      "subtitle": "How BeyonDextra remembers your accessibility settings and authentication state.",
+      "data": {
+        "sections": [
+          {
+            "heading": "Essential Storage Only",
+            "body": "We use local storage solely to persist your preferred language, accessibility mode toggles, and authentication token so your preferred reading layout loads immediately on every visit."
+          }
+        ]
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.394Z",
+      "updatedAt": "2026-12-02T12:11:30.394Z"
+    }
+  ],
+  "playlists": [
+    {
+      "_id": "6b100af2f5e9218b5b7193b2",
+      "playlistId": "pl-web-1",
+      "tags": [
+        "web",
+        "html",
+        "css",
+        "frontend",
+        "accessibility",
+        "wcag"
+      ],
+      "title": "Accessible Web Development (HTML, CSS, ARIA & WCAG)",
+      "description": "Learn semantic HTML5, accessible ARIA attributes, keyboard navigation, and responsive CSS Grid/Flexbox.",
+      "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "SuperSimpleDev & Web Dev Simplified",
+      "videoCount": 2,
+      "videos": [
+        {
+          "videoId": "mU6anWqZJcc",
+          "title": "Learn HTML5 and CSS3 From Scratch - Full Course",
+          "description": "A complete guide to semantic markup, flexbox, grid, and accessible color schemes.",
+          "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193b3"
+        },
+        {
+          "videoId": "3elGSZSWTbM",
+          "title": "Web Accessibility & ARIA Landmarks Explained",
+          "description": "Building screen-reader friendly navigation, forms, and interactive modals.",
+          "thumbnail": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60",
+          "position": 2,
+          "channelTitle": "Kevin Powell",
+          "_id": "6b100af2f5e9218b5b7193b4"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.389Z",
+      "updatedAt": "2026-12-02T12:11:30.389Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193b5",
+      "playlistId": "pl-react-1",
+      "tags": [
+        "react",
+        "javascript",
+        "js",
+        "typescript",
+        "web",
+        "frontend"
+      ],
+      "title": "React JS & Modern JavaScript Complete Path",
+      "description": "Master React hooks, state management, component architecture, and accessible UI patterns.",
+      "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "freeCodeCamp.org",
+      "videoCount": 2,
+      "videos": [
+        {
+          "videoId": "bMknfKXIFA8",
+          "title": "React Course - Beginner Tutorial for React JavaScript Library",
+          "description": "Learn React components, props, hooks, and accessible forms step-by-step.",
+          "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193b6"
+        },
+        {
+          "videoId": "PkZNo7MFNFg",
+          "title": "Learn JavaScript - Full Course for Beginners",
+          "description": "JavaScript essentials including variables, arrays, objects, and async patterns.",
+          "thumbnail": "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=800&auto=format&fit=crop&q=60",
+          "position": 2,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193b7"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.389Z",
+      "updatedAt": "2026-12-02T12:11:30.389Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193b8",
+      "playlistId": "pl-python-1",
+      "tags": [
+        "python",
+        "programming",
+        "coding",
+        "automation",
+        "algorithms"
+      ],
+      "title": "Python for Beginners - Full Course with Practical Projects",
+      "description": "Comprehensive introduction to Python programming with step-by-step code walkthroughs and captions.",
+      "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "freeCodeCamp.org",
+      "videoCount": 3,
+      "videos": [
+        {
+          "videoId": "rfscVS0vtbw",
+          "title": "Learn Python - Full Course for Beginners",
+          "description": "Learn Python programming covering variables, loops, functions, and OOP.",
+          "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193b9"
+        },
+        {
+          "videoId": "_uQrJ0TkZlc",
+          "title": "Python Tutorial for Beginners - Programming with Mosh",
+          "description": "Deep dive into Python fundamentals with closed captions and clear examples.",
+          "thumbnail": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&auto=format&fit=crop&q=60",
+          "position": 2,
+          "channelTitle": "Programming with Mosh",
+          "_id": "6b100af2f5e9218b5b7193ba"
+        },
+        {
+          "videoId": "kqtD5dpn9C8",
+          "title": "Python for Beginners - Learn Python in 1 Hour",
+          "description": "Fast, clear introduction to Python syntax and problem solving.",
+          "thumbnail": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=60",
+          "position": 3,
+          "channelTitle": "Programming with Mosh",
+          "_id": "6b100af2f5e9218b5b7193bb"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.389Z",
+      "updatedAt": "2026-12-02T12:11:30.389Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193bc",
+      "playlistId": "pl-ds-1",
+      "tags": [
+        "data",
+        "science",
+        "machine",
+        "learning",
+        "ai",
+        "pandas",
+        "analytics"
+      ],
+      "title": "Data Science & Machine Learning Foundations",
+      "description": "Explore data analysis, Pandas, NumPy, visualization, and ethical machine learning.",
+      "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "freeCodeCamp.org",
+      "videoCount": 2,
+      "videos": [
+        {
+          "videoId": "ua-CiDNNj30",
+          "title": "Learn Data Science Tutorial - Full Course for Beginners",
+          "description": "Statistics, data visualization, Python data tools, and storytelling with data.",
+          "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193bd"
+        },
+        {
+          "videoId": "NWONeJKn6kc",
+          "title": "Machine Learning Course for Beginners",
+          "description": "Supervised and unsupervised learning explained intuitively.",
+          "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=60",
+          "position": 2,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193be"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.389Z",
+      "updatedAt": "2026-12-02T12:11:30.389Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193bf",
+      "playlistId": "pl-ux-1",
+      "tags": [
+        "ux",
+        "ui",
+        "design",
+        "figma",
+        "inclusive",
+        "accessibility"
+      ],
+      "title": "Inclusive UX Design & Accessibility Heuristics",
+      "description": "Designing empathetic interfaces for users with visual, auditory, motor, and cognitive disabilities.",
+      "thumbnail": "https://images.unsplash.com/photo-1581291518655-9523c93269c3?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "DesignCourse & freeCodeCamp",
+      "videoCount": 2,
+      "videos": [
+        {
+          "videoId": "c9Wg6Cb_YlU",
+          "title": "UI / UX Design Tutorial – Wireframe, Mockup & Prototype",
+          "description": "High-contrast design, color blindness checks, and screen-reader navigable hierarchies.",
+          "thumbnail": "https://images.unsplash.com/photo-1581291518655-9523c93269c3?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "freeCodeCamp.org",
+          "_id": "6b100af2f5e9218b5b7193c0"
+        },
+        {
+          "videoId": "FTFaQWZBqQ8",
+          "title": "Figma UI Design Tutorial: Get Started in 24 Minutes",
+          "description": "Build accessible design systems with reusable components and proper contrast tokens.",
+          "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&auto=format&fit=crop&q=60",
+          "position": 2,
+          "channelTitle": "AJ&Smart",
+          "_id": "6b100af2f5e9218b5b7193c1"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.389Z",
+      "updatedAt": "2026-12-02T12:11:30.389Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193c2",
+      "playlistId": "pl-mkt-1",
+      "tags": [
+        "marketing",
+        "digital",
+        "seo",
+        "business",
+        "career"
+      ],
+      "title": "Digital Marketing, SEO & Inclusive Content Strategy",
+      "description": "Learn accessible content creation, SEO best practices, alt-text optimization, and analytics.",
+      "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60",
+      "channelTitle": "Simplilearn & HubSpot",
+      "videoCount": 1,
+      "videos": [
+        {
+          "videoId": "bixR-KIJKYM",
+          "title": "Digital Marketing Full Course - Learn Digital Marketing",
+          "description": "SEO, social media accessibility, content strategy, and campaign analytics.",
+          "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60",
+          "position": 1,
+          "channelTitle": "Simplilearn",
+          "_id": "6b100af2f5e9218b5b7193c3"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.390Z",
+      "updatedAt": "2026-12-02T12:11:30.390Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "_id": "6b100af2f5e9218b5b7193c4",
+      "name": "Emily Rodriguez",
+      "role": "Software Developer",
+      "avatar": "👩‍💻",
+      "content": "As someone with dyslexia, I've always struggled with online courses. BeyonDextra's dyslexia-friendly fonts and text-to-speech changed everything. I finally completed my first programming certification!",
+      "rating": 5,
+      "disability": "Dyslexia",
+      "order": 1,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.393Z",
+      "updatedAt": "2026-12-02T12:11:30.393Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193c5",
+      "name": "Marcus Thompson",
+      "role": "Data Analyst",
+      "avatar": "👨‍🦯",
+      "content": "The screen reader optimization is incredible. Every element is properly labeled, and the keyboard navigation is flawless. This is how all education platforms should be built.",
+      "rating": 5,
+      "disability": "Visual Impairment",
+      "order": 2,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.393Z",
+      "updatedAt": "2026-12-02T12:11:30.393Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193c6",
+      "name": "Aisha Patel",
+      "role": "UX Designer",
+      "avatar": "👩‍🎨",
+      "content": "The sign language videos and accurate captions made learning web design accessible for me. I never felt left behind in any lesson.",
+      "rating": 5,
+      "disability": "Deaf",
+      "order": 3,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.393Z",
+      "updatedAt": "2026-12-02T12:11:30.393Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193c7",
+      "name": "David Kim",
+      "role": "Project Manager",
+      "avatar": "👨‍💼",
+      "content": "Voice navigation and the distraction-free mode help me focus despite my ADHD. The cognitive-friendly design makes complex topics manageable.",
+      "rating": 5,
+      "disability": "ADHD",
+      "order": 4,
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.393Z",
+      "updatedAt": "2026-12-02T12:11:30.393Z"
+    }
+  ],
+  "events": [
+    {
+      "_id": "6b100af2f5e9218b5b719466",
+      "title": "Live Q&A: WCAG 2.2 & Accessible Web Apps",
+      "description": "Interactive office hours covering keyboard traps, focus visible, and ARIA live regions with live sign language interpretation.",
+      "dateLabel": "Tomorrow, 3:00 PM",
+      "scheduledAt": "2026-12-03T12:11:30.967Z",
+      "instructor": "Dr. Sarah Mitchell",
+      "category": "Live Q&A",
+      "accessibilitySupport": [
+        "Live Captions",
+        "ASL Interpreter",
+        "Transcripts"
+      ],
+      "attendees": [
+        "65f000000000000000000001"
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.968Z",
+      "updatedAt": "2026-12-02T12:11:30.968Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719467",
+      "title": "Workshop: Debugging Python with Screen Readers",
+      "description": "Practical walkthrough on navigating tracebacks, virtual environments, and pytest with NVDA.",
+      "dateLabel": "Friday, 2:00 PM",
+      "scheduledAt": "2026-12-05T12:11:30.967Z",
+      "instructor": "James Chen",
+      "category": "Workshop",
+      "accessibilitySupport": [
+        "Screen Reader Walkthrough",
+        "Code Captions"
+      ],
+      "attendees": [],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.969Z",
+      "updatedAt": "2026-12-02T12:11:30.969Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719468",
+      "title": "Inclusive Design Critique & Portfolio Review",
+      "description": "Get constructive feedback on color contrast, typography, and cognitive clarity from UX mentors.",
+      "dateLabel": "Next Tuesday, 5:00 PM",
+      "scheduledAt": "2026-12-07T12:11:30.967Z",
+      "instructor": "Aisha Patel",
+      "category": "Design Crit",
+      "accessibilitySupport": [
+        "Sign Language Interpreter",
+        "High-Contrast Slides"
+      ],
+      "attendees": [],
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.969Z",
+      "updatedAt": "2026-12-02T12:11:30.969Z"
+    }
+  ],
+  "languages": [
+    {
+      "_id": "6b100af2f5e9218b5b7193ac",
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "flag_emoji": "🇺🇸",
+      "is_active": true,
+      "translations": {
+        "nav.home": "Home",
+        "nav.about": "About",
+        "nav.features": "Features",
+        "nav.courses": "Courses",
+        "nav.community": "Community",
+        "nav.aiChat": "AI Chat",
+        "nav.signIn": "Sign In",
+        "nav.getStarted": "Get Started"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.387Z",
+      "updatedAt": "2026-12-02T12:11:30.387Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193ad",
+      "code": "es",
+      "name": "Spanish",
+      "native_name": "Español",
+      "flag_emoji": "🇪🇸",
+      "is_active": true,
+      "translations": {
+        "nav.home": "Inicio",
+        "nav.about": "Nosotros",
+        "nav.features": "Funciones",
+        "nav.courses": "Cursos",
+        "nav.community": "Comunidad",
+        "nav.aiChat": "Chat IA",
+        "nav.signIn": "Iniciar Sesión",
+        "nav.getStarted": "Comenzar"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.388Z",
+      "updatedAt": "2026-12-02T12:11:30.388Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193ae",
+      "code": "fr",
+      "name": "French",
+      "native_name": "Français",
+      "flag_emoji": "🇫🇷",
+      "is_active": true,
+      "translations": {
+        "nav.home": "Accueil",
+        "nav.about": "À propos",
+        "nav.features": "Fonctionnalités",
+        "nav.courses": "Cours",
+        "nav.community": "Communauté",
+        "nav.aiChat": "Chat IA",
+        "nav.signIn": "Connexion",
+        "nav.getStarted": "Commencer"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.388Z",
+      "updatedAt": "2026-12-02T12:11:30.388Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193af",
+      "code": "hi",
+      "name": "Hindi",
+      "native_name": "हिन्दी",
+      "flag_emoji": "🇮🇳",
+      "is_active": true,
+      "translations": {
+        "nav.home": "होम",
+        "nav.about": "परिचय",
+        "nav.features": "विशेषताएँ",
+        "nav.courses": "कोर्स",
+        "nav.community": "समुदाय",
+        "nav.aiChat": "AI चैट",
+        "nav.signIn": "लॉग इन",
+        "nav.getStarted": "शुरू करें"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.388Z",
+      "updatedAt": "2026-12-02T12:11:30.388Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193b0",
+      "code": "de",
+      "name": "German",
+      "native_name": "Deutsch",
+      "flag_emoji": "🇩🇪",
+      "is_active": true,
+      "translations": {
+        "nav.home": "Start",
+        "nav.about": "Über uns",
+        "nav.features": "Funktionen",
+        "nav.courses": "Kurse",
+        "nav.community": "Community",
+        "nav.aiChat": "KI-Chat",
+        "nav.signIn": "Anmelden",
+        "nav.getStarted": "Loslegen"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.388Z",
+      "updatedAt": "2026-12-02T12:11:30.388Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b7193b1",
+      "code": "ja",
+      "name": "Japanese",
+      "native_name": "日本語",
+      "flag_emoji": "🇯🇵",
+      "is_active": true,
+      "translations": {
+        "nav.home": "ホーム",
+        "nav.about": "概要",
+        "nav.features": "機能",
+        "nav.courses": "コース",
+        "nav.community": "コミュニティ",
+        "nav.aiChat": "AIチャット",
+        "nav.signIn": "ログイン",
+        "nav.getStarted": "始める"
+      },
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.388Z",
+      "updatedAt": "2026-12-02T12:11:30.388Z"
+    }
+  ],
+  "supporttickets": [
+    {
+      "_id": "6b100af2f5e9218b5b71946a",
+      "name": "Marcus Thompson",
+      "email": "marcus@beyondextra.com",
+      "type": "accommodation",
+      "subject": "Braille-formatted Python Workbook Request",
+      "message": "Could we also download a plain-text BRF-ready version of Module 1 notes?",
+      "accommodationDetails": "Refreshable Braille Display (40-cell)",
+      "status": "open",
+      "user": "6b100af2f5e9218b5b7193fa",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.970Z",
+      "updatedAt": "2026-12-02T12:11:30.970Z"
+    },
+    {
+      "_id": "6b100af2f5e9218b5b71946b",
+      "name": "Emily Rodriguez",
+      "email": "emily@beyondextra.com",
+      "type": "contact",
+      "subject": "Great experience with OpenDyslexic toggle",
+      "message": "Just wanted to thank the team—the increased line spacing helped me finish Module 1 smoothly!",
+      "accommodationDetails": "",
+      "status": "resolved",
+      "user": "6b100af2f5e9218b5b7193fc",
+      "__v": 0,
+      "createdAt": "2026-12-02T12:11:30.970Z",
+      "updatedAt": "2026-12-02T12:11:30.970Z"
+    }
+  ],
+  "chatconversations": [
+    {
+      "_id": "6b100af2f5e9218b5b71946f",
+      "user": "65f000000000000000000001",
+      "title": "WCAG & Screen Reader Tips",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What are the best practices for screen reader accessibility?",
+          "createdAt": "2026-12-02T11:11:30.972Z",
+          "_id": "6b100af2f5e9218b5b719470",
+          "sources": []
+        },
+        {
+          "role": "assistant",
+          "content": "Start with native semantic HTML (<main>, <nav>, <button>, <label>), maintain a logical heading hierarchy, and use aria-live=\"polite\" for dynamic status updates.",
+          "createdAt": "2026-12-02T11:11:40.972Z",
+          "_id": "6b100af2f5e9218b5b719471",
+          "sources": []
+        }
+      ],
+      "createdAt": "2026-12-02T12:11:30.972Z",
+      "updatedAt": "2026-12-02T12:11:30.972Z",
+      "__v": 0
+    }
+  ],
+  "enrollments": [
+    {
+      "_id": "6b100af2f5e9218b5b719455",
+      "user": "65f000000000000000000001",
+      "course": "6b100af2f5e9218b5b719400",
+      "progress": 33,
+      "completedLessons": [
+        "6b100af2f5e9218b5b719402"
+      ],
+      "watchTimeSeconds": {
+        "6b100af2f5e9218b5b719402": 480
+      },
+      "quizAttempts": [
+        {
+          "lessonId": "6b100af2f5e9218b5b719402",
+          "score": 2,
+          "maxScore": 2,
+          "passed": true,
+          "answers": {},
+          "completedAt": "2026-12-01T12:11:30.950Z",
+          "_id": "6b100af2f5e9218b5b719456"
+        }
+      ],
+      "completedAt": null,
+      "createdAt": "2026-12-02T12:11:30.954Z",
+      "updatedAt": "2026-12-02T12:11:30.954Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b100af2f5e9218b5b719458",
+      "user": "65f000000000000000000001",
+      "course": "6b100af2f5e9218b5b719442",
+      "progress": 100,
+      "completedLessons": [
+        "6b100af2f5e9218b5b719444"
+      ],
+      "watchTimeSeconds": {
+        "6b100af2f5e9218b5b719444": 540
+      },
+      "quizAttempts": [
+        {
+          "lessonId": "6b100af2f5e9218b5b719444",
+          "score": 1,
+          "maxScore": 1,
+          "passed": true,
+          "answers": {},
+          "completedAt": "2026-11-30T12:11:30.957Z",
+          "_id": "6b100af2f5e9218b5b719459"
+        }
+      ],
+      "completedAt": "2026-11-30T12:11:30.957Z",
+      "createdAt": "2026-12-02T12:11:30.957Z",
+      "updatedAt": "2026-12-02T12:11:30.957Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b100af2f5e9218b5b71945b",
+      "user": "6b100af2f5e9218b5b7193fa",
+      "course": "6b100af2f5e9218b5b719429",
+      "progress": 50,
+      "completedLessons": [
+        "6b100af2f5e9218b5b71942b"
+      ],
+      "watchTimeSeconds": {
+        "6b100af2f5e9218b5b71942b": 720
+      },
+      "completedAt": null,
+      "quizAttempts": [],
+      "createdAt": "2026-12-02T12:11:30.962Z",
+      "updatedAt": "2026-12-02T12:11:30.962Z",
+      "__v": 0
+    }
+  ]
+}
