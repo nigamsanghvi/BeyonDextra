@@ -13,22 +13,50 @@ import { LanguageSelector } from '@/components/language/LanguageSelector';
 import { Logo } from '@/components/brand/Logo';
 
 function VoiceNavigation({ links }: { links: { href: string; label: string }[] }) {
-  const { isRecording, isProcessing, startRecording, stopRecording } = useVoice();
+  const { isRecording, isProcessing, interimTranscript, startRecording, stopRecording } = useVoice();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const allTargets = [
+    ...links,
+    { href: '/dashboard', label: 'Dashboard' },
+    { href: '/profile', label: 'Profile' },
+    { href: '/gamification', label: 'Leaderboard Rewards' },
+    { href: '/settings', label: 'Settings' },
+  ];
   const destinations = links.map((link) => link.label).join(', ');
-  const normalize = (value: string) => value.toLowerCase().replace(/[.!?]+$/, '').trim();
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+
   function listen() {
-    toast({ title: 'Say a page name, then press Finish', description: destinations });
-    startRecording((text) => {
-      const link = links.find((item) => normalize(item.label) === normalize(text));
-      if (link) navigate(link.href);
-      else toast({ title: 'Page name unrecognized', description: destinations });
-    }, (message) => toast({ title: message }));
+    toast({ title: 'Listening — say a page name (e.g. "Courses" or "AI Chat")', description: destinations });
+    startRecording(
+      (text) => {
+        const spoken = normalize(text);
+        const matched =
+          allTargets.find((item) => normalize(item.label) === spoken) ||
+          allTargets.find((item) =>
+            normalize(item.label)
+              .split(/\s+/)
+              .some((word) => word.length > 2 && spoken.includes(word))
+          ) ||
+          allTargets.find((item) => item.href !== '/' && spoken.includes(item.href.replace('/', '')));
+
+        if (matched) {
+          toast({ title: `Navigating to ${matched.label}` });
+          navigate(matched.href);
+        } else {
+          toast({ title: `Heard "${text}" — page unrecognized`, description: destinations });
+        }
+      },
+      (message) => toast({ title: 'Voice Navigation', description: message }),
+      false
+    );
   }
-  return <Button variant="outline" disabled={isProcessing} onClick={isRecording ? stopRecording : listen}>
-    {isRecording ? 'Finish' : 'Voice navigation'}
-  </Button>;
+
+  return (
+    <Button variant={isRecording ? 'destructive' : 'outline'} disabled={isProcessing} onClick={isRecording ? stopRecording : listen}>
+      {isRecording ? (interimTranscript ? `Stop ("${interimTranscript.slice(0, 18)}")` : 'Listening…') : 'Voice navigation'}
+    </Button>
+  );
 }
 
 export function Header() {

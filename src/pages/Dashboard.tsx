@@ -111,7 +111,7 @@ export default function DashboardPage() {
   const learningHoursLabel =
     totalWatchSeconds >= 3600
       ? `${Math.round((totalWatchSeconds / 3600) * 10) / 10}h`
-      : `${Math.max(1, Math.round(totalWatchSeconds / 60))}m`;
+      : `${Math.round(totalWatchSeconds / 60)}m`;
 
   const currentXp = gamification?.stats?.xp ?? profile?.xp ?? 0;
   const currentLevel = gamification?.stats?.level ?? profile?.level ?? 1;

@@ -19,9 +19,9 @@ export function HeroSection() {
   const { t } = useLanguage();
   const { settings, speak } = useAccessibility();
   const [liveStats, setLiveStats] = useState({
-    totalUsers: 6,
-    totalCourses: 6,
-    completionRate: 98,
+    totalUsers: 0,
+    totalCourses: 0,
+    totalLessons: 0,
   });
 
   useEffect(() => {
@@ -30,9 +30,9 @@ export function HeroSection() {
       .then((res) => {
         if (res.success && res.data) {
           setLiveStats({
-            totalUsers: res.data.totalUsers || 6,
-            totalCourses: res.data.totalCourses || 6,
-            completionRate: res.data.completionRate || 98,
+            totalUsers: res.data.totalUsers ?? 0,
+            totalCourses: res.data.totalCourses ?? 0,
+            totalLessons: res.data.totalLessons ?? 0,
           });
         }
       })
@@ -42,7 +42,7 @@ export function HeroSection() {
   const stats = [
     { icon: Users, value: `${liveStats.totalUsers.toLocaleString()} Active`, label: 'Community Learners' },
     { icon: BookOpen, value: `${liveStats.totalCourses} Tracks`, label: 'Inclusive Courses' },
-    { icon: Award, value: `${liveStats.completionRate}%`, label: 'Accessibility Score' },
+    { icon: Award, value: `${liveStats.totalLessons} Lessons`, label: 'Interactive Lessons' },
   ];
 
   const containerVariants = {

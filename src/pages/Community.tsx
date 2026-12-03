@@ -299,7 +299,12 @@ export default function CommunityPage() {
 
               {/* Top Contributors */}
               <div className="card-elevated">
-                <h3 className="font-semibold mb-4">Top Contributors</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold">Top Contributors</h3>
+                  <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => navigate('/gamification')}>
+                    Full Scoreboard
+                  </Button>
+                </div>
                 <ul className="space-y-3">
                   {(stats.topContributors || []).map((contributor: any) => (
                     <li key={contributor._id || contributor.name} className="flex items-center gap-3">
@@ -307,7 +312,9 @@ export default function CommunityPage() {
                       <span className="text-2xl">{contributor.avatar}</span>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm truncate">{contributor.name}</p>
-                        <p className="text-xs text-muted-foreground">{contributor.points.toLocaleString()} XP</p>
+                        <p className="text-xs text-muted-foreground">
+                          {contributor.threadsCount ?? 0} posts • {contributor.repliesCount ?? 0} replies • {(contributor.xp ?? contributor.points ?? 0).toLocaleString()} XP
+                        </p>
                       </div>
                     </li>
                   ))}
@@ -329,6 +336,10 @@ export default function CommunityPage() {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Peer Replies</span>
                     <span className="font-medium">{stats.totalReplies}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Solved Topics</span>
+                    <span className="font-medium">{stats.solvedThreads ?? 0}</span>
                   </div>
                 </div>
               </div>

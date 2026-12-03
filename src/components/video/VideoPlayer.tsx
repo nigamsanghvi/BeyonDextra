@@ -64,6 +64,20 @@ function getYouTubeId(url?: string) {
   return url?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1];
 }
 
+function getYouTubeTimeBounds(url?: string): { startSeconds: number; endSeconds: number } {
+  if (!url) return { startSeconds: 0, endSeconds: 0 };
+  try {
+    const parsed = new URL(url, 'https://youtube.com');
+    const tParam = parsed.searchParams.get('t') || parsed.searchParams.get('start') || '';
+    const endParam = parsed.searchParams.get('end') || '';
+    const startSeconds = Number(tParam.replace(/s$/i, '')) || 0;
+    const endSeconds = Number(endParam.replace(/s$/i, '')) || 0;
+    return { startSeconds, endSeconds };
+  } catch {
+    return { startSeconds: 0, endSeconds: 0 };
+  }
+}
+
 export function VideoPlayer(props: VideoPlayerProps) {
   return <LessonVideo key={props.src} {...props} />;
 }
@@ -79,6 +93,7 @@ function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComple
   const [videoFailed, setVideoFailed] = useState(false);
   const [trackingFailed, setTrackingFailed] = useState(false);
   const youtubeId = getYouTubeId(src);
+  const { startSeconds, endSeconds } = getYouTubeTimeBounds(src);
   const handlers = useRef({ onProgress, onComplete, initialTime });
   useEffect(() => {
     handlers.current = { onProgress, onComplete, initialTime };
@@ -112,7 +127,9 @@ function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComple
     if (!youtubeId || !youtubeContainer.current) return;
     const container = youtubeContainer.current;
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube.com/embed/${youtubeId}?rel=0&cc_load_policy=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+    const startParam = startSeconds > 0 ? `&start=${Math.floor(startSeconds)}` : '';
+    const endParam = endSeconds > startSeconds ? `&end=${Math.floor(endSeconds)}` : '';
+    frame.src = `https://www.youtube.com/embed/${youtubeId}?rel=0&cc_load_policy=1&enablejsapi=1${startParam}${endParam}&origin=${encodeURIComponent(window.location.origin)}`;
     frame.title = title;
     frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
     frame.allowFullscreen = true;
@@ -129,7 +146,8 @@ function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComple
           onReady: ({ target }) => {
             if (!active) return;
             youtubePlayer.current = target;
-            if (handlers.current.initialTime > 0) target.seekTo(handlers.current.initialTime, true);
+            const seekTarget = handlers.current.initialTime > startSeconds ? handlers.current.initialTime : startSeconds;
+            if (seekTarget > 0) target.seekTo(seekTarget, true);
             timer = window.setInterval(() => {
               if (target.getPlayerState() === 1) syncYouTube(target);
             }, 500);

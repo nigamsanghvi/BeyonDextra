@@ -3,6 +3,13 @@ import Course from '../models/Course.js';
 import Enrollment from '../models/Enrollment.js';
 import User from '../models/User.js';
 import { rewardUserActivity } from '../utils/gamificationHelper.js';
+import {
+  fetchYouTubeVideoDetails,
+  formatCourseTotalDuration,
+  formatSecondsToDuration,
+  parseDurationTextToSeconds,
+} from '../utils/youtubeFetcher.js';
+import { generateVideoLearningQuiz, toCourseQuizFormat } from '../utils/youtubeQuizGenerator.js';
 
 // Helper to sanitize quiz answers before sending to students
 const sanitizeCourseForStudent = (courseDoc) => {
@@ -470,7 +477,7 @@ export const deleteCourse = async (req, res, next) => {
   }
 };
 
-// @desc    Import or open a live YouTube playlist as a full tracked MongoDB Course
+// @desc    Import or open a live YouTube playlist as a full tracked MongoDB Course (chapter-wise + exact durations)
 // @route   POST /api/courses/import-youtube
 // @access  Public (returns existing or creates MongoDB Course from YouTube playlist)
 export const importYouTubeCourse = async (req, res, next) => {
@@ -480,78 +487,187 @@ export const importYouTubeCourse = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Course title and videos are required' });
     }
 
-    // Reuse existing course with same title if already imported
-    let course = await Course.findOne({ title: title.trim() });
-    if (course) {
-      return res.status(200).json({ success: true, data: sanitizeCourseForStudent(course) });
+    // Reuse existing course unless it's a legacy placeholder import ('Module 1: Course Video Lessons' with fixed 15 min)
+    const existing = await Course.findOne({ title: title.trim() });
+    const isLegacyPlaceholder =
+      existing &&
+      existing.modules?.length === 1 &&
+      existing.modules[0]?.title === 'Module 1: Course Video Lessons' &&
+      existing.modules[0]?.lessons?.every((l) => l.duration === '15 min');
+
+    if (existing && !isLegacyPlaceholder) {
+      return res.status(200).json({ success: true, data: sanitizeCourseForStudent(existing) });
     }
 
-    const lessons = videos.slice(0, 12).map((v, idx) => ({
-      title: v.title || `Lesson ${idx + 1}`,
-      type: 'video',
-      duration: '15 min',
-      duration_minutes: 15,
-      content_url: `https://www.youtube.com/watch?v=${v.videoId}`,
-      lesson_notes: v.description || `YouTube video lesson: ${v.title} by ${v.channelTitle || channelTitle || 'YouTube Educator'}.`,
-      hasTranscript: false,
-      hasSignLanguage: false,
-      hasAudioDescription: false,
-      order: idx + 1,
-      resources: [
-        {
-          title: `${v.title} — Study Guide`,
-          type: 'guide',
-          description: `Reference notes for ${v.title}`,
-          content: `Video URL: https://www.youtube.com/watch?v=${v.videoId}\nChannel: ${v.channelTitle || channelTitle || 'YouTube'}\nSummary: ${v.description || v.title}`,
-        },
-      ],
-      quiz: {
-        title: `${v.title.slice(0, 40)} Knowledge Check`,
-        passing_score: 70,
-        questions: [
-          {
-            question_text: `What is the main subject taught in "${(v.title || '').slice(0, 60)}"?`,
-            options: [
-              { text: (v.description || v.title || 'Core concepts and hands-on coding').slice(0, 90), is_correct: true },
-              { text: 'Unrelated hardware assembly', is_correct: false },
-              { text: 'Disabling user accessibility', is_correct: false },
-            ],
-            explanation: `This lesson covers ${v.title}.`,
-            points: 1,
-          },
-          {
-            question_text: 'Which BeyonDextra accessibility tool helps follow spoken video content?',
-            options: [
-              { text: 'Captions, lesson transcripts, playback speed, and Sign Language PiP', is_correct: true },
-              { text: 'Removing keyboard navigation', is_correct: false },
-              { text: 'Disabling audio controls', is_correct: false },
-            ],
-            explanation: 'Transcripts, captions, and Sign Language PiP make video courses accessible to everyone.',
-            points: 1,
-          },
-        ],
-      },
-    }));
+    const sliceVideos = videos.slice(0, 12);
+    const detailsList = await Promise.all(
+      sliceVideos.map((v) => fetchYouTubeVideoDetails(v.videoId).catch(() => null))
+    );
 
-    course = await Course.create({
+    const modules = [];
+    let totalDurationSeconds = 0;
+    const flatLessons = [];
+
+    for (let idx = 0; idx < sliceVideos.length; idx++) {
+      const v = sliceVideos[idx];
+      const det = detailsList[idx];
+      if (det && det.isAvailable === false) continue;
+      const vidSec = det?.lengthSeconds || Number(v.durationSeconds) || parseDurationTextToSeconds(v.duration) || 0;
+      totalDurationSeconds += vidSec;
+      const chapters = Array.isArray(det?.chapters) && det.chapters.length >= 2
+        ? det.chapters
+        : Array.isArray(v.chapters) && v.chapters.length >= 2
+        ? v.chapters
+        : [];
+
+      if (chapters.length >= 2) {
+        // Chapter-wise module for a multi-chapter YouTube video
+        const chapterSlice = chapters.slice(0, 15);
+        const chapterLessons = await Promise.all(
+          chapterSlice.map(async (ch, cIdx) => {
+            const chSec = Number(ch.durationSeconds) || Math.max(60, (ch.endSeconds || 0) - (ch.startSeconds || 0));
+            const quizQuestions = await generateVideoLearningQuiz({
+              videoId: v.videoId,
+              videoTitle: v.title,
+              videoDescription: det?.shortDescription || v.description || '',
+              chapterTitle: ch.title,
+              startSeconds: ch.startSeconds || 0,
+              endSeconds: ch.endSeconds || 0,
+              videoDetails: det,
+              count: 4,
+            });
+            const chapterTranscript =
+              Array.isArray(det?.transcriptSegments) && det.transcriptSegments.length > 0
+                ? det.transcriptSegments
+                    .filter((s) => s.start >= (ch.startSeconds || 0) && s.start <= (ch.endSeconds || 999999))
+                    .map((s) => s.text)
+                    .join(' ')
+                : '';
+
+            return {
+              title: ch.title,
+              type: 'video',
+              duration: ch.duration || formatSecondsToDuration(chSec) || '5 min',
+              duration_minutes: Math.max(1, Math.round(chSec / 60)),
+              content_url: `https://www.youtube.com/watch?v=${v.videoId}&t=${ch.startSeconds || 0}s&end=${ch.endSeconds || 0}`,
+              lesson_notes: `Chapter ${cIdx + 1} of "${v.title}" (${formatSecondsToDuration(ch.startSeconds || 0)} – ${formatSecondsToDuration(ch.endSeconds || 0)}). ${det?.shortDescription?.slice(0, 260) || v.description || ''}`,
+              transcript: chapterTranscript,
+              hasTranscript: Boolean(chapterTranscript),
+              hasSignLanguage: false,
+              hasAudioDescription: false,
+              order: cIdx + 1,
+              resources: [
+                {
+                  title: `${ch.title} — Chapter Notes`,
+                  type: 'guide',
+                  description: `Timestamped segment from ${v.title}`,
+                  content: `Video: https://www.youtube.com/watch?v=${v.videoId}&t=${ch.startSeconds || 0}s\nChapter: ${ch.title}\nDuration: ${ch.duration || formatSecondsToDuration(chSec)}`,
+                },
+              ],
+              quiz: toCourseQuizFormat(`${ch.title.slice(0, 42)} Quiz`, quizQuestions),
+            };
+          })
+        );
+
+        modules.push({
+          title: `Chapter ${modules.length + 1}: ${v.title}`,
+          order: modules.length + 1,
+          lessons: chapterLessons,
+        });
+      } else {
+        const quizQuestions = await generateVideoLearningQuiz({
+          videoId: v.videoId,
+          videoTitle: v.title,
+          videoDescription: det?.shortDescription || v.description || '',
+          videoDetails: det,
+          count: 4,
+        });
+        const durStr =
+          (vidSec > 0 ? formatSecondsToDuration(vidSec) : v.duration) || '10 min';
+        const durMin = vidSec > 0 ? Math.max(1, Math.round(vidSec / 60)) : 10;
+
+        flatLessons.push({
+          title: v.title || `Lesson ${idx + 1}`,
+          type: 'video',
+          duration: durStr,
+          duration_minutes: durMin,
+          content_url: `https://www.youtube.com/watch?v=${v.videoId}`,
+          lesson_notes: det?.shortDescription || v.description || `YouTube video lesson: ${v.title} by ${v.channelTitle || channelTitle || 'YouTube Educator'}.`,
+          transcript: det?.transcript || '',
+          hasTranscript: Boolean(det?.transcript),
+          hasSignLanguage: false,
+          hasAudioDescription: false,
+          order: flatLessons.length + 1,
+          resources: [
+            {
+              title: `${v.title} — Study Guide`,
+              type: 'guide',
+              description: `Reference notes for ${v.title}`,
+              content: `Video URL: https://www.youtube.com/watch?v=${v.videoId}\nChannel: ${v.channelTitle || channelTitle || 'YouTube'}\nDuration: ${durStr}\nSummary: ${det?.shortDescription?.slice(0, 400) || v.description || v.title}`,
+            },
+          ],
+          quiz: toCourseQuizFormat(`${v.title.slice(0, 40)} Knowledge Check`, quizQuestions),
+        });
+      }
+    }
+
+    // Group flat playlist lessons into clean chapter-style modules (4 lessons per module when > 5 lessons)
+    if (flatLessons.length > 0) {
+      if (flatLessons.length <= 5 && modules.length === 0) {
+        modules.push({
+          title: 'Chapter 1: Core Video Lessons',
+          order: 1,
+          lessons: flatLessons,
+        });
+      } else {
+        const chunkSize = 4;
+        for (let i = 0; i < flatLessons.length; i += chunkSize) {
+          const chunk = flatLessons.slice(i, i + chunkSize).map((l, k) => ({ ...l, order: k + 1 }));
+          const modNum = modules.length + 1;
+          modules.push({
+            title: `Chapter ${modNum}: Lessons ${i + 1}–${i + chunk.length}`,
+            order: modNum,
+            lessons: chunk,
+          });
+        }
+      }
+    }
+
+    const totalLessonsCount = modules.reduce((s, m) => s + m.lessons.length, 0);
+    if (totalLessonsCount === 0) {
+      return res.status(400).json({ success: false, message: 'No playable YouTube videos found in this playlist' });
+    }
+    const computedDuration =
+      totalDurationSeconds > 0
+        ? formatCourseTotalDuration(totalDurationSeconds)
+        : `${Math.max(1, totalLessonsCount)} lessons`;
+    const computedHours =
+      totalDurationSeconds > 0
+        ? Math.max(0.2, Math.round((totalDurationSeconds / 3600) * 10) / 10)
+        : Math.max(1, Math.round(totalLessonsCount * 0.25));
+
+    if (existing && isLegacyPlaceholder) {
+      existing.description = description || existing.description;
+      existing.duration = computedDuration;
+      existing.duration_hours = computedHours;
+      existing.modules = modules;
+      await existing.save();
+      return res.status(200).json({ success: true, data: sanitizeCourseForStudent(existing) });
+    }
+
+    const course = await Course.create({
       title: title.trim(),
       description: description || `Real YouTube course by ${channelTitle || 'YouTube Educator'}.`,
       instructorName: channelTitle || 'YouTube Educator',
       thumbnail: thumbnail || videos[0]?.thumbnail,
-      duration: `${Math.max(1, lessons.length)} lessons`,
-      duration_hours: Math.max(1, Math.round(lessons.length * 0.5)),
+      duration: computedDuration,
+      duration_hours: computedHours,
       level: 'beginner',
       category: category || 'YouTube Courses',
       rating: 4.9,
       enrolledCount: 1,
-      accessibilityFeatures: ['YouTube Video', 'Lesson Notes', 'Interactive Quizzes'],
-      modules: [
-        {
-          title: 'Module 1: Course Video Lessons',
-          order: 1,
-          lessons,
-        },
-      ],
+      accessibilityFeatures: ['YouTube Video', 'Exact Duration', 'Chapter-wise Quizzes'],
+      modules,
     });
 
     res.status(201).json({ success: true, data: sanitizeCourseForStudent(course) });

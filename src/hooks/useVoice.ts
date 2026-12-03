@@ -1,7 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
+import { resolveSpeechLocale, speakTextChunked, stopSpeechSynthesis } from '@/lib/speech';
 
 // SpeechRecognition type definitions for standard & webkit implementations
 interface SpeechRecognitionEvent extends Event {
+  resultIndex: number;
   results: SpeechRecognitionResultList;
 }
 
@@ -39,127 +41,168 @@ export function useVoice() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [interimTranscript, setInterimTranscript] = useState('');
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
-  const transcriptAccumulatorRef = useRef<string>('');
+  const finalTranscriptRef = useRef<string>('');
+  const interimTranscriptRef = useRef<string>('');
+  const deliveredRef = useRef<boolean>(false);
 
-  // 1. Text-to-Speech (TTS) using Browser Web Speech Synthesis API
+  // 1. Text-to-Speech (TTS) using chunked Web Speech Synthesis API
   const playText = useCallback(async (text: string) => {
     if (!text.trim()) return;
-
     if (!('speechSynthesis' in window)) {
       console.warn('SpeechSynthesis is not supported in this browser.');
       return;
     }
-
-    try {
-      window.speechSynthesis.cancel();
-      setIsPlaying(true);
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.0;
-      utterance.pitch = 1.0;
-
-      // Select natural English voice if available
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('David')));
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-
-      utterance.onend = () => setIsPlaying(false);
-      utterance.onerror = () => setIsPlaying(false);
-
-      window.speechSynthesis.speak(utterance);
-    } catch (error) {
-      console.error('Error with SpeechSynthesis:', error);
-      setIsPlaying(false);
-    }
+    speakTextChunked(text, {
+      rate: 1.0,
+      pitch: 1.0,
+      onStart: () => setIsPlaying(true),
+      onEnd: () => setIsPlaying(false),
+      onError: () => setIsPlaying(false),
+    });
   }, []);
 
   const stopPlaying = useCallback(() => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopSpeechSynthesis();
     setIsPlaying(false);
   }, []);
 
-  const startRecording = useCallback((
-    onTranscript: (text: string) => void,
-    onError: (message: string) => void,
-    continuous = true,
-  ) => {
-    if (recognitionRef.current) return;
-    const browser = window as Window & {
-      SpeechRecognition?: new () => SpeechRecognitionInstance;
-      webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
-    };
-    const SpeechRecognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      onError('Speech recognition is unavailable in this browser. You can type your message.');
-      return;
-    }
+  // 2. Speech-to-Text (STT) with live interim capture & non-empty fallback on stop
+  const startRecording = useCallback(
+    (
+      onTranscript: (text: string) => void,
+      onError: (message: string) => void,
+      continuous = true,
+      onInterim?: (liveText: string) => void
+    ) => {
+      if (recognitionRef.current) return;
+      const browser = window as Window & {
+        SpeechRecognition?: new () => SpeechRecognitionInstance;
+        webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+      };
+      const SpeechRecognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        onError('Speech recognition requires Chrome or Edge over localhost/HTTPS.');
+        return;
+      }
 
-    const recognition = new SpeechRecognition();
-    transcriptAccumulatorRef.current = '';
-    recognition.continuous = continuous;
-    recognition.interimResults = false;
-    recognition.lang = document.documentElement.lang || 'en-US';
-    let failed = false;
+      const recognition = new SpeechRecognition();
+      finalTranscriptRef.current = '';
+      interimTranscriptRef.current = '';
+      deliveredRef.current = false;
+      setInterimTranscript('');
 
-    recognition.onresult = (event) => {
-      transcriptAccumulatorRef.current = Array.from(event.results)
-        .filter((result) => result.isFinal)
-        .map((result) => result[0].transcript)
-        .join(' ');
-    };
-    recognition.onerror = (event) => {
-      failed = true;
-      onError(event.error === 'not-allowed'
-        ? 'Allow microphone access in your browser to use dictation.'
-        : event.error === 'no-speech'
-          ? 'No speech was detected. Try again or type your message.'
-          : 'Speech recognition stopped. Try again or type your message.');
-    };
-    recognition.onend = () => {
-      recognitionRef.current = null;
-      setIsRecording(false);
-      setIsProcessing(false);
-      if (failed) return;
-      const transcript = transcriptAccumulatorRef.current.trim();
-      if (transcript) onTranscript(transcript);
-      else onError('No speech was detected. Try again or type your message.');
-    };
+      recognition.continuous = continuous;
+      recognition.interimResults = true;
+      recognition.lang = resolveSpeechLocale();
 
-    try {
-      recognition.start();
-      recognitionRef.current = recognition;
-      setIsRecording(true);
-    } catch {
-      onError('Could not start dictation. Check microphone access or type your message.');
-    }
-  }, []);
+      let failed = false;
+
+      recognition.onresult = (event) => {
+        let finalText = '';
+        let interimText = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const result = event.results[i];
+          const text = result[0]?.transcript || '';
+          if (result.isFinal) {
+            finalText += (finalText ? ' ' : '') + text.trim();
+          } else {
+            interimText += (interimText ? ' ' : '') + text.trim();
+          }
+        }
+        finalTranscriptRef.current = finalText;
+        interimTranscriptRef.current = interimText;
+        const combined = [finalText, interimText].filter(Boolean).join(' ').trim();
+        setInterimTranscript(combined);
+        onInterim?.(combined);
+
+        // In single-utterance mode (continuous=false), deliver immediately once finalized
+        if (!continuous && finalText && !deliveredRef.current) {
+          deliveredRef.current = true;
+          onTranscript(finalText);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'aborted') return;
+        failed = true;
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          onError('Microphone permission denied. Allow mic access in your browser address bar.');
+        } else if (event.error === 'audio-capture') {
+          onError('No microphone found. Check your audio input device.');
+        } else if (event.error === 'network') {
+          onError('Speech recognition network service is unreachable. Check your internet connection.');
+        } else if (event.error === 'no-speech') {
+          onError('No speech was detected. Speak clearly near your microphone and try again.');
+        } else {
+          onError(`Speech recognition stopped (${event.error}). Try again or type your message.`);
+        }
+      };
+
+      recognition.onend = () => {
+        recognitionRef.current = null;
+        setIsRecording(false);
+        setIsProcessing(false);
+        setInterimTranscript('');
+        if (failed || deliveredRef.current) return;
+
+        // Fall back to interim transcript if user stopped before browser finalized the phrase
+        const transcript = (
+          finalTranscriptRef.current ||
+          interimTranscriptRef.current
+        ).trim();
+        if (transcript) {
+          deliveredRef.current = true;
+          onTranscript(transcript);
+        } else {
+          onError('No speech was detected. Try speaking again or type your message.');
+        }
+      };
+
+      try {
+        recognition.start();
+        recognitionRef.current = recognition;
+        setIsRecording(true);
+      } catch {
+        onError('Could not start dictation. Check microphone access or type your message.');
+      }
+    },
+    []
+  );
 
   const stopRecording = useCallback(() => {
     if (!recognitionRef.current) return;
-    recognitionRef.current.stop();
     setIsProcessing(true);
+    try {
+      recognitionRef.current.stop();
+    } catch {
+      recognitionRef.current = null;
+      setIsRecording(false);
+      setIsProcessing(false);
+    }
   }, []);
 
-  useEffect(() => () => {
-    const recognition = recognitionRef.current;
-    if (!recognition) return;
-    recognition.onend = null;
-    recognition.onerror = null;
-    recognition.onresult = null;
-    recognitionRef.current = null;
-    recognition.abort();
-  }, []);
+  useEffect(
+    () => () => {
+      const recognition = recognitionRef.current;
+      if (recognition) {
+        recognition.onend = null;
+        recognition.onerror = null;
+        recognition.onresult = null;
+        recognitionRef.current = null;
+        recognition.abort();
+      }
+    },
+    []
+  );
 
   return {
     isPlaying,
     isRecording,
     isProcessing,
+    interimTranscript,
     playText,
     stopPlaying,
     startRecording,

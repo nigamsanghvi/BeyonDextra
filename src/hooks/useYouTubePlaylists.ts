@@ -1,6 +1,14 @@
 import { useState, useCallback } from 'react';
 import { platformApi } from '@/services/api';
 
+export interface YouTubeChapter {
+  title: string;
+  startSeconds: number;
+  endSeconds: number;
+  durationSeconds: number;
+  duration: string;
+}
+
 export interface YouTubeVideo {
   videoId: string;
   title: string;
@@ -8,6 +16,9 @@ export interface YouTubeVideo {
   thumbnail: string;
   position: number;
   channelTitle: string;
+  duration?: string;
+  durationSeconds?: number;
+  chapters?: YouTubeChapter[];
 }
 
 export interface YouTubePlaylist {
@@ -17,6 +28,8 @@ export interface YouTubePlaylist {
   thumbnail: string;
   channelTitle: string;
   videoCount: number;
+  duration?: string;
+  totalDurationSeconds?: number;
   videos: YouTubeVideo[];
 }
 
@@ -76,10 +89,11 @@ export function useYouTubePlaylists() {
   const generateQuiz = async (
     videoTitle: string,
     videoDescription: string,
-    videoId?: string
+    videoId?: string,
+    chapter?: { chapterTitle?: string; startSeconds?: number; endSeconds?: number }
   ): Promise<QuizQuestion[]> => {
     try {
-      const res = await platformApi.generateYoutubeQuiz(videoTitle, videoDescription, videoId);
+      const res = await platformApi.generateYoutubeQuiz(videoTitle, videoDescription, videoId, chapter);
       if (res.success && Array.isArray(res.data)) {
         return res.data;
       }

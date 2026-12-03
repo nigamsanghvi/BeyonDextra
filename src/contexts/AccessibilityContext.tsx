@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { AccessibilitySettings, defaultAccessibilitySettings } from '@/types/accessibility';
 import { userApi } from '@/services/api';
+import { speakTextChunked, stopSpeechSynthesis } from '@/lib/speech';
 
 interface AccessibilityContextType {
   settings: AccessibilitySettings;
@@ -91,24 +92,26 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   };
 
   const speak = (text: string, requested = false) => {
-    if ((!requested && !settings.textToSpeech) || !('speechSynthesis' in window)) return;
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-    window.speechSynthesis.speak(utterance);
+    if (!requested && !settings.textToSpeech) return;
+    speakTextChunked(text, {
+      rate: 0.95,
+      pitch: 1,
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false),
+      onError: () => setIsSpeaking(false),
+    });
   };
 
   const stopSpeaking = () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-    }
+    stopSpeechSynthesis();
+    setIsSpeaking(false);
   };
+
+  useEffect(() => {
+    if (!settings.textToSpeech && isSpeaking) {
+      stopSpeaking();
+    }
+  }, [settings.textToSpeech]);
 
   return (
     <AccessibilityContext.Provider

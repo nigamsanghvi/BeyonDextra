@@ -40,30 +40,66 @@ export const getThreads = async (req, res, next) => {
   }
 };
 
-// @desc    Get community stats & top contributors from MongoDB
+// @desc    Get real community stats & top contributors from MongoDB
 // @route   GET /api/community/stats
 // @access  Public
 export const getCommunityStats = async (req, res, next) => {
   try {
-    const [totalMembers, threads, topUsers] = await Promise.all([
+    const [totalMembers, threads, activeUsers] = await Promise.all([
       User.countDocuments({ status: { $ne: 'inactive' } }),
-      CommunityThread.find({}).select('replies author'),
-      User.find({ status: { $ne: 'inactive' } })
-        .select('name avatar xp role')
-        .sort({ xp: -1 })
-        .limit(5),
+      CommunityThread.find({}).select('author authorName replies likes isSolved'),
+      User.find({ status: { $ne: 'inactive' } }).select('name avatar xp level role'),
     ]);
 
     const totalReplies = threads.reduce((sum, t) => sum + (t.replies?.length || 0), 0);
-    const medals = ['🏆', '🥈', '🥉', '⭐', '✨'];
+    const solvedThreads = threads.filter((t) => t.isSolved).length;
+    const totalLikes = threads.reduce((sum, t) => sum + (t.likes?.length || 0), 0);
 
-    const topContributors = topUsers.map((u, idx) => ({
-      _id: u._id,
-      name: u.name,
-      avatar: u.avatar || '👤',
-      points: u.xp || 0,
-      badge: medals[idx] || '⭐',
-    }));
+    // Compute real per-user community contributions from threads, replies, and likes
+    const contribMap = new Map();
+    for (const u of activeUsers) {
+      contribMap.set(u._id.toString(), {
+        _id: u._id,
+        name: u.name,
+        avatar: u.avatar || '👤',
+        xp: u.xp || 0,
+        level: u.level || 1,
+        threadsCount: 0,
+        repliesCount: 0,
+        likesReceived: 0,
+      });
+    }
+
+    for (const t of threads) {
+      const authorId = t.author?.toString();
+      if (authorId && contribMap.has(authorId)) {
+        const entry = contribMap.get(authorId);
+        entry.threadsCount += 1;
+        entry.likesReceived += (t.likes?.length || 0);
+      }
+      for (const r of t.replies || []) {
+        const replyAuthorId = r.author?.toString();
+        if (replyAuthorId && contribMap.has(replyAuthorId)) {
+          contribMap.get(replyAuthorId).repliesCount += 1;
+        }
+      }
+    }
+
+    const medals = ['🏆', '🥈', '🥉', '⭐', '✨'];
+    const sortedContributors = Array.from(contribMap.values())
+      .map((c) => {
+        const communityScore = c.threadsCount * 15 + c.repliesCount * 10 + c.likesReceived * 5;
+        return {
+          ...c,
+          points: communityScore,
+        };
+      })
+      .sort((a, b) => b.points - a.points || b.xp - a.xp || a.name.localeCompare(b.name))
+      .slice(0, 5)
+      .map((c, idx) => ({
+        ...c,
+        badge: medals[idx] || '⭐',
+      }));
 
     res.status(200).json({
       success: true,
@@ -71,7 +107,9 @@ export const getCommunityStats = async (req, res, next) => {
         totalMembers,
         totalDiscussions: threads.length,
         totalReplies,
-        topContributors,
+        solvedThreads,
+        totalLikes,
+        topContributors: sortedContributors,
       },
     });
   } catch (error) {

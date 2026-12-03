@@ -83,7 +83,7 @@ export const getUserProfile = async (req, res, next) => {
         stats: {
           activeCourses: formattedEnrollments.length,
           coursesCompleted: certificates.length,
-          hoursLearned: Math.max(1, Math.round((totalWatchSeconds / 3600) * 10) / 10),
+          hoursLearned: Math.round((totalWatchSeconds / 3600) * 10) / 10,
           totalWatchSeconds,
           badgesEarned: (user.badges || []).length,
           streak: user.streak || 1,
@@ -223,7 +223,7 @@ export const getLeaderboard = async (req, res, next) => {
     const limit = Math.min(50, parseInt(req.query.limit || '20', 10));
     const users = await User.find({ status: { $ne: 'inactive' } })
       .select('name avatar xp level badges streak role')
-      .sort({ xp: -1 })
+      .sort({ xp: -1, streak: -1, name: 1 })
       .limit(limit);
 
     const leaderboard = users.map((u, index) => ({

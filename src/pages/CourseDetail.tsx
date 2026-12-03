@@ -229,7 +229,7 @@ export default function CourseDetailPage() {
                 <div className="mt-6 pt-6 border-t border-border space-y-3 text-sm">
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-muted-foreground" />
-                    <span>{course.duration_hours || 4} hours of accessible content</span>
+                    <span>{course.duration || `${course.duration_hours || 1} hours`} of accessible content</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-muted-foreground" />

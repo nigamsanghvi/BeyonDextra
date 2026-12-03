@@ -24,7 +24,7 @@ router.get('/featured', async (req, res, next) => {
   try {
     const data = await Course.find({ isPublished: true })
       .select('title category description thumbnail level duration rating')
-      .sort({ enrolledCount: -1 }).limit(3).lean();
+      .sort({ enrolledCount: -1 }).limit(6).lean();
     res.json({ success: true, data });
   } catch (error) { next(error); }
 });

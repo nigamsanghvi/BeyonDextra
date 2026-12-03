@@ -466,5 +466,229 @@ export function starterCatalog(instructor = { name: "BeyonDextra" }) {
         },
       ],
     },
+    {
+      title: 'Inclusive Mobile App Accessibility (iOS & Android)',
+      description: 'Design and build mobile apps that work seamlessly with VoiceOver, TalkBack, Dynamic Type, and switch access controls.',
+      instructor: instructor._id,
+      instructorName: 'Sarah Williams',
+      thumbnail: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60',
+      duration: '3 weeks',
+      duration_hours: 5,
+      level: 'intermediate',
+      category: 'Mobile Development',
+      rating: 4.8,
+      enrolledCount: 640,
+      accessibilityFeatures: ['Screen Reader Ready', 'Lesson Notes', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Mobile Screen Readers & Touch Targets',
+          order: 1,
+          lessons: [
+            {
+              title: 'VoiceOver, TalkBack & Accessible Touch Targets',
+              type: 'video',
+              duration: '12 min',
+              duration_minutes: 12,
+              content_url: 'https://www.youtube.com/watch?v=20SHvU2PKsM',
+              lesson_notes: 'Mobile accessibility requires minimum 44x44pt (iOS) or 48x48dp (Android) touch targets, meaningful content descriptions, and logical swipe order for VoiceOver and TalkBack.',
+              hasAudioDescription: true,
+              order: 1,
+              resources: [
+                {
+                  title: 'Mobile Accessibility Quick Checklist',
+                  type: 'checklist',
+                  description: 'Touch target sizes, Dynamic Type, and screen reader label guidelines.',
+                  content: '1. Minimum touch target: 48x48dp / 44x44pt.\n2. Provide accessibilityLabel / contentDescription for icon buttons.\n3. Support text scaling up to 200% without truncation.',
+                },
+              ],
+              quiz: {
+                title: 'Mobile Accessibility Check',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What is the recommended minimum touch target size on Android Material Guidelines?',
+                    options: [
+                      { text: '48 x 48 dp', is_correct: true },
+                      { text: '16 x 16 dp', is_correct: false },
+                      { text: '24 x 24 dp', is_correct: false },
+                    ],
+                    explanation: '48 x 48 dp ensures comfortable tapping for users with motor impairments.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'AI Tools & Voice-First Productivity Workflows',
+      description: 'Leverage speech-to-text, AI summarization, screen-reader-friendly prompts, and hands-free automation to supercharge daily learning.',
+      instructor: instructor._id,
+      instructorName: 'James Chen',
+      thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=60',
+      duration: '3 weeks',
+      duration_hours: 5,
+      level: 'beginner',
+      category: 'AI & Assistive Tech',
+      rating: 4.9,
+      enrolledCount: 1210,
+      accessibilityFeatures: ['Voice Controls', 'Text-to-Speech Ready', 'Lesson Notes'],
+      modules: [
+        {
+          title: 'Module 1: Voice Prompts & Structured Summaries',
+          order: 1,
+          lessons: [
+            {
+              title: 'Designing Hands-Free AI Study Workflows',
+              type: 'video',
+              duration: '11 min',
+              duration_minutes: 11,
+              content_url: 'https://www.youtube.com/watch?v=zjkBMFhNj_g',
+              lesson_notes: 'Combine browser speech recognition, structured bullet-point prompts, and audio readback to study complex technical topics without heavy typing.',
+              hasAudioDescription: true,
+              order: 1,
+              resources: [
+                {
+                  title: 'Accessible Prompt Templates',
+                  type: 'guide',
+                  description: 'Prompt patterns for plain-language summaries and step-by-step breakdowns.',
+                  content: 'Ask for concise headings, numbered steps, and plain-language definitions for faster audio scanning.',
+                },
+              ],
+              quiz: {
+                title: 'AI & Voice Workflows Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What output format makes AI responses easiest to scan with a screen reader?',
+                    options: [
+                      { text: 'Clear headings and concise numbered or bulleted lists', is_correct: true },
+                      { text: 'Unformatted walls of text with ASCII tables', is_correct: false },
+                      { text: 'All-caps paragraphs', is_correct: false },
+                    ],
+                    explanation: 'Structured headings and lists allow quick keyboard navigation between sections.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Cybersecurity Essentials & Accessible Authentication',
+      description: 'Learn network security basics, phishing defense, password managers, passkeys, and WCAG-compliant accessible MFA flows.',
+      instructor: instructor._id,
+      instructorName: instructor.name,
+      thumbnail: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=60',
+      duration: '4 weeks',
+      duration_hours: 6,
+      level: 'intermediate',
+      category: 'Cybersecurity',
+      rating: 4.8,
+      enrolledCount: 770,
+      accessibilityFeatures: ['Lesson Notes', 'Interactive Quizzes', 'Keyboard Focus'],
+      modules: [
+        {
+          title: 'Module 1: Accessible Auth & Threat Awareness',
+          order: 1,
+          lessons: [
+            {
+              title: 'Passkeys, Password Managers & WCAG 2.2 Accessible Auth',
+              type: 'video',
+              duration: '13 min',
+              duration_minutes: 13,
+              content_url: 'https://www.youtube.com/watch?v=inWWhr5tnEA',
+              lesson_notes: 'WCAG 2.2 Accessible Authentication avoids cognitive function tests by allowing password manager paste support, passkeys, and biometrics.',
+              hasAudioDescription: true,
+              order: 1,
+              resources: [
+                {
+                  title: 'Accessible Authentication Checklist',
+                  type: 'checklist',
+                  description: 'Ensuring login and MFA flows work for everyone.',
+                  content: '1. Never block paste in password fields.\n2. Support WebAuthn / passkeys.\n3. Avoid timed-out OTPs without extension options.',
+                },
+              ],
+              quiz: {
+                title: 'Accessible Security Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'Why should login forms never disable pasting into the password field?',
+                    options: [
+                      { text: 'It blocks password managers and increases cognitive load for users', is_correct: true },
+                      { text: 'It makes HTTPS stop working', is_correct: false },
+                      { text: 'It disables CSS styling', is_correct: false },
+                    ],
+                    explanation: 'Password managers rely on pasting strong unique passwords without memorization.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Cloud Computing & Inclusive DevOps Foundations',
+      description: 'Understand cloud architecture, containers, CI/CD pipelines, and automated accessibility linting in modern deployment workflows.',
+      instructor: instructor._id,
+      instructorName: 'James Chen',
+      thumbnail: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=60',
+      duration: '4 weeks',
+      duration_hours: 6,
+      level: 'intermediate',
+      category: 'Cloud & DevOps',
+      rating: 4.8,
+      enrolledCount: 590,
+      accessibilityFeatures: ['Code Examples', 'Lesson Notes', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Cloud Basics & Automated Checks',
+          order: 1,
+          lessons: [
+            {
+              title: 'Containers, CI Pipelines & Accessibility Gates',
+              type: 'video',
+              duration: '14 min',
+              duration_minutes: 14,
+              content_url: 'https://www.youtube.com/watch?v=M988_fsOSWo',
+              lesson_notes: 'Integrating automated axe-core and Lighthouse accessibility checks directly into CI/CD pipelines prevents regressions before code reaches production.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'CI Accessibility Check Example',
+                  type: 'code',
+                  description: 'Sample npm script to run automated accessibility audits.',
+                  content: 'npx @axe-core/cli http://localhost:5173 --exit',
+                },
+              ],
+              quiz: {
+                title: 'Cloud & CI Accessibility Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What is a key benefit of running automated accessibility checks in CI/CD?',
+                    options: [
+                      { text: 'Catching regressions like missing labels or low contrast before deployment', is_correct: true },
+                      { text: 'Replacing all manual keyboard testing completely', is_correct: false },
+                      { text: 'Removing the need for semantic HTML', is_correct: false },
+                    ],
+                    explanation: 'Automated checks catch common regressions early while complementing manual testing.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
   ];
 }

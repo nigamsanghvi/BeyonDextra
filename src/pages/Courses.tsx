@@ -116,6 +116,7 @@ export default function CoursesPage() {
 
   // Quiz state for YouTube videos
   const [quizVideo, setQuizVideo] = useState<YouTubeVideo | null>(null);
+  const [quizChapter, setQuizChapter] = useState<{ title: string; startSeconds: number; endSeconds: number } | null>(null);
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
   const [quizLoading, setQuizLoading] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -125,6 +126,8 @@ export default function CoursesPage() {
   const [quizFinished, setQuizFinished] = useState(false);
   const [_, setForceUpdate] = useState(0);
   const [playingVideo, setPlayingVideo] = useState<YouTubeVideo | null>(null);
+  const [playingStartSeconds, setPlayingStartSeconds] = useState<number>(0);
+  const [playingTitle, setPlayingTitle] = useState<string>('');
 
   // Load MongoDB Platform Courses
   useEffect(() => {
@@ -167,10 +170,10 @@ export default function CoursesPage() {
       setHasSearched(true);
       setExpandedPlaylist(null);
       const langSuffix = currentLanguage !== 'en' ? ` ${currentLanguage}` : '';
-      searchPlaylists(q + langSuffix, 6);
+      searchPlaylists(q + langSuffix, 8);
     } else {
       fetchSuggestions();
-      searchPlaylists('Accessible Web Development Python', 4);
+      searchPlaylists('Accessible Web Development Python', 8);
     }
   }, [user?.id, searchParams, currentLanguage]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -200,11 +203,13 @@ export default function CoursesPage() {
     setHasSearched(true);
     setExpandedPlaylist(null);
     const langSuffix = currentLanguage !== 'en' ? ` ${currentLanguage}` : '';
-    await searchPlaylists(q + langSuffix, 6);
+    await searchPlaylists(q + langSuffix, 8);
   };
 
-  const openVideo = (video: YouTubeVideo) => {
+  const openVideo = (video: YouTubeVideo, startSeconds = 0, customTitle?: string) => {
     setPlayingVideo(video);
+    setPlayingStartSeconds(startSeconds);
+    setPlayingTitle(customTitle ? `${video.title} — ${customTitle}` : video.title);
     const alreadyWatched = getProgress()[video.videoId];
     setProgress(video.videoId, true);
     setForceUpdate((p) => p + 1);
@@ -228,10 +233,18 @@ export default function CoursesPage() {
     }
   };
 
-  const closeVideo = () => setPlayingVideo(null);
+  const closeVideo = () => {
+    setPlayingVideo(null);
+    setPlayingStartSeconds(0);
+    setPlayingTitle('');
+  };
 
-  const startQuiz = async (video: YouTubeVideo) => {
+  const startQuiz = async (
+    video: YouTubeVideo,
+    chapter?: { title: string; startSeconds: number; endSeconds: number } | null
+  ) => {
     setQuizVideo(video);
+    setQuizChapter(chapter || null);
     setQuizLoading(true);
     setQuizQuestions([]);
     setCurrentQuestion(0);
@@ -240,7 +253,18 @@ export default function CoursesPage() {
     setScore(0);
     setQuizFinished(false);
 
-    const questions = await generateQuiz(video.title, video.description, video.videoId);
+    const questions = await generateQuiz(
+      video.title,
+      video.description,
+      video.videoId,
+      chapter
+        ? {
+            chapterTitle: chapter.title,
+            startSeconds: chapter.startSeconds,
+            endSeconds: chapter.endSeconds,
+          }
+        : undefined
+    );
     setQuizQuestions(questions);
     setQuizLoading(false);
   };
@@ -281,6 +305,7 @@ export default function CoursesPage() {
 
   const closeQuiz = () => {
     setQuizVideo(null);
+    setQuizChapter(null);
     setQuizQuestions([]);
   };
 
@@ -550,7 +575,7 @@ export default function CoursesPage() {
                             className="w-full aspect-video object-cover rounded-lg"
                           />
                           <span className="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded">
-                            {playlist.videoCount} videos
+                            {playlist.videoCount} videos{playlist.duration ? ` • ${playlist.duration}` : ''}
                           </span>
                         </div>
                         <div className="flex-1 min-w-0">
@@ -607,41 +632,86 @@ export default function CoursesPage() {
                             <div className="mt-4 pt-4 border-t border-border space-y-2">
                               {playlist.videos.map((video, vIdx) => {
                                 const isWatched = getProgress()[video.videoId];
+                                const chapters = Array.isArray(video.chapters) ? video.chapters : [];
                                 return (
-                                  <div
-                                    key={video.videoId}
-                                    className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                                      isWatched ? 'bg-success/10' : 'hover:bg-muted/50'
-                                    }`}
-                                  >
-                                    <span
-                                      className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium ${
-                                        isWatched
-                                          ? 'bg-success text-success-foreground'
-                                          : 'bg-muted text-muted-foreground'
+                                  <div key={video.videoId} className="space-y-1.5">
+                                    <div
+                                      className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
+                                        isWatched ? 'bg-success/10' : 'hover:bg-muted/50'
                                       }`}
                                     >
-                                      {isWatched ? <CheckCircle2 className="w-4 h-4" /> : vIdx + 1}
-                                    </span>
-                                    <div className="flex-1 min-w-0">
-                                      <p className="font-medium text-sm line-clamp-1">{video.title}</p>
-                                      <p className="text-xs text-muted-foreground">{video.channelTitle}</p>
-                                    </div>
-                                    <div className="flex items-center gap-2 flex-shrink-0">
-                                      <Button
-                                        size="sm"
-                                        variant="ghost"
-                                        onClick={() => startQuiz(video)}
-                                        className="text-xs"
+                                      <span
+                                        className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium ${
+                                          isWatched
+                                            ? 'bg-success text-success-foreground'
+                                            : 'bg-muted text-muted-foreground'
+                                        }`}
                                       >
-                                        <BookOpen className="w-3.5 h-3.5 mr-1" />
-                                        Quiz
-                                      </Button>
-                                      <Button size="sm" onClick={() => openVideo(video)}>
-                                        <Play className="w-3.5 h-3.5 mr-1" />
-                                        Watch
-                                      </Button>
+                                        {isWatched ? <CheckCircle2 className="w-4 h-4" /> : vIdx + 1}
+                                      </span>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-medium text-sm line-clamp-1">{video.title}</p>
+                                        <p className="text-xs text-muted-foreground">
+                                          {video.channelTitle}
+                                          {video.duration ? ` • ${video.duration}` : ''}
+                                          {chapters.length >= 2 ? ` • ${chapters.length} chapters` : ''}
+                                        </p>
+                                      </div>
+                                      <div className="flex items-center gap-2 flex-shrink-0">
+                                        <Button
+                                          size="sm"
+                                          variant="ghost"
+                                          onClick={() => startQuiz(video)}
+                                          className="text-xs"
+                                        >
+                                          <BookOpen className="w-3.5 h-3.5 mr-1" />
+                                          Quiz
+                                        </Button>
+                                        <Button size="sm" onClick={() => openVideo(video)}>
+                                          <Play className="w-3.5 h-3.5 mr-1" />
+                                          Watch
+                                        </Button>
+                                      </div>
                                     </div>
+                                    {chapters.length >= 2 && (
+                                      <div className="ml-10 pl-3 border-l-2 border-primary/20 space-y-1">
+                                        {chapters.map((ch, cIdx) => (
+                                          <div
+                                            key={`${video.videoId}-ch-${cIdx}`}
+                                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-muted/30 hover:bg-muted/60 text-xs"
+                                          >
+                                            <div className="min-w-0 flex-1">
+                                              <span className="font-medium text-foreground line-clamp-1">
+                                                Ch {cIdx + 1}: {ch.title}
+                                              </span>
+                                              {ch.duration && (
+                                                <span className="text-muted-foreground"> ({ch.duration})</span>
+                                              )}
+                                            </div>
+                                            <div className="flex items-center gap-1 flex-shrink-0">
+                                              <Button
+                                                size="sm"
+                                                variant="ghost"
+                                                className="h-7 px-2 text-xs"
+                                                onClick={() => startQuiz(video, ch)}
+                                              >
+                                                <BookOpen className="w-3 h-3 mr-1" />
+                                                Quiz
+                                              </Button>
+                                              <Button
+                                                size="sm"
+                                                variant="outline"
+                                                className="h-7 px-2 text-xs"
+                                                onClick={() => openVideo(video, ch.startSeconds, ch.title)}
+                                              >
+                                                <Play className="w-3 h-3 mr-1" />
+                                                Play
+                                              </Button>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
                                   </div>
                                 );
                               })}
@@ -677,7 +747,9 @@ export default function CoursesPage() {
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h2 className="font-display font-bold text-lg">Video Quiz</h2>
+                  <h2 className="font-display font-bold text-lg">
+                    {quizChapter ? `Chapter Quiz: ${quizChapter.title}` : 'Video Quiz'}
+                  </h2>
                   <p className="text-sm text-muted-foreground line-clamp-1">{quizVideo.title}</p>
                 </div>
                 <button onClick={closeQuiz} className="p-1 hover:bg-muted rounded-md" aria-label="Close quiz">
@@ -695,7 +767,7 @@ export default function CoursesPage() {
               {!quizLoading && quizQuestions.length === 0 && (
                 <div className="text-center py-8">
                   <p className="text-muted-foreground">Could not generate quiz. Try again.</p>
-                  <Button className="mt-4" onClick={() => startQuiz(quizVideo)}>
+                  <Button className="mt-4" onClick={() => startQuiz(quizVideo, quizChapter)}>
                     Retry
                   </Button>
                 </div>
@@ -773,7 +845,7 @@ export default function CoursesPage() {
                     <Button variant="outline" onClick={closeQuiz}>
                       Close
                     </Button>
-                    <Button onClick={() => startQuiz(quizVideo)}>Retake Quiz</Button>
+                    <Button onClick={() => startQuiz(quizVideo, quizChapter)}>Retake Quiz</Button>
                   </div>
                 </div>
               )}
@@ -800,10 +872,10 @@ export default function CoursesPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-white font-semibold line-clamp-1 flex-1 mr-4">{playingVideo.title}</h3>
+                <h3 className="text-white font-semibold line-clamp-1 flex-1 mr-4">{playingTitle || playingVideo.title}</h3>
                 <div className="flex items-center gap-2">
                   <a
-                    href={`https://www.youtube.com/watch?v=${playingVideo.videoId}`}
+                    href={`https://www.youtube.com/watch?v=${playingVideo.videoId}${playingStartSeconds > 0 ? `&t=${playingStartSeconds}s` : ''}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/70 hover:text-white text-sm flex items-center gap-1"
@@ -817,8 +889,8 @@ export default function CoursesPage() {
               </div>
               <div className="aspect-video rounded-lg overflow-hidden bg-black">
                 <iframe
-                  src={`https://www.youtube.com/embed/${playingVideo.videoId}?autoplay=1`}
-                  title={playingVideo.title}
+                  src={`https://www.youtube.com/embed/${playingVideo.videoId}?autoplay=1${playingStartSeconds > 0 ? `&start=${Math.floor(playingStartSeconds)}` : ''}`}
+                  title={playingTitle || playingVideo.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full"

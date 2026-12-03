@@ -87,6 +87,7 @@ const AIChat = () => {
     isPlaying,
     isRecording,
     isProcessing,
+    interimTranscript,
     playText,
     stopPlaying,
     startRecording,
@@ -519,11 +520,10 @@ const AIChat = () => {
                               variant="ghost"
                               size="sm"
                               className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                              onClick={() => playText(message.content)}
-                              disabled={isPlaying}
+                              onClick={() => (isPlaying ? stopPlaying() : playText(message.content))}
                             >
                               <Volume2 className="h-3.5 w-3.5 mr-1" />
-                              Listen
+                              {isPlaying ? 'Stop' : 'Listen'}
                             </Button>
                             {isLastAssistant && (
                               <Button
@@ -571,10 +571,10 @@ const AIChat = () => {
             <div className="max-w-3xl mx-auto flex gap-2">
               <Input
                 ref={inputRef}
-                value={inputMessage}
+                value={isRecording ? (interimTranscript ? `${inputMessage} ${interimTranscript}`.trim() : inputMessage) : inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={isRecording ? 'Recording... Click stop to transcribe' : t('chat.input')}
+                placeholder={isRecording ? 'Listening… speak now, then click Stop' : t('chat.input')}
                 disabled={isLoading || isRecording}
                 className={`flex-1 h-11 ${isRecording ? 'border-destructive bg-destructive/10' : ''}`}
                 aria-label="Chat message input"

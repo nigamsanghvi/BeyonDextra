@@ -306,10 +306,20 @@ export const platformApi = {
   getYoutubeSuggestions: (q?: string) =>
     request(`/platform/youtube/suggestions${q ? `?q=${encodeURIComponent(q)}` : ''}`, { method: 'GET' }),
 
-  generateYoutubeQuiz: (videoTitle: string, videoDescription: string, videoId?: string) =>
+  generateYoutubeQuiz: (
+    videoTitle: string,
+    videoDescription: string,
+    videoId?: string,
+    chapter?: { chapterTitle?: string; startSeconds?: number; endSeconds?: number }
+  ) =>
     request('/platform/youtube/quiz', {
       method: 'POST',
-      body: JSON.stringify({ videoTitle, videoDescription, videoId }),
+      body: JSON.stringify({
+        videoTitle,
+        videoDescription,
+        videoId,
+        ...(chapter || {}),
+      }),
     }),
 
   recordYoutubeProgress: (payload: {

@@ -15,7 +15,9 @@ import {
   fetchLiveYouTubeCourses,
   fetchYouTubeAutocomplete,
   fetchYouTubeVideoDetails,
+  formatCourseTotalDuration,
 } from '../utils/youtubeFetcher.js';
+import { generateVideoLearningQuiz } from '../utils/youtubeQuizGenerator.js';
 
 const getOptionalUserId = async (req) => {
   try {
@@ -30,31 +32,37 @@ const getOptionalUserId = async (req) => {
   }
 };
 
-// @desc    Get public platform stats from MongoDB
+// @desc    Get real public platform stats from MongoDB
 // @route   GET /api/platform/stats
 // @access  Public
 export const getPlatformStats = async (req, res, next) => {
   try {
-    const [usersCount, coursesCount, enrollments, threadsCount] = await Promise.all([
-      User.countDocuments({}),
-      Course.countDocuments({}),
+    const [usersCount, courses, enrollments, threadsCount] = await Promise.all([
+      User.countDocuments({ status: { $ne: 'inactive' } }),
+      Course.find({ isPublished: true }).select('modules.lessons._id'),
       Enrollment.find({}).select('progress'),
       CommunityThread.countDocuments({}),
     ]);
 
+    const totalLessons = courses.reduce(
+      (sum, c) => sum + (c.modules || []).reduce((mSum, m) => mSum + (m.lessons?.length || 0), 0),
+      0
+    );
+
     const avgCompletion =
       enrollments.length > 0
         ? Math.round(enrollments.reduce((s, e) => s + (e.progress || 0), 0) / enrollments.length)
-        : 98;
+        : 0;
 
     res.status(200).json({
       success: true,
       data: {
         totalUsers: usersCount,
-        totalCourses: coursesCount,
+        totalCourses: courses.length,
+        totalLessons,
         totalEnrollments: enrollments.length,
         totalDiscussions: threadsCount,
-        completionRate: avgCompletion || 98,
+        completionRate: avgCompletion,
       },
     });
   } catch (error) {
@@ -170,7 +178,7 @@ export const toggleEventRsvp = async (req, res, next) => {
 export const searchYoutubePlaylists = async (req, res, next) => {
   try {
     const query = (req.query.q || '').toString().trim();
-    const maxResults = Math.min(8, parseInt(req.query.maxResults || '5', 10));
+    const maxResults = Math.min(12, parseInt(req.query.maxResults || '8', 10));
     const userId = await getOptionalUserId(req);
 
     // Record search query for personalized suggestions
@@ -359,94 +367,30 @@ export const getYoutubeSuggestions = async (req, res, next) => {
   }
 };
 
-// @desc    Generate contextual quiz for a YouTube video using live video details + MongoDB
+// @desc    Generate contextual multi-question quiz for a YouTube video or chapter
 // @route   POST /api/platform/youtube/quiz
 // @access  Public
 export const generateYoutubeQuiz = async (req, res, next) => {
   try {
-    const { videoId = '', videoTitle = 'Lesson Video', videoDescription = '' } = req.body || {};
+    const {
+      videoId = '',
+      videoTitle = 'Lesson Video',
+      videoDescription = '',
+      chapterTitle = '',
+      startSeconds = 0,
+      endSeconds = 0,
+      count = 5,
+    } = req.body || {};
 
-    let richDesc = videoDescription;
-    let keywords = [];
-    if (videoId) {
-      const details = await fetchYouTubeVideoDetails(videoId);
-      if (details) {
-        richDesc = details.shortDescription || richDesc;
-        keywords = details.keywords || [];
-      }
-    }
-
-    const combined = `${videoTitle} ${richDesc} ${keywords.join(' ')}`.toLowerCase();
-
-    // Match relevant course quiz questions in MongoDB
-    const courses = await Course.find({}).select('title category modules.lessons.title modules.lessons.quiz');
-    const matchedQuestions = [];
-
-    for (const c of courses) {
-      const catWords = c.category.toLowerCase().split(/\s+/);
-      const isMatch = catWords.some((w) => w.length > 2 && combined.includes(w));
-      if (isMatch) {
-        for (const mod of c.modules || []) {
-          for (const les of mod.lessons || []) {
-            for (const q of les.quiz?.questions || []) {
-              const correctIdx = q.options.findIndex((o) => o.is_correct);
-              if (correctIdx >= 0 && q.options.length >= 2) {
-                matchedQuestions.push({
-                  question: q.question_text,
-                  options: q.options.map((o) => o.text),
-                  correctIndex: correctIdx,
-                  explanation: q.explanation || 'From BeyonDextra course curriculum.',
-                });
-              }
-            }
-          }
-        }
-      }
-    }
-
-    if (matchedQuestions.length >= 2) {
-      return res.status(200).json({ success: true, data: matchedQuestions.slice(0, 3) });
-    }
-
-    const topicSnippet = keywords.slice(0, 3).join(', ') || videoTitle.slice(0, 50);
-    const cleanSummary = richDesc
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 95);
-
-    const questions = [
-      {
-        question: `Which key topics are covered in "${videoTitle.slice(0, 55)}"?`,
-        options: [
-          cleanSummary || `Core principles and hands-on examples of ${topicSnippet}`,
-          'Unrelated legacy hardware assembly',
-          'Disabling user interaction controls',
-        ],
-        correctIndex: 0,
-        explanation: `This video focuses on ${topicSnippet}.`,
-      },
-      {
-        question: 'Which habit best reinforces retention while learning from video courses?',
-        options: [
-          'Pausing to code/practice examples and reviewing transcripts or notes',
-          'Skipping all hands-on practice',
-          'Never testing understanding with quizzes',
-        ],
-        correctIndex: 0,
-        explanation: 'Active recall and hands-on practice dramatically improve skill retention.',
-      },
-      {
-        question: 'How can learners make video tutorials more accessible on BeyonDextra?',
-        options: [
-          'Adjust playback speed, use captions/transcripts, and enable high-contrast or dyslexia-friendly views',
-          'Remove all keyboard shortcuts',
-          'Hide progress tracking',
-        ],
-        correctIndex: 0,
-        explanation: 'BeyonDextra pairs video learning with WCAG 2.2 visual, reading, and audio tools.',
-      },
-    ];
+    const questions = await generateVideoLearningQuiz({
+      videoId,
+      videoTitle,
+      videoDescription,
+      chapterTitle,
+      startSeconds: Number(startSeconds) || 0,
+      endSeconds: Number(endSeconds) || 0,
+      count: Math.min(8, Math.max(3, Number(count) || 5)),
+    });
 
     res.status(200).json({ success: true, data: questions });
   } catch (error) {
