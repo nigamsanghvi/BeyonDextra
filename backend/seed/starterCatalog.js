@@ -690,5 +690,397 @@ export function starterCatalog(instructor = { name: "BeyonDextra" }) {
         },
       ],
     },
+    {
+      title: 'SQL & Relational Databases Full Course',
+      description: 'Master SQL queries, schema design, joins, aggregations, nested queries, and relational database modeling from scratch.',
+      instructor: instructor._id,
+      instructorName: 'freeCodeCamp.org',
+      thumbnail: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&auto=format&fit=crop&q=60',
+      duration: '4h 21m',
+      duration_hours: 4.3,
+      level: 'beginner',
+      category: 'Data Science',
+      rating: 4.9,
+      enrolledCount: 1340,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Captions Ready', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: SQL Foundations & Queries',
+          order: 1,
+          lessons: [
+            {
+              title: 'Tables, Primary Keys, SELECT & Joins',
+              type: 'video',
+              duration: '4h 21m',
+              duration_minutes: 261,
+              content_url: 'https://www.youtube.com/watch?v=HXV3zeQKqGY',
+              lesson_notes: 'Complete beginner-to-intermediate relational database course covering CREATE TABLE, INSERT, UPDATE, WHERE filters, aggregate functions, GROUP BY, and JOIN queries.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'SQL Query Quick Reference',
+                  type: 'code',
+                  description: 'Essential SELECT, JOIN, and GROUP BY patterns.',
+                  content: 'SELECT name, COUNT(*) FROM enrollments GROUP BY name ORDER BY COUNT(*) DESC;',
+                },
+              ],
+              quiz: {
+                title: 'SQL & Databases Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'Which SQL clause filters rows before grouping or returning results?',
+                    options: [
+                      { text: 'WHERE', is_correct: true },
+                      { text: 'ORDER BY', is_correct: false },
+                      { text: 'INSERT INTO', is_correct: false },
+                    ],
+                    explanation: 'WHERE filters individual rows matching a condition.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Node.js & Express.js Backend Development',
+      description: 'Build scalable REST APIs, middleware, routing, async patterns, and server-side applications with Node.js and Express.',
+      instructor: instructor._id,
+      instructorName: 'freeCodeCamp.org',
+      thumbnail: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&auto=format&fit=crop&q=60',
+      duration: '8h 17m',
+      duration_hours: 8.3,
+      level: 'intermediate',
+      category: 'Web Development',
+      rating: 4.9,
+      enrolledCount: 1180,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Code Guides', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Node.js Runtime & Express APIs',
+          order: 1,
+          lessons: [
+            {
+              title: 'HTTP Modules, Express Routing & Middleware',
+              type: 'video',
+              duration: '8h 17m',
+              duration_minutes: 497,
+              content_url: 'https://www.youtube.com/watch?v=Oe421EPjeBE',
+              lesson_notes: 'Build production Express REST APIs with structured routes, custom middleware, async error handling, and JSON request/response pipelines.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'Express Middleware Pattern',
+                  type: 'code',
+                  description: 'Standard Express route and middleware signature.',
+                  content: 'app.use((req, res, next) => { console.log(req.method, req.url); next(); });',
+                },
+              ],
+              quiz: {
+                title: 'Node.js & Express Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What does calling next() inside an Express middleware function do?',
+                    options: [
+                      { text: 'Passes control to the next matching middleware or route handler', is_correct: true },
+                      { text: 'Restarts the Node.js server process', is_correct: false },
+                      { text: 'Deletes the incoming request headers', is_correct: false },
+                    ],
+                    explanation: 'next() forwards execution down the Express middleware chain.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Git & GitHub Version Control Mastery',
+      description: 'Learn branching, merging, pull requests, resolving merge conflicts, and keyboard-friendly collaborative Git workflows.',
+      instructor: instructor._id,
+      instructorName: 'freeCodeCamp.org',
+      thumbnail: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=800&auto=format&fit=crop&q=60',
+      duration: '1h 21m',
+      duration_hours: 1.4,
+      level: 'beginner',
+      category: 'Cloud & DevOps',
+      rating: 4.8,
+      enrolledCount: 1090,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'CLI Workflows', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Git Fundamentals & Collaboration',
+          order: 1,
+          lessons: [
+            {
+              title: 'Commits, Branches, Merging & Pull Requests',
+              type: 'video',
+              duration: '1h 21m',
+              duration_minutes: 81,
+              content_url: 'https://www.youtube.com/watch?v=mAFoROnOfHs',
+              lesson_notes: 'Hands-on walkthrough of git init, staging, committing, branching, merging, resolving conflicts, and collaborating via GitHub pull requests.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'Essential Git Commands',
+                  type: 'code',
+                  description: 'Common daily Git CLI commands.',
+                  content: 'git status\ngit switch -c feature-branch\ngit add .\ngit commit -m "Describe change"\ngit push -u origin feature-branch',
+                },
+              ],
+              quiz: {
+                title: 'Git & GitHub Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'Which command stages modified files before creating a Git commit?',
+                    options: [
+                      { text: 'git add', is_correct: true },
+                      { text: 'git clone', is_correct: false },
+                      { text: 'git log', is_correct: false },
+                    ],
+                    explanation: 'git add places changes into the staging area for the next commit.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'TypeScript for Modern Web Apps',
+      description: 'Write safer, strongly typed JavaScript with interfaces, generics, union types, and compiler tooling.',
+      instructor: instructor._id,
+      instructorName: 'Programming with Mosh',
+      thumbnail: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&auto=format&fit=crop&q=60',
+      duration: '1h 4m',
+      duration_hours: 1.1,
+      level: 'intermediate',
+      category: 'Web Development',
+      rating: 4.9,
+      enrolledCount: 970,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Lesson Notes', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: TypeScript Type System',
+          order: 1,
+          lessons: [
+            {
+              title: 'Annotations, Interfaces, Unions & Compiler Config',
+              type: 'video',
+              duration: '1h 4m',
+              duration_minutes: 64,
+              content_url: 'https://www.youtube.com/watch?v=d56mG7DezGs',
+              lesson_notes: 'Learn static type checking, interfaces, type aliases, union types, narrowing, and tsconfig.json setup for React and Node apps.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'TypeScript Interface Example',
+                  type: 'code',
+                  description: 'Typed component props and union types.',
+                  content: 'interface CourseProps { id: string; level: "beginner" | "intermediate" | "advanced"; }',
+                },
+              ],
+              quiz: {
+                title: 'TypeScript Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'When does TypeScript catch type mismatch errors?',
+                    options: [
+                      { text: 'At compile time before the code runs in production', is_correct: true },
+                      { text: 'Only after deploying to a database', is_correct: false },
+                      { text: 'TypeScript never checks types', is_correct: false },
+                    ],
+                    explanation: 'TypeScript performs static type checking during development and compilation.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Figma UI/UX Design & Prototyping',
+      description: 'Design inclusive interfaces, reusable components, auto-layout systems, and interactive prototypes in Figma.',
+      instructor: instructor._id,
+      instructorName: 'Saurabh Saini',
+      thumbnail: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&auto=format&fit=crop&q=60',
+      duration: '3h 9m',
+      duration_hours: 3.2,
+      level: 'beginner',
+      category: 'UX Design',
+      rating: 4.8,
+      enrolledCount: 860,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Visual Design Guides', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Figma Components & Auto Layout',
+          order: 1,
+          lessons: [
+            {
+              title: 'Frames, Auto Layout, Components & Interactive Prototypes',
+              type: 'video',
+              duration: '3h 9m',
+              duration_minutes: 189,
+              content_url: 'https://www.youtube.com/watch?v=WqWldGvZdNw',
+              lesson_notes: 'Create responsive design systems in Figma using frames, auto-layout spacing, reusable component variants, accessible color styles, and clickable prototypes.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'Figma Accessible Design Checklist',
+                  type: 'checklist',
+                  description: 'Design system checks before developer handoff.',
+                  content: '1. Define high-contrast color tokens.\n2. Annotate heading hierarchy and focus states.\n3. Use Auto Layout for responsive text scaling.',
+                },
+              ],
+              quiz: {
+                title: 'Figma UI/UX Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What does Auto Layout in Figma help achieve?',
+                    options: [
+                      { text: 'Frames that adapt cleanly as text length or screen size changes', is_correct: true },
+                      { text: 'Compiling SQL queries automatically', is_correct: false },
+                      { text: 'Disabling contrast ratios', is_correct: false },
+                    ],
+                    explanation: 'Auto Layout keeps padding and alignment consistent when content grows.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Digital Marketing & Inclusive SEO Strategy',
+      description: 'Learn search engine optimization, accessible content marketing, analytics, social strategy, and ethical audience growth.',
+      instructor: instructor._id,
+      instructorName: 'Piyush Sachdeva',
+      thumbnail: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60',
+      duration: '11h 42m',
+      duration_hours: 11.7,
+      level: 'beginner',
+      category: 'Digital Marketing',
+      rating: 4.7,
+      enrolledCount: 810,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Lesson Notes', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: SEO, Content & Analytics',
+          order: 1,
+          lessons: [
+            {
+              title: 'Search Intent, On-Page SEO & Accessible Content',
+              type: 'video',
+              duration: '11h 42m',
+              duration_minutes: 702,
+              content_url: 'https://www.youtube.com/watch?v=n8O1n1bjzdc',
+              lesson_notes: 'Comprehensive digital marketing course covering keyword research, semantic headings for SEO & screen readers, descriptive alt text, and campaign analytics.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'SEO & Accessibility Overlap Guide',
+                  type: 'guide',
+                  description: 'How semantic headings and alt text improve both SEO and accessibility.',
+                  content: 'Clear H1-H3 hierarchy, descriptive image alt text, and video transcripts boost both search visibility and screen-reader usability.',
+                },
+              ],
+              quiz: {
+                title: 'Digital Marketing & SEO Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'Which practice improves both search engine optimization (SEO) and screen-reader accessibility?',
+                    options: [
+                      { text: 'Using clear heading hierarchy, descriptive alt text, and video transcripts', is_correct: true },
+                      { text: 'Hiding all text inside unlabelled images', is_correct: false },
+                      { text: 'Removing page titles and descriptions', is_correct: false },
+                    ],
+                    explanation: 'Search engines and assistive technologies both rely on semantic structure and text alternatives.',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Excel & Accessible Spreadsheet Productivity',
+      description: 'Master formulas, formatting, charts, sorting, and keyboard-accessible spreadsheet workflows for data productivity.',
+      instructor: instructor._id,
+      instructorName: 'Technology for Teachers and Students',
+      thumbnail: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60',
+      duration: '55 min',
+      duration_hours: 0.9,
+      level: 'beginner',
+      category: 'Productivity & Career',
+      rating: 4.8,
+      enrolledCount: 920,
+      accessibilityFeatures: ['Chapter-wise Lessons', 'Keyboard Shortcuts', 'Interactive Quizzes'],
+      modules: [
+        {
+          title: 'Module 1: Formulas, Tables & Charts',
+          order: 1,
+          lessons: [
+            {
+              title: 'Cells, Formulas, Functions & Accessible Tables',
+              type: 'video',
+              duration: '55 min',
+              duration_minutes: 55,
+              content_url: 'https://www.youtube.com/watch?v=wbJcJCkBcMg',
+              lesson_notes: 'Step-by-step Excel mastery covering cell navigation, SUM/AVERAGE formulas, clean header rows, sorting, filtering, and readable charts.',
+              hasAudioDescription: false,
+              order: 1,
+              resources: [
+                {
+                  title: 'Excel Keyboard Shortcuts',
+                  type: 'guide',
+                  description: 'Fast keyboard navigation for spreadsheets.',
+                  content: 'Ctrl+Arrow: Jump to edge of data | Ctrl+Shift+L: Toggle filters | Alt+=: AutoSum.',
+                },
+              ],
+              quiz: {
+                title: 'Excel Productivity Quiz',
+                passing_score: 70,
+                questions: [
+                  {
+                    question_text: 'What should every Excel formula begin with?',
+                    options: [
+                      { text: 'An equals sign (=)', is_correct: true },
+                      { text: 'A hashtag (#)', is_correct: false },
+                      { text: 'A semicolon (;)', is_correct: false },
+                    ],
+                    explanation: 'Excel recognizes formulas starting with =, such as =SUM(A1:A10).',
+                    points: 1,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
   ];
 }

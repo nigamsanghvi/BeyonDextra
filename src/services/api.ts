@@ -79,6 +79,17 @@ export const authApi = {
     }),
 
   getMe: () => request('/auth/me', { method: 'GET' }),
+
+  getGoogleStatus: () => request<{ configured: boolean; redirectUri: string; hasClientId: boolean }>('/auth/google/status', { method: 'GET' }),
+
+  exchangeGoogleCode: (code: string) =>
+    request('/auth/google/exchange', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    }),
+
+  getGoogleStartUrl: (returnTo = '/dashboard') =>
+    `${API_BASE_URL}/auth/google?returnTo=${encodeURIComponent(returnTo)}`,
 };
 
 // 2. Courses Endpoints

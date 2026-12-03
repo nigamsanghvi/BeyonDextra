@@ -5,6 +5,7 @@ import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Loader2 } from 'lucide-react
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Logo } from '@/components/brand/Logo';
+import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton';
 import { useAuth } from '@/contexts/AuthContext';
 import { z } from 'zod';
 
@@ -89,7 +90,11 @@ export default function RegisterPage() {
           </Link>
           <h1 className="text-3xl font-display font-bold mb-2">Create Account</h1>
           <p className="text-muted-foreground mb-8">Start learning with full accessibility support.</p>
-          
+
+          <div className="mb-6">
+            <GoogleAuthButton returnTo={destination} disabled={isSubmitting} label="Sign up with Google" />
+          </div>
+
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium mb-2">Full Name</label>

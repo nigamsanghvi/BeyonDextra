@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Logo } from '@/components/brand/Logo';
+import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 
 const loginSchema = z.object({
@@ -20,11 +22,44 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   
-  const { login, isAuthenticated, isLoading } = useAuth();
+  const { login, completeGoogleLogin, isAuthenticated, isLoading } = useAuth();
+  const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const requested = location.state?.returnTo;
   const destination = typeof requested === 'string' && /^\/courses(?:[/?]|$)/.test(requested) ? requested : '/dashboard';
+  const handledOAuthRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const oauthCode = params.get('oauthCode');
+    const oauthError = params.get('oauthError');
+    const returnTo = params.get('returnTo');
+    const safeReturnTo = typeof returnTo === 'string' && /^\/[a-zA-Z0-9/_-]*$/.test(returnTo) ? returnTo : destination;
+
+    if (oauthError) {
+      toast({
+        title: 'Google Sign-In Failed',
+        description: oauthError,
+        variant: 'destructive',
+      });
+      navigate('/login', { replace: true });
+      return;
+    }
+
+    if (oauthCode && handledOAuthRef.current !== oauthCode) {
+      handledOAuthRef.current = oauthCode;
+      setIsSubmitting(true);
+      completeGoogleLogin(oauthCode).then(({ error }) => {
+        setIsSubmitting(false);
+        if (!error) {
+          navigate(safeReturnTo, { replace: true });
+        } else {
+          navigate('/login', { replace: true });
+        }
+      });
+    }
+  }, [location.search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
@@ -78,7 +113,11 @@ export default function LoginPage() {
           </Link>
           <h1 className="text-3xl font-display font-bold mb-2">Welcome Back</h1>
           <p className="text-muted-foreground mb-8">Sign in to continue your learning journey.</p>
-          
+
+          <div className="mb-6">
+            <GoogleAuthButton returnTo={destination} disabled={isSubmitting} />
+          </div>
+
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
