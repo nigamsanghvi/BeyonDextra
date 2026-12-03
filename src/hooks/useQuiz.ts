@@ -49,7 +49,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchQuizData = async () => {
+  const fetchQuizData = async (retake = false) => {
     if (!courseId || !lessonId) return;
 
     setLoading(true);
@@ -59,7 +59,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
       const res = await quizApi.getLessonQuiz(courseId, lessonId);
       if (res.success && res.data) {
         setQuiz(res.data.quiz || null);
-        setAttempt(res.data.attempt || null);
+        setAttempt(retake ? null : res.data.attempt || null);
       } else {
         setQuiz(null);
       }
@@ -123,6 +123,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
     setSelectedAnswers({});
     setAttempt(null);
     setFeedback([]);
+    void fetchQuizData(true);
   };
 
   const isAllAnswered = () => {
@@ -141,6 +142,6 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
     submitQuiz,
     resetQuiz,
     isAllAnswered,
-    refetch: fetchQuizData,
+    refetch: () => fetchQuizData(),
   };
 }

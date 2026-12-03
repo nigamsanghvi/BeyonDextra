@@ -1,3 +1,5 @@
+import { createHash, randomInt } from 'node:crypto';
+import { lessonConcepts } from './lessonConcepts.js';
 import { fetchYouTubeVideoDetails, formatSecondsToDuration } from './youtubeFetcher.js';
 
 const GENERIC_STOPWORDS = new Set([
@@ -25,6 +27,20 @@ function truncate(str = '', max = 115) {
   const cut = s.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(' ');
   return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
+export function shuffleOptions(options) {
+  const result = [...options];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function randomizeVideoAnswers(question) {
+  const order = shuffleOptions(question.options.map((_, index) => index));
+  return { ...question, options: order.map(index => question.options[index]), correctIndex: order.indexOf(question.correctIndex) };
 }
 
 function deterministicShuffle(arr, seedStr = '') {
@@ -122,7 +138,8 @@ async function tryLlmQuizGeneration({ title, contextText, chapters, count }) {
           q.correctIndex >= 0 &&
           q.correctIndex < q.options.length
       );
-      return valid.length >= 3 ? valid.slice(0, count) : null;
+      const unique = [...new Map(valid.map(q => [q.question.trim().toLowerCase(), q])).values()];
+      return unique.length >= count ? unique.slice(0, count) : null;
     } catch {
       return null;
     }
@@ -199,7 +216,7 @@ function buildDeterministicVideoQuiz({
   chapters = [],
   keywords = [],
   duration = '',
-  count = 5,
+  count = 10,
 }) {
   const focusTitle = chapterTitle || title || 'This Lesson';
   const combinedSource = [transcript, description, chapters.map((c) => c.title).join('. ')].filter(Boolean).join('\n');
@@ -216,6 +233,12 @@ function buildDeterministicVideoQuiz({
     usedQuestions.add(qObj.question);
     questions.push(qObj);
   };
+
+  const concepts = lessonConcepts.find(([pattern]) => pattern.test(focusTitle))?.[1] || [];
+  for (const [index, [answer, prompt]] of concepts.entries()) {
+    const distractors = [1, 3, 6].map(offset => concepts[(index + offset) % concepts.length][0]);
+    pushQuestion(buildQuestionObj(prompt, answer, distractors, answer + ': ' + prompt.split('? ').pop(), focusTitle));
+  }
 
   // 1. Definition / Explanation sentences directly from the video transcript or description
   const conceptMatchers = [
@@ -452,6 +475,19 @@ function buildDeterministicVideoQuiz({
     pushQuestion(ex);
   }
 
+  const applicationChecks = [
+    ['How would you verify a worked example?', 'Compare the observed result with the expected result', 'Count the steps only', 'Check the title only'],
+    ['What makes a demonstration reproducible?', 'Recording the inputs, steps and conditions', 'Recording only the final screen', 'Removing setup details'],
+    ['What is a prerequisite?', 'A condition that must hold before a step', 'The final output', 'An optional summary'],
+    ['How can you isolate the effect of one change?', 'Keep other relevant conditions constant', 'Change every condition together', 'Skip the baseline'],
+    ['What evidence reveals a limitation of a method?', 'A valid case where its expected outcome fails', 'Repeating a successful case', 'Renaming the procedure'],
+    ['What should a comparison of two methods use?', 'The same task and evaluation criteria', 'Different success criteria for each', 'Only the shorter description'],
+  ];
+  for (const [prompt, answer, ...alternatives] of applicationChecks) {
+    if (questions.length >= count) break;
+    pushQuestion(buildQuestionObj(prompt, answer, alternatives, answer, focusTitle));
+  }
+
   return questions.slice(0, count);
 }
 
@@ -463,8 +499,9 @@ export async function generateVideoLearningQuiz({
   startSeconds = 0,
   endSeconds = 0,
   videoDetails = null,
-  count = 5,
+  count = 10,
 }) {
+  count = Math.max(10, Math.min(20, Math.floor(Number(count)) || 10));
   const details = videoDetails || (videoId ? await fetchYouTubeVideoDetails(videoId) : null);
   const title = details?.title || videoTitle;
   const description = details?.shortDescription || videoDescription || '';
@@ -494,7 +531,7 @@ export async function generateVideoLearningQuiz({
       chapters,
       count,
     });
-    if (llmQuestions) return llmQuestions;
+    if (llmQuestions) return llmQuestions.map(randomizeVideoAnswers);
   }
 
   return buildDeterministicVideoQuiz({
@@ -506,7 +543,7 @@ export async function generateVideoLearningQuiz({
     keywords,
     duration,
     count,
-  });
+  }).map(randomizeVideoAnswers);
 }
 
 export function toCourseQuizFormat(quizTitle, questions = []) {
@@ -524,4 +561,30 @@ export function toCourseQuizFormat(quizTitle, questions = []) {
       points: 1,
     })),
   };
+}
+
+// Reconstruct additions identically on fetch and submission, including for older stored lessons.
+export function lessonQuizQuestions(lesson) {
+  const original = lesson.quiz?.questions || [];
+  if (original.length >= 10 || (!original.length && lesson.type !== 'video')) return original;
+  const questions = [...original];
+  const seen = new Set(original.map(q => q.question_text.trim().toLowerCase()));
+  const candidates = buildDeterministicVideoQuiz({
+    title: lesson.title,
+    description: lesson.lesson_notes || '',
+    count: 20,
+  });
+  const stableId = key => createHash('sha256').update(String(lesson._id) + ':' + key).digest('hex').slice(0, 24);
+  for (const q of toCourseQuizFormat('', candidates).questions) {
+    const key = q.question_text.trim().toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    questions.push({
+      ...q,
+      _id: stableId(key),
+      options: q.options.map(option => ({ ...option, _id: stableId(key + ':' + option.text) })),
+    });
+    if (questions.length === 10) break;
+  }
+  return questions;
 }

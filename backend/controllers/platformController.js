@@ -380,7 +380,7 @@ export const generateYoutubeQuiz = async (req, res, next) => {
       chapterTitle = '',
       startSeconds = 0,
       endSeconds = 0,
-      count = 5,
+      count = 10,
     } = req.body || {};
 
     const questions = await generateVideoLearningQuiz({
@@ -390,7 +390,7 @@ export const generateYoutubeQuiz = async (req, res, next) => {
       chapterTitle,
       startSeconds: Number(startSeconds) || 0,
       endSeconds: Number(endSeconds) || 0,
-      count: Math.min(8, Math.max(3, Number(count) || 5)),
+      count,
     });
 
     res.status(200).json({ success: true, data: questions });
@@ -495,7 +495,7 @@ export const getYoutubeStudyPack = async (req, res, next) => {
       startSeconds: start,
       endSeconds: end,
       videoDetails: details,
-      count: 5,
+      count: 10,
     });
 
     const videoUrl = `https://www.youtube.com/watch?v=${videoId}${start > 0 ? `&t=${start}s` : ''}`;

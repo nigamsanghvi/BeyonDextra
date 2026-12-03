@@ -10,7 +10,7 @@ import {
   formatSecondsToDuration,
   parseDurationTextToSeconds,
 } from '../utils/youtubeFetcher.js';
-import { generateVideoLearningQuiz, toCourseQuizFormat } from '../utils/youtubeQuizGenerator.js';
+import { generateVideoLearningQuiz, toCourseQuizFormat, lessonQuizQuestions, shuffleOptions } from '../utils/youtubeQuizGenerator.js';
 import { buildOfflineStudyPack } from '../utils/studyPackBuilder.js';
 
 // Helper to sanitize quiz answers before sending to students
@@ -195,7 +195,8 @@ export const getLessonQuiz = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Lesson not found' });
     }
 
-    if (!targetLesson.quiz || !targetLesson.quiz.questions || targetLesson.quiz.questions.length === 0) {
+    const questions = lessonQuizQuestions(targetLesson);
+    if (!questions.length) {
       return res.status(200).json({
         success: true,
         data: { quiz: null, attempt: null },
@@ -203,18 +204,18 @@ export const getLessonQuiz = async (req, res, next) => {
     }
 
     const sanitizedQuiz = {
-      id: targetLesson.quiz._id?.toString() || lessonId,
+      id: targetLesson.quiz?._id?.toString() || lessonId,
       lesson_id: lessonId,
-      title: targetLesson.quiz.title || `${targetLesson.title} Quiz`,
-      description: targetLesson.quiz.description || 'Test your knowledge from this lesson.',
-      passing_score: targetLesson.quiz.passing_score || 70,
-      questions: targetLesson.quiz.questions.map((q, qIdx) => ({
+      title: targetLesson.quiz?.title || `${targetLesson.title} Quiz`,
+      description: targetLesson.quiz?.description || 'Test your knowledge from this lesson.',
+      passing_score: targetLesson.quiz?.passing_score || 70,
+      questions: questions.map((q, qIdx) => ({
         id: q._id.toString(),
         question_text: q.question_text,
         question_type: 'multiple_choice',
         order_index: qIdx,
         points: q.points || 1,
-        answers: q.options.map((opt, oIdx) => ({
+        answers: shuffleOptions(q.options).map((opt, oIdx) => ({
           id: opt._id.toString(),
           answer_text: opt.text,
           order_index: oIdx,
@@ -280,7 +281,8 @@ export const submitLessonQuiz = async (req, res, next) => {
       }
     }
 
-    if (!targetLesson || !targetLesson.quiz || !targetLesson.quiz.questions?.length) {
+    const questions = targetLesson ? lessonQuizQuestions(targetLesson) : [];
+    if (!questions.length) {
       return res.status(404).json({ success: false, message: 'Quiz not found for this lesson' });
     }
 
@@ -288,7 +290,7 @@ export const submitLessonQuiz = async (req, res, next) => {
     let maxScore = 0;
     const feedback = [];
 
-    for (const q of targetLesson.quiz.questions) {
+    for (const q of questions) {
       const qId = q._id.toString();
       const pts = q.points || 1;
       maxScore += pts;
@@ -306,7 +308,7 @@ export const submitLessonQuiz = async (req, res, next) => {
     }
 
     const percent = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
-    const passingScore = targetLesson.quiz.passing_score || 70;
+    const passingScore = targetLesson.quiz?.passing_score || 70;
     const passed = percent >= passingScore;
 
     let enrollment = await Enrollment.findOne({ user: req.user._id, course: courseId });
@@ -386,7 +388,7 @@ export const submitLessonQuiz = async (req, res, next) => {
         feedback,
         attempt: {
           id: savedAttempt._id.toString(),
-          quiz_id: targetLesson.quiz._id?.toString() || lessonId,
+          quiz_id: targetLesson.quiz?._id?.toString() || lessonId,
           score,
           max_score: maxScore,
           passed,
@@ -536,7 +538,7 @@ export const importYouTubeCourse = async (req, res, next) => {
               startSeconds: ch.startSeconds || 0,
               endSeconds: ch.endSeconds || 0,
               videoDetails: det,
-              count: 4,
+              count: 10,
             });
             const chapterTranscript =
               Array.isArray(det?.transcriptSegments) && det.transcriptSegments.length > 0
@@ -582,7 +584,7 @@ export const importYouTubeCourse = async (req, res, next) => {
           videoTitle: v.title,
           videoDescription: det?.shortDescription || v.description || '',
           videoDetails: det,
-          count: 4,
+          count: 10,
         });
         const durStr =
           (vidSec > 0 ? formatSecondsToDuration(vidSec) : v.duration) || '10 min';
@@ -758,7 +760,7 @@ export const getLessonStudyPack = async (req, res, next) => {
       transcriptSegments: segments,
       chapters,
       resources: foundLesson.resources || [],
-      quiz: foundLesson.quiz || null,
+      quiz: { questions: lessonQuizQuestions(foundLesson).map(q => ({ question_text: q.question_text, explanation: q.explanation, options: shuffleOptions(q.options) })) },
     });
 
     res.status(200).json({ success: true, data: pack });

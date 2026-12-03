@@ -272,3 +272,10 @@ With MongoDB running, `npm run client -- --open` starts Vite and the Express API
 Guests can ask topic questions using Wikipedia reference search. For open-ended tutoring and follow-ups, sign in and configure one provider in `backend/.env` (for example `GROQ_API_KEY` or `OPENAI_API_KEY`). Alternatively, run Ollama locally and set `OLLAMA_MODEL` to an installed model. Restart the API after changing these settings. Course videos and online reference answers require network access.
 
 The language menu changes translated interface labels. Course material stays in its authored language. Both search boxes on Courses support dictation in browsers with speech recognition. Grant microphone access on HTTPS or localhost. The accessibility button in the header opens display, reading and keyboard settings.
+
+
+### Indian Sign Language in the lesson player
+
+The Python introduction and introductory HTML video have in-player ISL topic companions from Inclusive Mentoring Academy. These play independently. An instructor-supplied synchronized interpreter track takes precedence and retains its original language.
+
+To enable optional signing of English lesson transcripts or notes through the SignISL website widget, set `VITE_SIGNISL_WIDGET_KEY` to a **public browser widget key** issued for your deployment, then restart Vite or rebuild. The widget loads when the learner opens the text signing view. Its sandbox receives the lesson text. This integration does not transcribe the audio or synchronize generated signing to the video.
