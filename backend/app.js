@@ -21,6 +21,7 @@ dotenv.config({ path: fileURLToPath(new URL('./.env', import.meta.url)) });
 connectDB();
 
 const app = express();
+app.set('trust proxy', 1);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,10 +29,13 @@ const __dirname = path.dirname(__filename);
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean),
+  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+];
 
 app.use(
   cors({
@@ -49,7 +53,8 @@ app.use('/static', express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use(requestLogger);
 
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  await connectDB();
   const ready = mongoose.connection.readyState === 1;
   res.status(ready ? 200 : 503).json({
     status: ready ? 'OK' : 'Database unavailable',
@@ -59,7 +64,10 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.use('/api', (req, res, next) => {
+app.use('/api', async (req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    await connectDB();
+  }
   if (mongoose.connection.readyState === 1) return next();
   return res.status(503).json({ success: false, message: 'The account database is unavailable. Start MongoDB or check MONGODB_URI in backend/.env, then retry.' });
 });
