@@ -1,8 +1,14 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import jwt from 'jsonwebtoken';
 import Course from '../models/Course.js';
 import Enrollment from '../models/Enrollment.js';
 import User from '../models/User.js';
 import { rewardUserActivity } from '../utils/gamificationHelper.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 import {
   extractVideoIdFromUrl,
   fetchYouTubeVideoDetails,
@@ -37,6 +43,7 @@ const sanitizeCourseForStudent = (courseDoc) => {
             questions: (les.quiz.questions || []).map((q) => ({
               _id: q._id,
               question_text: q.question_text,
+              question_type: q.question_type || 'multiple_choice',
               points: q.points || 1,
               options: (q.options || []).map((opt) => ({
                 _id: opt._id,
@@ -70,9 +77,12 @@ const getOptionalUserId = async (req) => {
 // @access  Public
 export const getCourses = async (req, res, next) => {
   try {
-    const { category, level, search, sort, page = 1, limit = 20 } = req.query;
+    const { category, level, search, sort, includeDrafts, page = 1, limit = 20 } = req.query;
 
     const query = {};
+    if (includeDrafts !== 'true') {
+      query.isPublished = { $ne: false };
+    }
 
     if (category && category !== 'All') {
       query.category = { $regex: new RegExp(category, 'i') };
@@ -212,7 +222,7 @@ export const getLessonQuiz = async (req, res, next) => {
       questions: questions.map((q, qIdx) => ({
         id: q._id.toString(),
         question_text: q.question_text,
-        question_type: 'multiple_choice',
+        question_type: q.question_type || 'multiple_choice',
         order_index: qIdx,
         points: q.points || 1,
         answers: shuffleOptions(q.options).map((opt, oIdx) => ({
@@ -224,21 +234,25 @@ export const getLessonQuiz = async (req, res, next) => {
     };
 
     let latestAttempt = null;
+    let attemptHistory = [];
     const userId = await getOptionalUserId(req);
     if (userId) {
       const enrollment = await Enrollment.findOne({ user: userId, course: courseId });
       if (enrollment && Array.isArray(enrollment.quizAttempts)) {
         const matching = enrollment.quizAttempts.filter((a) => a.lessonId === lessonId);
-        if (matching.length > 0) {
-          const last = matching[matching.length - 1];
-          latestAttempt = {
-            id: last._id.toString(),
+        attemptHistory = matching
+          .slice()
+          .reverse()
+          .map((a) => ({
+            id: a._id.toString(),
             quiz_id: sanitizedQuiz.id,
-            score: last.score,
-            max_score: last.maxScore,
-            passed: last.passed,
-            completed_at: last.completedAt,
-          };
+            score: a.score,
+            max_score: a.maxScore,
+            passed: a.passed,
+            completed_at: a.completedAt,
+          }));
+        if (attemptHistory.length > 0) {
+          latestAttempt = attemptHistory[0];
         }
       }
     }
@@ -248,6 +262,7 @@ export const getLessonQuiz = async (req, res, next) => {
       data: {
         quiz: sanitizedQuiz,
         attempt: latestAttempt,
+        attempts: attemptHistory,
       },
     });
   } catch (error) {
@@ -292,17 +307,36 @@ export const submitLessonQuiz = async (req, res, next) => {
 
     for (const q of questions) {
       const qId = q._id.toString();
+      const qType = q.question_type || 'multiple_choice';
       const pts = q.points || 1;
       maxScore += pts;
-      const chosenOptionId = selected_answers[qId];
-      const correctOption = q.options.find((o) => o.is_correct);
-      const isCorrect = Boolean(correctOption && chosenOptionId === correctOption._id.toString());
+      const chosenRaw = selected_answers[qId];
+      const correctOptions = q.options.filter((o) => o.is_correct).map((o) => o._id.toString());
+
+      let isCorrect = false;
+      if (qType === 'multiple_select') {
+        const chosenArr = Array.isArray(chosenRaw)
+          ? chosenRaw.map(String)
+          : typeof chosenRaw === 'string' && chosenRaw
+            ? chosenRaw.split(',').map((s) => s.trim()).filter(Boolean)
+            : [];
+        const chosenSet = new Set(chosenArr);
+        isCorrect =
+          correctOptions.length > 0 &&
+          chosenSet.size === correctOptions.length &&
+          correctOptions.every((id) => chosenSet.has(id));
+      } else {
+        const chosenId = Array.isArray(chosenRaw) ? String(chosenRaw[0] || '') : String(chosenRaw || '');
+        isCorrect = correctOptions.includes(chosenId);
+      }
+
       if (isCorrect) score += pts;
 
       feedback.push({
         questionId: qId,
         isCorrect,
-        correctAnswerId: correctOption?._id.toString() || null,
+        correctAnswerId: correctOptions[0] || null,
+        correctAnswerIds: correctOptions,
         explanation: q.explanation || '',
       });
     }
@@ -325,6 +359,8 @@ export const submitLessonQuiz = async (req, res, next) => {
       isNewEnrollment = true;
     }
 
+    const alreadyPassedQuiz = (enrollment.quizAttempts || []).some((a) => a.lessonId === lessonId && a.passed);
+
     const newAttempt = {
       lessonId,
       score,
@@ -334,14 +370,20 @@ export const submitLessonQuiz = async (req, res, next) => {
       completedAt: new Date(),
     };
     enrollment.quizAttempts.push(newAttempt);
+    enrollment.lastAccessedLessonId = lessonId;
+    enrollment.lastAccessedAt = new Date();
 
     const totalLessons = course.modules.reduce((acc, mod) => acc + mod.lessons.length, 0);
     let xpDelta = 0;
     let lessonsDelta = 0;
+    let quizzesDelta = 0;
     const unlockBadgeIds = [];
 
     if (passed) {
-      xpDelta += 75;
+      if (!alreadyPassedQuiz) {
+        xpDelta += 75;
+        quizzesDelta = 1;
+      }
       if (!enrollment.completedLessons.includes(lessonId)) {
         enrollment.completedLessons.push(lessonId);
         lessonsDelta = 1;
@@ -366,16 +408,28 @@ export const submitLessonQuiz = async (req, res, next) => {
       await Course.findByIdAndUpdate(courseId, { $inc: { enrolledCount: 1 } });
     }
 
-    if (xpDelta > 0 || passed) {
+    if (xpDelta > 0 || lessonsDelta > 0 || quizzesDelta > 0 || unlockBadgeIds.length > 0) {
       await rewardUserActivity(req.user._id, {
         xpDelta,
         lessonsDelta,
-        quizzesDelta: passed ? 1 : 0,
+        quizzesDelta,
         unlockBadgeIds,
       });
     }
 
     const savedAttempt = enrollment.quizAttempts[enrollment.quizAttempts.length - 1];
+    const attemptsHistory = enrollment.quizAttempts
+      .filter((a) => a.lessonId === lessonId)
+      .slice()
+      .reverse()
+      .map((a) => ({
+        id: a._id.toString(),
+        quiz_id: targetLesson.quiz?._id?.toString() || lessonId,
+        score: a.score,
+        max_score: a.maxScore,
+        passed: a.passed,
+        completed_at: a.completedAt,
+      }));
 
     res.status(200).json({
       success: true,
@@ -385,6 +439,7 @@ export const submitLessonQuiz = async (req, res, next) => {
         percentage: percent,
         passed,
         xpAwarded: xpDelta,
+        alreadyPassedBefore: alreadyPassedQuiz,
         feedback,
         attempt: {
           id: savedAttempt._id.toString(),
@@ -394,6 +449,7 @@ export const submitLessonQuiz = async (req, res, next) => {
           passed,
           completed_at: savedAttempt.completedAt,
         },
+        attempts: attemptsHistory,
       },
     });
   } catch (error) {
@@ -475,6 +531,148 @@ export const deleteCourse = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Course deleted successfully',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get courses managed by current instructor (or all courses for admin) with student metrics
+// @route   GET /api/courses/instructor/mine
+// @access  Private (Instructor / Admin)
+export const getInstructorCourses = async (req, res, next) => {
+  try {
+    const query = req.user.role === 'admin' ? {} : { instructor: req.user._id };
+    const courses = await Course.find(query).sort({ updatedAt: -1 });
+    const courseIds = courses.map((c) => c._id);
+    const enrollments = await Enrollment.find({ course: { $in: courseIds } }).select('course progress completedAt');
+
+    const statsByCourse = new Map();
+    for (const enr of enrollments) {
+      const cid = enr.course.toString();
+      const entry = statsByCourse.get(cid) || { count: 0, sumProgress: 0, completed: 0 };
+      entry.count += 1;
+      entry.sumProgress += enr.progress || 0;
+      if (enr.progress === 100 || enr.completedAt) entry.completed += 1;
+      statsByCourse.set(cid, entry);
+    }
+
+    const data = courses.map((c) => {
+      const st = statsByCourse.get(c._id.toString()) || { count: 0, sumProgress: 0, completed: 0 };
+      return {
+        ...c.toObject(),
+        actualStudents: st.count,
+        avgProgress: st.count > 0 ? Math.round(st.sumProgress / st.count) : 0,
+        completedStudents: st.completed,
+      };
+    });
+
+    res.status(200).json({ success: true, count: data.length, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get full unsanitized course for Instructor/Admin editing
+// @route   GET /api/courses/:id/manage
+// @access  Private (Instructor owner / Admin)
+export const getCourseForManage = async (req, res, next) => {
+  try {
+    const course = await Course.findById(req.params.id);
+    if (!course) {
+      return res.status(404).json({ success: false, message: 'Course not found' });
+    }
+    if (course.instructor && course.instructor.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+      return res.status(403).json({ success: false, message: 'Not authorized to manage this course' });
+    }
+    res.status(200).json({ success: true, data: course });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get enrolled students and progress for a specific course
+// @route   GET /api/courses/:id/students
+// @access  Private (Instructor owner / Admin)
+export const getCourseStudents = async (req, res, next) => {
+  try {
+    const course = await Course.findById(req.params.id).select('title instructor modules');
+    if (!course) {
+      return res.status(404).json({ success: false, message: 'Course not found' });
+    }
+    if (course.instructor && course.instructor.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+      return res.status(403).json({ success: false, message: 'Not authorized to view enrolled students' });
+    }
+
+    const totalLessons = (course.modules || []).reduce((acc, m) => acc + (m.lessons?.length || 0), 0);
+    const enrollments = await Enrollment.find({ course: course._id })
+      .populate('user', 'name email avatar role xp level')
+      .sort({ updatedAt: -1 });
+
+    const students = enrollments
+      .filter((e) => e.user)
+      .map((e) => ({
+        enrollmentId: e._id,
+        userId: e.user._id,
+        name: e.user.name,
+        email: e.user.email,
+        avatar: e.user.avatar,
+        progress: e.progress || 0,
+        completedLessonsCount: (e.completedLessons || []).length,
+        totalLessonsCount: totalLessons,
+        quizAttemptsCount: (e.quizAttempts || []).length,
+        passedQuizzesCount: (e.quizAttempts || []).filter((a) => a.passed).length,
+        lastAccessedAt: e.lastAccessedAt || e.updatedAt,
+        completedAt: e.completedAt,
+      }));
+
+    res.status(200).json({
+      success: true,
+      courseTitle: course.title,
+      count: students.length,
+      data: students,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Upload sign language video, lesson video, or document resource (base64 payload)
+// @route   POST /api/courses/upload-media
+// @access  Private (Instructor / Admin)
+export const uploadCourseMedia = async (req, res, next) => {
+  try {
+    const { filename, dataBase64 } = req.body || {};
+    if (!filename || !dataBase64) {
+      return res.status(400).json({ success: false, message: 'Filename and file content are required' });
+    }
+
+    const ext = path.extname(filename).toLowerCase();
+    const allowedExts = new Set(['.mp4', '.webm', '.ogg', '.mov', '.pdf', '.txt', '.md', '.png', '.jpg', '.jpeg', '.webp']);
+    if (!allowedExts.has(ext)) {
+      return res.status(400).json({ success: false, message: `Unsupported file extension ${ext}` });
+    }
+
+    const base64Clean = String(dataBase64).replace(/^data:[^;]+;base64,/, '');
+    const buffer = Buffer.from(base64Clean, 'base64');
+    if (buffer.length > 20 * 1024 * 1024) {
+      return res.status(400).json({ success: false, message: 'File exceeds 20MB upload limit' });
+    }
+
+    const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
+    fs.mkdirSync(uploadsDir, { recursive: true });
+    const baseName = path.basename(filename, ext).replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 40) || 'media';
+    const finalName = `${Date.now()}-${baseName}${ext}`;
+    fs.writeFileSync(path.join(uploadsDir, finalName), buffer);
+
+    res.status(201).json({
+      success: true,
+      message: 'File uploaded successfully',
+      data: {
+        filename: finalName,
+        url: `/uploads/${finalName}`,
+        size: buffer.length,
+      },
     });
   } catch (error) {
     next(error);

@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import Course from '../models/Course.js';
 import Enrollment from '../models/Enrollment.js';
 import CommunityThread from '../models/CommunityThread.js';
 import {
@@ -155,6 +156,15 @@ export const updateUserProfile = async (req, res, next) => {
     if (req.body.location !== undefined) user.location = req.body.location;
     if (req.body.twoFactorEnabled !== undefined) user.twoFactorEnabled = Boolean(req.body.twoFactorEnabled);
     if (req.body.notificationsEnabled !== undefined) user.notificationsEnabled = Boolean(req.body.notificationsEnabled);
+    if (Array.isArray(req.body.careerInterests)) {
+      user.careerInterests = req.body.careerInterests.map((s) => String(s).trim()).filter(Boolean);
+    }
+    if (req.body.skillLevel !== undefined && ['beginner', 'intermediate', 'advanced'].includes(req.body.skillLevel)) {
+      user.skillLevel = req.body.skillLevel;
+    }
+    if (req.body.leaderboardOptOut !== undefined) {
+      user.leaderboardOptOut = Boolean(req.body.leaderboardOptOut);
+    }
 
     if (req.body.password) {
       user.password = req.body.password;
@@ -178,6 +188,9 @@ export const updateUserProfile = async (req, res, next) => {
         level: updatedUser.level,
         streak: updatedUser.streak,
         badges: updatedUser.badges,
+        careerInterests: updatedUser.careerInterests || [],
+        skillLevel: updatedUser.skillLevel || 'beginner',
+        leaderboardOptOut: Boolean(updatedUser.leaderboardOptOut),
         twoFactorEnabled: updatedUser.twoFactorEnabled,
         notificationsEnabled: updatedUser.notificationsEnabled,
         accessibilitySettings: updatedUser.accessibilitySettings,
@@ -221,7 +234,10 @@ export const updateAccessibilitySettings = async (req, res, next) => {
 export const getLeaderboard = async (req, res, next) => {
   try {
     const limit = Math.min(50, parseInt(req.query.limit || '20', 10));
-    const users = await User.find({ status: { $ne: 'inactive' } })
+    const users = await User.find({
+      status: { $ne: 'inactive' },
+      leaderboardOptOut: { $ne: true },
+    })
       .select('name avatar xp level badges streak role')
       .sort({ xp: -1, streak: -1, name: 1 })
       .limit(limit);
@@ -382,6 +398,156 @@ export const redeemReward = async (req, res, next) => {
         xp: user.xp,
         level: user.level,
         redeemedRewards: user.redeemedRewards,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get personalized dashboard insights, quiz history, skill progress, and course recommendations
+// @route   GET /api/users/dashboard-insights
+// @access  Private
+export const getDashboardInsights = async (req, res, next) => {
+  try {
+    const [user, enrollments, allCourses] = await Promise.all([
+      User.findById(req.user._id),
+      Enrollment.find({ user: req.user._id })
+        .populate('course', 'title description thumbnail instructorName category level duration skillTags modules')
+        .sort({ lastAccessedAt: -1, updatedAt: -1 }),
+      Course.find({ isPublished: { $ne: false } }).select('title description thumbnail instructorName category level duration rating enrolledCount skillTags modules'),
+    ]);
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const enrolledCourseIds = new Set();
+    const preferredCategories = new Set((user.careerInterests || []).map((c) => c.toLowerCase()));
+    const completedCategories = new Set();
+    let completedLessonsTotal = 0;
+    let totalEnrolledLessons = 0;
+
+    const recentlyAccessed = [];
+    const quizHistory = [];
+    const skillStatsMap = new Map();
+
+    for (const enr of enrollments) {
+      if (!enr.course) continue;
+      enrolledCourseIds.add(enr.course._id.toString());
+      const allLessons = (enr.course.modules || []).flatMap((m) => m.lessons || []);
+      const completedCount = (enr.completedLessons || []).length;
+      completedLessonsTotal += completedCount;
+      totalEnrolledLessons += allLessons.length;
+
+      const cat = enr.course.category || 'General';
+      if (cat) {
+        preferredCategories.add(cat.toLowerCase());
+        if (enr.progress === 100 || enr.completedAt) {
+          completedCategories.add(cat.toLowerCase());
+        }
+        const entry = skillStatsMap.get(cat) || { category: cat, enrolled: 0, completedLessons: 0, totalLessons: 0 };
+        entry.enrolled += 1;
+        entry.completedLessons += completedCount;
+        entry.totalLessons += allLessons.length;
+        skillStatsMap.set(cat, entry);
+      }
+
+      const lastId = enr.lastAccessedLessonId || enr.completedLessons?.[enr.completedLessons.length - 1] || allLessons[0]?._id?.toString();
+      const targetLesson = allLessons.find((l) => l._id.toString() === lastId) || allLessons[0];
+      if (targetLesson) {
+        recentlyAccessed.push({
+          courseId: enr.course._id,
+          courseTitle: enr.course.title,
+          lessonId: targetLesson._id.toString(),
+          lessonTitle: targetLesson.title,
+          progress: enr.progress || 0,
+          accessedAt: enr.lastAccessedAt || enr.updatedAt,
+        });
+      }
+
+      for (const att of enr.quizAttempts || []) {
+        const qLesson = allLessons.find((l) => l._id.toString() === att.lessonId);
+        const pct = att.maxScore > 0 ? Math.round((att.score / att.maxScore) * 100) : 0;
+        quizHistory.push({
+          id: att._id.toString(),
+          courseId: enr.course._id,
+          courseTitle: enr.course.title,
+          lessonId: att.lessonId,
+          lessonTitle: qLesson?.title || 'Lesson Quiz',
+          score: att.score,
+          maxScore: att.maxScore,
+          percentage: pct,
+          passed: att.passed,
+          completedAt: att.completedAt,
+        });
+      }
+    }
+
+    quizHistory.sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime());
+
+    const levelRank = { beginner: 1, intermediate: 2, advanced: 3 };
+    const userSkillLevel = user.skillLevel || (user.xp >= 1500 ? 'intermediate' : 'beginner');
+    const userInterests = (user.careerInterests || []).map((i) => i.toLowerCase());
+
+    const recommendations = allCourses
+      .filter((c) => !enrolledCourseIds.has(c._id.toString()))
+      .map((c) => {
+        let score = 0;
+        const reasons = [];
+        const hay = `${c.title} ${c.category} ${c.description} ${(c.skillTags || []).join(' ')}`.toLowerCase();
+
+        for (const interest of userInterests) {
+          if (hay.includes(interest)) {
+            score += 5;
+            reasons.push(`Matches your career interest in ${interest}`);
+          }
+        }
+        if (preferredCategories.has((c.category || '').toLowerCase())) {
+          score += 3;
+          reasons.push(`Related to your ${c.category} courses`);
+        }
+        if (c.level === userSkillLevel || (completedCategories.has((c.category || '').toLowerCase()) && levelRank[c.level] >= 2)) {
+          score += 2;
+          reasons.push(`Matches your ${c.level} skill progression`);
+        }
+        score += (c.rating || 4.5) * 0.2;
+
+        return {
+          _id: c._id,
+          title: c.title,
+          description: c.description,
+          thumbnail: c.thumbnail,
+          instructorName: c.instructorName,
+          category: c.category,
+          level: c.level,
+          duration: c.duration,
+          rating: c.rating,
+          lessonsCount: (c.modules || []).reduce((acc, m) => acc + (m.lessons?.length || 0), 0),
+          reason: reasons[0] || `Recommended ${c.level} course in ${c.category}`,
+          score,
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+
+    const skillProgress = Array.from(skillStatsMap.values()).map((s) => ({
+      ...s,
+      masteryPercent: s.totalLessons > 0 ? Math.round((s.completedLessons / s.totalLessons) * 100) : 0,
+    }));
+
+    res.status(200).json({
+      success: true,
+      data: {
+        recentlyAccessed: recentlyAccessed.slice(0, 5),
+        quizHistory: quizHistory.slice(0, 12),
+        recommendations,
+        skillProgress,
+        completedLessonsTotal,
+        pendingLessonsTotal: Math.max(0, totalEnrolledLessons - completedLessonsTotal),
+        careerInterests: user.careerInterests || [],
+        skillLevel: userSkillLevel,
+        leaderboardOptOut: Boolean(user.leaderboardOptOut),
       },
     });
   } catch (error) {

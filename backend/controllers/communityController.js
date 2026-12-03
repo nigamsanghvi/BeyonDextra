@@ -1,38 +1,59 @@
 import CommunityThread from '../models/CommunityThread.js';
+import Course from '../models/Course.js';
 import User from '../models/User.js';
 import { rewardUserActivity } from '../utils/gamificationHelper.js';
 
-// @desc    Get all community threads
+// @desc    Get all community threads with category, course, search, sort & pagination
 // @route   GET /api/community
 // @access  Public
 export const getThreads = async (req, res, next) => {
   try {
-    const { category, search, sort } = req.query;
+    const { category, search, sort, courseId, includeHidden, page = 1, limit = 10 } = req.query;
     const query = {};
+
+    if (includeHidden !== 'true') {
+      query.isHidden = { $ne: true };
+    }
 
     if (category && category !== 'All') {
       query.category = category;
+    }
+
+    if (courseId && courseId !== 'all') {
+      query.courseId = courseId;
     }
 
     if (search) {
       query.$or = [
         { title: { $regex: search, $options: 'i' } },
         { content: { $regex: search, $options: 'i' } },
+        { courseTitle: { $regex: search, $options: 'i' } },
       ];
     }
 
     let sortOption = { isPinned: -1, createdAt: -1 };
-    if (sort === 'popular') sortOption = { views: -1 };
+    if (sort === 'popular') sortOption = { isPinned: -1, views: -1 };
 
-    let threads = await CommunityThread.find(query).sort(sortOption);
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 10));
+
+    let allMatching = await CommunityThread.find(query).sort(sortOption);
 
     if (sort === 'replies') {
-      threads = threads.sort((a, b) => (b.replies?.length || 0) - (a.replies?.length || 0));
+      allMatching = allMatching.sort((a, b) => (b.replies?.length || 0) - (a.replies?.length || 0));
     }
+
+    const total = allMatching.length;
+    const totalPages = Math.max(1, Math.ceil(total / limitNum));
+    const start = (pageNum - 1) * limitNum;
+    const threads = allMatching.slice(start, start + limitNum);
 
     res.status(200).json({
       success: true,
       count: threads.length,
+      total,
+      page: pageNum,
+      totalPages,
       data: threads,
     });
   } catch (error) {
@@ -145,16 +166,28 @@ export const getThreadById = async (req, res, next) => {
 // @access  Private
 export const createThread = async (req, res, next) => {
   try {
-    const { title, content, category, authorAvatar } = req.body;
+    const { title, content, category, authorAvatar, courseId } = req.body;
 
     if (!title || !content) {
       return res.status(400).json({ success: false, message: 'Title and content are required' });
+    }
+
+    let resolvedCourseId = null;
+    let resolvedCourseTitle = '';
+    if (courseId) {
+      const courseDoc = await Course.findById(courseId).select('title');
+      if (courseDoc) {
+        resolvedCourseId = courseDoc._id;
+        resolvedCourseTitle = courseDoc.title;
+      }
     }
 
     const thread = await CommunityThread.create({
       title,
       content,
       category: category || 'General',
+      courseId: resolvedCourseId,
+      courseTitle: resolvedCourseTitle,
       author: req.user._id,
       authorName: req.user.name,
       authorAvatar: authorAvatar || req.user.avatar || '👨‍🦯',
@@ -327,6 +360,96 @@ export const deleteThread = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Thread deleted successfully',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Report inappropriate thread content
+// @route   POST /api/community/:id/report
+// @access  Private
+export const reportThread = async (req, res, next) => {
+  try {
+    const { reason } = req.body;
+    if (!reason || !String(reason).trim()) {
+      return res.status(400).json({ success: false, message: 'Please provide a reason for reporting.' });
+    }
+
+    const thread = await CommunityThread.findById(req.params.id);
+    if (!thread) {
+      return res.status(404).json({ success: false, message: 'Thread not found' });
+    }
+
+    const alreadyReported = (thread.reports || []).some(
+      (r) => r.reporter && r.reporter.toString() === req.user._id.toString()
+    );
+    if (alreadyReported) {
+      return res.status(400).json({ success: false, message: 'You have already reported this post.' });
+    }
+
+    thread.reports.push({
+      reporter: req.user._id,
+      reporterName: req.user.name,
+      reason: String(reason).trim(),
+      createdAt: new Date(),
+    });
+    await thread.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Content reported for moderator review.',
+      data: thread,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get reported or hidden threads for Admin/Instructor moderation
+// @route   GET /api/community/moderation/reported
+// @access  Private (Admin / Instructor)
+export const getReportedThreads = async (req, res, next) => {
+  try {
+    const threads = await CommunityThread.find({
+      $or: [{ 'reports.0': { $exists: true } }, { isHidden: true }],
+    }).sort({ updatedAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: threads.length,
+      data: threads,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Moderate a community thread (hide, unhide, dismiss_reports, pin, unpin)
+// @route   PATCH /api/community/:id/moderate
+// @access  Private (Admin / Instructor)
+export const moderateThread = async (req, res, next) => {
+  try {
+    const { action } = req.body;
+    const thread = await CommunityThread.findById(req.params.id);
+    if (!thread) {
+      return res.status(404).json({ success: false, message: 'Thread not found' });
+    }
+
+    if (action === 'hide') thread.isHidden = true;
+    else if (action === 'unhide') thread.isHidden = false;
+    else if (action === 'dismiss_reports') thread.reports = [];
+    else if (action === 'pin') thread.isPinned = true;
+    else if (action === 'unpin') thread.isPinned = false;
+    else {
+      return res.status(400).json({ success: false, message: 'Invalid moderation action' });
+    }
+
+    await thread.save();
+    res.status(200).json({
+      success: true,
+      message: `Moderation action (${action}) applied`,
+      data: thread,
     });
   } catch (error) {
     next(error);

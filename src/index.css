@@ -207,25 +207,51 @@
     line-height: 1.8 !important;
   }
 
-  /* Large Text Mode */
-  .large-text {
-    font-size: 120%;
+  /* Font Size Modes */
+  .font-small {
+    font-size: 90%;
   }
 
-  .large-text h1 { font-size: 3rem !important; }
-  .large-text h2 { font-size: 2.25rem !important; }
-  .large-text h3 { font-size: 1.75rem !important; }
-  .large-text p, .large-text span { font-size: 1.25rem !important; }
+  .large-text,
+  .font-large {
+    font-size: 115%;
+  }
 
-  /* Increased Spacing Mode */
-  .increased-spacing {
+  .font-xlarge {
+    font-size: 130%;
+  }
+
+  .large-text h1, .font-large h1 { font-size: 2.75rem !important; }
+  .font-xlarge h1 { font-size: 3.1rem !important; }
+  .large-text h2, .font-large h2 { font-size: 2rem !important; }
+  .font-xlarge h2 { font-size: 2.35rem !important; }
+
+  /* Increased Spacing Modes */
+  .increased-spacing,
+  .spacing-relaxed {
+    letter-spacing: 0.04em;
+    word-spacing: 0.08em;
+  }
+
+  .spacing-relaxed p,
+  .spacing-relaxed li {
+    line-height: 1.85;
+  }
+
+  .spacing-loose {
     letter-spacing: 0.08em;
-    word-spacing: 0.15em;
+    word-spacing: 0.16em;
   }
 
-  .increased-spacing p,
-  .increased-spacing li {
-    line-height: 2;
+  .spacing-loose p,
+  .spacing-loose li {
+    line-height: 2.15;
+  }
+
+  .keyboard-assist *:focus-visible {
+    outline: 3px solid hsl(var(--primary)) !important;
+    outline-offset: 3px !important;
+    box-shadow: var(--focus-ring) !important;
   }
 }
 

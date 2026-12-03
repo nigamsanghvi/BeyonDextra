@@ -10,6 +10,11 @@ const resourceSchema = new mongoose.Schema({
 
 const quizQuestionSchema = new mongoose.Schema({
   question_text: { type: String, required: true },
+  question_type: {
+    type: String,
+    enum: ['multiple_choice', 'multiple_select', 'true_false'],
+    default: 'multiple_choice',
+  },
   options: [
     {
       text: { type: String, required: true },
@@ -55,6 +60,14 @@ const lessonSchema = new mongoose.Schema({
     default: '',
   },
   lesson_notes: {
+    type: String,
+    default: '',
+  },
+  textContent: {
+    type: String,
+    default: '',
+  },
+  assignmentPrompt: {
     type: String,
     default: '',
   },
@@ -157,6 +170,7 @@ const courseSchema = new mongoose.Schema(
       type: [String],
       default: ['Keyboard Navigation', 'Screen Reader Ready'],
     },
+    skillTags: [{ type: String }],
     modules: [moduleSchema],
   },
   {

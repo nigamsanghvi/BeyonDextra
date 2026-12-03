@@ -3,12 +3,19 @@ export interface AccessibilitySettings {
   colorBlindMode: boolean;
   dyslexiaFont: boolean;
   largeText: boolean;
+  fontSize: 'small' | 'normal' | 'large' | 'xlarge';
+  themeMode: 'light' | 'dark';
   increasedSpacing: boolean;
+  lineSpacing: 'normal' | 'relaxed' | 'loose';
   reduceMotion: boolean;
   screenReaderOptimized: boolean;
   textToSpeech: boolean;
   speechToText: boolean;
   focusHighlight: boolean;
+  keyboardAssist: boolean;
+  speechRate: number;
+  speechVoice: string;
+  speechLang: 'en-US' | 'hi-IN';
 }
 
 export const defaultAccessibilitySettings: AccessibilitySettings = {
@@ -16,12 +23,19 @@ export const defaultAccessibilitySettings: AccessibilitySettings = {
   colorBlindMode: false,
   dyslexiaFont: false,
   largeText: false,
+  fontSize: 'normal',
+  themeMode: 'light',
   increasedSpacing: false,
+  lineSpacing: 'normal',
   reduceMotion: false,
   screenReaderOptimized: false,
   textToSpeech: false,
   speechToText: false,
   focusHighlight: true,
+  keyboardAssist: true,
+  speechRate: 1.0,
+  speechVoice: '',
+  speechLang: 'en-US',
 };
 
 export type UserRole = 'learner' | 'instructor' | 'admin';

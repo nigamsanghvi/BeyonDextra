@@ -11,6 +11,14 @@ export interface LessonResource {
   url?: string;
 }
 
+export interface LessonNote {
+  lessonId: string;
+  content: string;
+  bookmarked: boolean;
+  assignmentSubmission?: string;
+  updatedAt?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -23,6 +31,8 @@ export interface Lesson {
   order_index?: number;
   transcript: string | null;
   lesson_notes?: string;
+  textContent?: string | null;
+  assignmentPrompt?: string | null;
   hasTranscript?: boolean;
   hasSignLanguage?: boolean;
   hasAudioDescription?: boolean;
@@ -73,6 +83,8 @@ export function useCourseData(courseId: string | undefined) {
   const [course, setCourse] = useState<Course | null>(null);
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [lessonProgress, setLessonProgress] = useState<Map<string, LessonProgress>>(new Map());
+  const [notesMap, setNotesMap] = useState<Map<string, LessonNote>>(new Map());
+  const [lastAccessedLessonId, setLastAccessedLessonId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const lastWatchSentRef = useRef<number>(0);
@@ -104,6 +116,8 @@ export function useCourseData(courseId: string | undefined) {
             order_index: l.order || lIdx,
             transcript: l.transcript,
             lesson_notes: l.lesson_notes,
+            textContent: l.textContent || '',
+            assignmentPrompt: l.assignmentPrompt || '',
             hasTranscript: l.hasTranscript,
             hasSignLanguage: l.hasSignLanguage,
             hasAudioDescription: l.hasAudioDescription,
@@ -160,6 +174,21 @@ export function useCourseData(courseId: string | undefined) {
               });
 
               setLessonProgress(pMap);
+
+              const nMap = new Map<string, LessonNote>();
+              (pData.notes || []).forEach((n: any) => {
+                if (n?.lessonId) {
+                  nMap.set(n.lessonId, {
+                    lessonId: n.lessonId,
+                    content: n.content || '',
+                    bookmarked: Boolean(n.bookmarked),
+                    assignmentSubmission: n.assignmentSubmission || '',
+                    updatedAt: n.updatedAt,
+                  });
+                }
+              });
+              setNotesMap(nMap);
+              setLastAccessedLessonId(pData.lastAccessedLessonId || null);
 
               if (progRes.enrolled !== false && pData._id) {
                 setEnrollment({
@@ -275,15 +304,44 @@ export function useCourseData(courseId: string | undefined) {
     return course?.modules.reduce((sum, m) => sum + m.lessons.length, 0) || 0;
   };
 
+  const saveLessonNote = async (
+    lessonId: string,
+    payload: { content?: string; bookmarked?: boolean; assignmentSubmission?: string }
+  ) => {
+    if (!user || !courseId) return { error: 'Please sign in to save notes or bookmarks' };
+    try {
+      const res = await lessonProgressApi.saveNote(courseId, lessonId, payload);
+      if (res.success && res.data) {
+        setNotesMap((prev) => {
+          const next = new Map(prev);
+          next.set(lessonId, {
+            lessonId,
+            content: res.data.content || '',
+            bookmarked: Boolean(res.data.bookmarked),
+            assignmentSubmission: res.data.assignmentSubmission || '',
+            updatedAt: res.data.updatedAt,
+          });
+          return next;
+        });
+      }
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || 'Failed to save note' };
+    }
+  };
+
   return {
     course,
     enrollment,
     lessonProgress,
+    notesMap,
+    lastAccessedLessonId,
     loading,
     error,
     enrollInCourse,
     markLessonComplete,
     updateWatchTime,
+    saveLessonNote,
     getCompletedLessonsCount,
     getTotalLessonsCount,
     refetch: fetchCourseData,

@@ -4,7 +4,8 @@
       "_id": "65f000000000000000000001",
       "name": "Diya Shah",
       "email": "learner@beyondextra.com",
-      "password": "$2a$10$L7vNBtHSUnhHh2dNI.Riyu/e7WoHj0mIChwpSJv9XjpBY3DbcJ16m",
+      "password": "$2a$10$vO2hnz50h0gMnQiTOc8NKep0CEpJuKlOB.U9HPTOI4IOd4FbBHMMG",
+      "authProvider": "local",
       "role": "learner",
       "status": "active",
       "avatar": "👩‍🎓",
@@ -22,32 +23,32 @@
           "name": "First Steps",
           "description": "Complete your first lesson",
           "icon": "Star",
-          "_id": "6b100af2f5e9218b5b7193ef",
-          "earnedAt": "2026-12-02T12:11:30.495Z"
+          "_id": "6b11bcbbf984e55521c03cc2",
+          "earnedAt": "2026-12-03T19:02:19.272Z"
         },
         {
           "id": "b2",
           "name": "Quick Learner",
           "description": "Complete 2+ lessons in a day or earn 500+ XP",
           "icon": "Zap",
-          "_id": "6b100af2f5e9218b5b7193f0",
-          "earnedAt": "2026-12-02T12:11:30.496Z"
+          "_id": "6b11bcbbf984e55521c03cc3",
+          "earnedAt": "2026-12-03T19:02:19.273Z"
         },
         {
           "id": "b3",
           "name": "Streak Master",
           "description": "Maintain a 7-day learning streak",
           "icon": "Flame",
-          "_id": "6b100af2f5e9218b5b7193f1",
-          "earnedAt": "2026-12-02T12:11:30.496Z"
+          "_id": "6b11bcbbf984e55521c03cc4",
+          "earnedAt": "2026-12-03T19:02:19.273Z"
         },
         {
           "id": "b4",
           "name": "Course Champion",
           "description": "Complete a full course",
           "icon": "Trophy",
-          "_id": "6b100af2f5e9218b5b7193f2",
-          "earnedAt": "2026-12-02T12:11:30.496Z"
+          "_id": "6b11bcbbf984e55521c03cc5",
+          "earnedAt": "2026-12-03T19:02:19.273Z"
         }
       ],
       "recentSearches": [],
@@ -55,8 +56,11 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
@@ -67,19 +71,27 @@
         "screenReaderOptimized": true,
         "textToSpeech": true,
         "speechToText": true,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "fontSize": "normal",
+        "themeMode": "light",
+        "lineSpacing": "normal",
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.502Z",
-      "updatedAt": "2026-12-02T12:11:30.502Z",
+      "createdAt": "2026-12-03T19:02:19.277Z",
+      "updatedAt": "2026-12-03T19:02:19.277Z",
       "__v": 0
     },
     {
       "_id": "65f000000000000000000002",
       "name": "Dr. Sarah Mitchell",
       "email": "instructor@beyondextra.com",
-      "password": "$2a$10$0FfFdraKrUGDTGoMBjM99u36dXJnuYC8DuF6Eq0WlUGoCyaANWjsC",
+      "password": "$2a$10$DcA8MbIp0rCQQDG6HV.ja.X6WLly1LMXr7W.Z/rMbJmctOkHNSu9C",
+      "authProvider": "local",
       "role": "instructor",
       "status": "active",
       "avatar": "👩‍🏫",
@@ -97,16 +109,16 @@
           "name": "First Steps",
           "description": "Complete your first lesson",
           "icon": "Star",
-          "_id": "6b100af2f5e9218b5b7193f5",
-          "earnedAt": "2026-12-02T12:11:30.579Z"
+          "_id": "6b11bcbbf984e55521c03cc8",
+          "earnedAt": "2026-12-03T19:02:19.342Z"
         },
         {
           "id": "b5",
           "name": "Community Helper",
           "description": "Post or reply in the community forum",
           "icon": "Award",
-          "_id": "6b100af2f5e9218b5b7193f6",
-          "earnedAt": "2026-12-02T12:11:30.579Z"
+          "_id": "6b11bcbbf984e55521c03cc9",
+          "earnedAt": "2026-12-03T19:02:19.342Z"
         }
       ],
       "recentSearches": [],
@@ -114,31 +126,42 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
         "dyslexiaFont": false,
         "largeText": false,
+        "fontSize": "normal",
+        "themeMode": "light",
         "increasedSpacing": false,
+        "lineSpacing": "normal",
         "reduceMotion": false,
         "screenReaderOptimized": false,
         "textToSpeech": false,
         "speechToText": false,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.580Z",
-      "updatedAt": "2026-12-02T12:11:30.580Z",
+      "createdAt": "2026-12-03T19:02:19.343Z",
+      "updatedAt": "2026-12-03T19:02:19.343Z",
       "__v": 0
     },
     {
       "_id": "65f000000000000000000003",
       "name": "Admin User",
       "email": "admin@beyondextra.com",
-      "password": "$2a$10$N66XBsK/bfte9YF8ZJQmSO.ft8zmGlreYD/5tvIJU7zv3J1kMjS.W",
+      "password": "$2a$10$A.a7yvshVSH.sLD/nabGLeCn8uc7BrDLP.uk3JHDuFnIv1eOWVHUK",
+      "authProvider": "local",
       "role": "admin",
       "status": "active",
       "avatar": "🛡️",
@@ -155,32 +178,43 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
         "dyslexiaFont": false,
         "largeText": false,
+        "fontSize": "normal",
+        "themeMode": "light",
         "increasedSpacing": false,
+        "lineSpacing": "normal",
         "reduceMotion": false,
         "screenReaderOptimized": false,
         "textToSpeech": false,
         "speechToText": false,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "badges": [],
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.655Z",
-      "updatedAt": "2026-12-02T12:11:30.655Z",
+      "createdAt": "2026-12-03T19:02:19.402Z",
+      "updatedAt": "2026-12-03T19:02:19.402Z",
       "__v": 0
     },
     {
-      "_id": "6b100af2f5e9218b5b7193fa",
+      "_id": "6b11bcbbf984e55521c03ccd",
       "name": "Marcus Thompson",
       "email": "marcus@beyondextra.com",
-      "password": "$2a$10$D6Aph.C4r7tBu/axpTHg2uR0xNzlOmayE1xciKmxXAd2qRR7WSWui",
+      "password": "$2a$10$hptUVtyIkGR9uuUtbWgGVu2KMRnjmI7q/hSdnLdT6mKJVHAPaZyQ6",
+      "authProvider": "local",
       "role": "learner",
       "status": "active",
       "avatar": "👨‍🦯",
@@ -197,32 +231,43 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
         "dyslexiaFont": false,
         "largeText": false,
+        "fontSize": "normal",
+        "themeMode": "light",
         "increasedSpacing": false,
+        "lineSpacing": "normal",
         "reduceMotion": false,
         "screenReaderOptimized": false,
         "textToSpeech": false,
         "speechToText": false,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "badges": [],
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.731Z",
-      "updatedAt": "2026-12-02T12:11:30.731Z",
+      "createdAt": "2026-12-03T19:02:19.458Z",
+      "updatedAt": "2026-12-03T19:02:19.458Z",
       "__v": 0
     },
     {
-      "_id": "6b100af2f5e9218b5b7193fc",
+      "_id": "6b11bcbbf984e55521c03ccf",
       "name": "Emily Rodriguez",
       "email": "emily@beyondextra.com",
-      "password": "$2a$10$KA.jfOge20Kbd0HZgFly6umr8SWQwPo5N3p5cNykX8wmIIwtRZblu",
+      "password": "$2a$10$DW.7H9CDg1LKa48L2LsJTuENfdyWTYQv.kfEsOsltP6yiPsJucFjK",
+      "authProvider": "local",
       "role": "learner",
       "status": "active",
       "avatar": "👩‍💻",
@@ -239,32 +284,43 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
         "dyslexiaFont": false,
         "largeText": false,
+        "fontSize": "normal",
+        "themeMode": "light",
         "increasedSpacing": false,
+        "lineSpacing": "normal",
         "reduceMotion": false,
         "screenReaderOptimized": false,
         "textToSpeech": false,
         "speechToText": false,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "badges": [],
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.796Z",
-      "updatedAt": "2026-12-02T12:11:30.796Z",
+      "createdAt": "2026-12-03T19:02:19.513Z",
+      "updatedAt": "2026-12-03T19:02:19.513Z",
       "__v": 0
     },
     {
-      "_id": "6b100af2f5e9218b5b7193fe",
+      "_id": "6b11bcbbf984e55521c03cd1",
       "name": "Aisha Patel",
       "email": "aisha@beyondextra.com",
-      "password": "$2a$10$A1LfqxT4RWDt41pB9nZqQuSnzmtgKVgs7w2knPhCJQXReyubcJiLy",
+      "password": "$2a$10$GZ7IqV17wWhLGx1NAA84D.fYXGxZgalZ22.ONMmPJWXHFtpVuaCdm",
+      "authProvider": "local",
       "role": "learner",
       "status": "active",
       "avatar": "👩‍🎨",
@@ -281,31 +337,47 @@
         "lessonsCompleted": 0,
         "quizzesPassed": 0,
         "communityPosts": 0,
-        "date": "2026-12-02"
+        "date": "2026-12-03"
       },
+      "careerInterests": [],
+      "skillLevel": "beginner",
+      "leaderboardOptOut": false,
       "accessibilitySettings": {
         "highContrast": false,
         "colorBlindMode": false,
         "dyslexiaFont": false,
         "largeText": false,
+        "fontSize": "normal",
+        "themeMode": "light",
         "increasedSpacing": false,
+        "lineSpacing": "normal",
         "reduceMotion": false,
         "screenReaderOptimized": false,
         "textToSpeech": false,
         "speechToText": false,
-        "focusHighlight": true
+        "focusHighlight": true,
+        "keyboardAssist": true,
+        "speechRate": 1,
+        "speechVoice": "",
+        "speechLang": "en-US"
       },
       "badges": [],
       "redeemedRewards": [],
       "watchedYouTubeVideos": [],
-      "createdAt": "2026-12-02T12:11:30.864Z",
-      "updatedAt": "2026-12-02T12:11:30.864Z",
+      "createdAt": "2026-12-03T19:02:19.571Z",
+      "updatedAt": "2026-12-03T19:02:19.571Z",
       "__v": 0
+    }
+  ],
+  "catalog_migrations": [
+    {
+      "_id": "starter-catalog-v1",
+      "completedAt": "2026-12-03T07:54:42.749Z"
     }
   ],
   "courses": [
     {
-      "_id": "6b100af2f5e9218b5b719400",
+      "_id": "6b11bcbbf984e55521c03cd3",
       "title": "Accessible Web Development Fundamentals",
       "description": "Master WCAG 2.2 guidelines, ARIA landmarks, keyboard navigation, and semantic HTML for truly inclusive web applications.",
       "instructor": "65f000000000000000000002",
@@ -319,12 +391,11 @@
       "enrolledCount": 1420,
       "isPublished": true,
       "accessibilityFeatures": [
-        "Sign Language Videos",
-        "Audio Descriptions",
-        "Full Transcripts",
+        "Lesson Notes",
         "Screen Reader Optimized",
         "Keyboard Focus"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Introduction to Web Accessibility",
@@ -336,10 +407,13 @@
               "duration": "8 min",
               "duration_minutes": 8,
               "content_url": "https://www.youtube.com/watch?v=mU6anWqZJcc",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Welcome to Accessible Web Development! In this introductory lesson, we explore why digital accessibility is a fundamental human right. Over 1 billion individuals globally live with some form of disability. Universal design ensures that our digital experiences accommodate everyone seamlessly—from screen reader users and keyboard-only navigators to learners who rely on captions and sign language.",
+              "sign_language_url": "",
+              "lesson_notes": "Welcome to Accessible Web Development! In this introductory lesson, we explore why digital accessibility is a fundamental human right. Over 1 billion individuals globally live with some form of disability. Universal design ensures that our digital experiences accommodate everyone seamlessly—from screen reader users and keyboard-only navigators to learners who rely on captions and sign language.",
+              "textContent": "Universal Design means building digital experiences from day one so screen readers, keyboard navigation, captions, and sign language all work seamlessly without excluding any learner.",
+              "assignmentPrompt": "Identify two accessibility barriers you have noticed on a public website and note how WCAG POUR addresses them.",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 1,
               "resources": [
@@ -349,7 +423,7 @@
                   "description": "Printable checklist covering Perceivable, Operable, Understandable, and Robust (POUR) principles.",
                   "content": "POUR Principles Summary:\n1. Perceivable: Text alternatives (alt), captions, adaptable layouts.\n2. Operable: Full keyboard support, no keyboard traps, sufficient time.\n3. Understandable: Readable copy, predictable navigation, input error guidance.\n4. Robust: Clean semantic HTML and valid ARIA roles.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b719403"
+                  "_id": "6b11bcbbf984e55521c03cd6"
                 }
               ],
               "quiz": {
@@ -359,54 +433,99 @@
                 "questions": [
                   {
                     "question_text": "What do the four letters in WCAG POUR stand for?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "Perceivable, Operable, Understandable, Robust",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719406"
+                        "_id": "6b11bcbbf984e55521c03cd9"
                       },
                       {
                         "text": "Private, Open, Unified, Responsive",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719407"
+                        "_id": "6b11bcbbf984e55521c03cda"
                       },
                       {
                         "text": "Portable, Optional, Usable, Rapid",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719408"
+                        "_id": "6b11bcbbf984e55521c03cdb"
                       }
                     ],
                     "explanation": "WCAG 2.2 is organized around four foundational principles: Perceivable, Operable, Understandable, and Robust.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719405"
+                    "_id": "6b11bcbbf984e55521c03cd8"
                   },
                   {
                     "question_text": "Why should accessibility be built from the start rather than added later?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "It creates cleaner architecture and prevents exclusion for all users",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b71940a"
+                        "_id": "6b11bcbbf984e55521c03cdd"
                       },
                       {
                         "text": "It eliminates the need for CSS",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b71940b"
+                        "_id": "6b11bcbbf984e55521c03cde"
                       },
                       {
                         "text": "It is only useful for mobile phones",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b71940c"
+                        "_id": "6b11bcbbf984e55521c03cdf"
                       }
                     ],
                     "explanation": "Universal design benefits everyone and avoids costly retrofits.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719409"
+                    "_id": "6b11bcbbf984e55521c03cdc"
+                  },
+                  {
+                    "question_text": "Which of the following are valid WCAG accessibility practices? (Select all that apply)",
+                    "question_type": "multiple_select",
+                    "options": [
+                      {
+                        "text": "Providing meaningful alt text for images",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03ce1"
+                      },
+                      {
+                        "text": "Supporting full keyboard navigation",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03ce2"
+                      },
+                      {
+                        "text": "Removing focus outlines for all users",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03ce3"
+                      }
+                    ],
+                    "explanation": "Meaningful alt text and full keyboard support are core WCAG requirements; visible focus outlines must always remain enabled.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03ce0"
+                  },
+                  {
+                    "question_text": "True or False: Automatic video captions alone constitute Sign Language translation.",
+                    "question_type": "true_false",
+                    "options": [
+                      {
+                        "text": "True",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03ce5"
+                      },
+                      {
+                        "text": "False",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03ce6"
+                      }
+                    ],
+                    "explanation": "False — captions represent spoken dialogue in text, whereas Sign Language is a distinct visual-spatial language provided via sign language video or 3D avatar tracks.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03ce4"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b719404"
+                "_id": "6b11bcbbf984e55521c03cd7"
               },
-              "_id": "6b100af2f5e9218b5b719402"
+              "_id": "6b11bcbbf984e55521c03cd5"
             },
             {
               "title": "Semantic HTML & Keyboard Navigation",
@@ -414,10 +533,13 @@
               "duration": "12 min",
               "duration_minutes": 12,
               "content_url": "https://www.youtube.com/watch?v=3elGSZSWTbM",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "In this lesson, we break down semantic markup: header, nav, main, section, and footer elements. We demonstrate how screen readers parse document landmarks and how to maintain logical keyboard tab sequences using native button and anchor tags.",
+              "sign_language_url": "",
+              "lesson_notes": "In this lesson, we break down semantic markup: header, nav, main, section, and footer elements. We demonstrate how screen readers parse document landmarks and how to maintain logical keyboard tab sequences using native button and anchor tags.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 2,
               "resources": [
@@ -427,7 +549,7 @@
                   "description": "Mapping of HTML5 structural elements to ARIA landmark roles.",
                   "content": "<header> -> banner\n<nav> -> navigation\n<main> -> main\n<aside> -> complementary\n<footer> -> contentinfo\nAlways use <button> for actions and <a> for navigation.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b71940e"
+                  "_id": "6b11bcbbf984e55521c03ce8"
                 }
               ],
               "quiz": {
@@ -437,57 +559,59 @@
                 "questions": [
                   {
                     "question_text": "Which HTML tag should be used for a clickable action that submits or toggles state?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "<button>",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719411"
+                        "_id": "6b11bcbbf984e55521c03ceb"
                       },
                       {
                         "text": "<div onclick=\"...\">",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719412"
+                        "_id": "6b11bcbbf984e55521c03cec"
                       },
                       {
                         "text": "<span>",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719413"
+                        "_id": "6b11bcbbf984e55521c03ced"
                       }
                     ],
                     "explanation": "Native <button> elements work automatically with Tab, Enter, Space, and screen readers.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719410"
+                    "_id": "6b11bcbbf984e55521c03cea"
                   },
                   {
                     "question_text": "Which landmark wraps the primary unique content of a page?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "<main>",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719415"
+                        "_id": "6b11bcbbf984e55521c03cef"
                       },
                       {
                         "text": "<div>",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719416"
+                        "_id": "6b11bcbbf984e55521c03cf0"
                       },
                       {
                         "text": "<marquee>",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719417"
+                        "_id": "6b11bcbbf984e55521c03cf1"
                       }
                     ],
                     "explanation": "Screen readers provide a shortcut to jump directly to the <main> landmark.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719414"
+                    "_id": "6b11bcbbf984e55521c03cee"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b71940f"
+                "_id": "6b11bcbbf984e55521c03ce9"
               },
-              "_id": "6b100af2f5e9218b5b71940d"
+              "_id": "6b11bcbbf984e55521c03ce7"
             }
           ],
-          "_id": "6b100af2f5e9218b5b719401"
+          "_id": "6b11bcbbf984e55521c03cd4"
         },
         {
           "title": "Module 2: ARIA & Dynamic Interfaces",
@@ -499,10 +623,13 @@
               "duration": "15 min",
               "duration_minutes": 15,
               "content_url": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "ARIA (Accessible Rich Internet Applications) bridges gaps when native HTML semantics fall short. We cover aria-live regions, aria-expanded, and accessible modal focus management.",
+              "sign_language_url": "",
+              "lesson_notes": "ARIA (Accessible Rich Internet Applications) bridges gaps when native HTML semantics fall short. We cover aria-live regions, aria-expanded, and accessible modal focus management.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": false,
               "order": 1,
               "resources": [
@@ -512,7 +639,7 @@
                   "description": "Example snippets for accessible alerts, accordions, and dialogs.",
                   "content": "<div role=\"status\" aria-live=\"polite\">Saved successfully</div>\n<button aria-expanded=\"false\" aria-controls=\"menu-list\">Menu</button>",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b71941a"
+                  "_id": "6b11bcbbf984e55521c03cf4"
                 }
               ],
               "quiz": {
@@ -522,42 +649,43 @@
                 "questions": [
                   {
                     "question_text": "What does aria-live=\"polite\" do?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "Announces dynamic updates when the screen reader finishes its current speech",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b71941d"
+                        "_id": "6b11bcbbf984e55521c03cf7"
                       },
                       {
                         "text": "Hides an element from everyone",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b71941e"
+                        "_id": "6b11bcbbf984e55521c03cf8"
                       },
                       {
                         "text": "Changes background contrast automatically",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b71941f"
+                        "_id": "6b11bcbbf984e55521c03cf9"
                       }
                     ],
                     "explanation": "aria-live=\"polite\" announces changes cleanly without cutting off ongoing speech.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b71941c"
+                    "_id": "6b11bcbbf984e55521c03cf6"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b71941b"
+                "_id": "6b11bcbbf984e55521c03cf5"
               },
-              "_id": "6b100af2f5e9218b5b719419"
+              "_id": "6b11bcbbf984e55521c03cf3"
             }
           ],
-          "_id": "6b100af2f5e9218b5b719418"
+          "_id": "6b11bcbbf984e55521c03cf2"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.941Z",
-      "updatedAt": "2026-12-02T12:11:30.941Z"
+      "createdAt": "2026-12-03T19:02:19.645Z",
+      "updatedAt": "2026-12-03T19:02:19.645Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719420",
+      "_id": "6b11bcbbf984e55521c03cfa",
       "title": "Inclusive UX Design Principles",
       "description": "Learn how to design empathetic, cognitive-friendly, and colorblind-safe interfaces using modern UX heuristics and high-contrast systems.",
       "instructor": "65f000000000000000000002",
@@ -573,9 +701,9 @@
       "accessibilityFeatures": [
         "Dyslexia Friendly Layouts",
         "High Contrast Mode",
-        "Sign Language Overlay",
         "Cognitive Breakdowns"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Color, Contrast, and Typography",
@@ -587,10 +715,13 @@
               "duration": "10 min",
               "duration_minutes": 10,
               "content_url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Explore deuteranopia, protanopia, and tritanopia. We discuss WCAG AA (4.5:1) and AAA (7:1) contrast compliance and typography choices like OpenDyslexic for dyslexic learners.",
+              "sign_language_url": "",
+              "lesson_notes": "Explore deuteranopia, protanopia, and tritanopia. We discuss WCAG AA (4.5:1) and AAA (7:1) contrast compliance and typography choices like OpenDyslexic for dyslexic learners.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 1,
               "resources": [
@@ -600,7 +731,7 @@
                   "description": "Minimum contrast ratios and pairing icons/labels with color.",
                   "content": "Normal text AA: 4.5:1 | Large text AA: 3:1 | Normal text AAA: 7:1.\nNever rely on color alone to convey errors or status—always pair with icons or text.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b719423"
+                  "_id": "6b11bcbbf984e55521c03cfd"
                 }
               ],
               "quiz": {
@@ -610,42 +741,43 @@
                 "questions": [
                   {
                     "question_text": "What is the minimum WCAG AA contrast ratio for normal body text?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "4.5:1",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719426"
+                        "_id": "6b11bcbbf984e55521c03d00"
                       },
                       {
                         "text": "1.5:1",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719427"
+                        "_id": "6b11bcbbf984e55521c03d01"
                       },
                       {
                         "text": "2.0:1",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719428"
+                        "_id": "6b11bcbbf984e55521c03d02"
                       }
                     ],
                     "explanation": "WCAG AA requires at least 4.5:1 contrast for normal text and 3:1 for large text.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719425"
+                    "_id": "6b11bcbbf984e55521c03cff"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b719424"
+                "_id": "6b11bcbbf984e55521c03cfe"
               },
-              "_id": "6b100af2f5e9218b5b719422"
+              "_id": "6b11bcbbf984e55521c03cfc"
             }
           ],
-          "_id": "6b100af2f5e9218b5b719421"
+          "_id": "6b11bcbbf984e55521c03cfb"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.942Z",
-      "updatedAt": "2026-12-02T12:11:30.942Z"
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719429",
+      "_id": "6b11bcbbf984e55521c03d03",
       "title": "Python Programming for Inclusive Tech",
       "description": "Build clean, readable Python applications from scratch with screen-reader-friendly workflows, automation scripts, and structured exercises.",
       "instructor": "65f000000000000000000002",
@@ -659,11 +791,10 @@
       "enrolledCount": 1650,
       "isPublished": true,
       "accessibilityFeatures": [
-        "Full Transcripts",
-        "Code Audio Guides",
-        "Sign Language Videos",
+        "Lesson Notes",
         "Interactive Quizzes"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Python Foundations",
@@ -675,10 +806,13 @@
               "duration": "14 min",
               "duration_minutes": 14,
               "content_url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Python emphasizes readability. In this lesson we define variables, strings, numbers, and lists while exploring how indentation makes code structure predictable for screen readers and Braille displays.",
+              "sign_language_url": "",
+              "lesson_notes": "Python emphasizes readability. In this lesson we define variables, strings, numbers, and lists while exploring how indentation makes code structure predictable for screen readers and Braille displays.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 1,
               "resources": [
@@ -688,7 +822,7 @@
                   "description": "Practice snippets for variables, lists, and loops.",
                   "content": "name = \"Learner\"\nscores = [95, 88, 100]\nprint(f\"Average: {sum(scores)/len(scores)}\")",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b71942c"
+                  "_id": "6b11bcbbf984e55521c03d06"
                 }
               ],
               "quiz": {
@@ -698,31 +832,32 @@
                 "questions": [
                   {
                     "question_text": "How does Python group statements inside a function or loop?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "Indentation (whitespace)",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b71942f"
+                        "_id": "6b11bcbbf984e55521c03d09"
                       },
                       {
                         "text": "Square brackets",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719430"
+                        "_id": "6b11bcbbf984e55521c03d0a"
                       },
                       {
                         "text": "HTML tags",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719431"
+                        "_id": "6b11bcbbf984e55521c03d0b"
                       }
                     ],
                     "explanation": "Python uses indentation to define code blocks cleanly.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b71942e"
+                    "_id": "6b11bcbbf984e55521c03d08"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b71942d"
+                "_id": "6b11bcbbf984e55521c03d07"
               },
-              "_id": "6b100af2f5e9218b5b71942b"
+              "_id": "6b11bcbbf984e55521c03d05"
             },
             {
               "title": "Functions, Loops & Accessible CLI Tools",
@@ -730,10 +865,13 @@
               "duration": "16 min",
               "duration_minutes": 16,
               "content_url": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Learn how to write reusable Python functions with clear docstrings and build keyboard-friendly command line tools with clear prompts.",
+              "sign_language_url": "",
+              "lesson_notes": "Learn how to write reusable Python functions with clear docstrings and build keyboard-friendly command line tools with clear prompts.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 2,
               "resources": [
@@ -743,7 +881,7 @@
                   "description": "Design tips for screen-reader-friendly terminal output.",
                   "content": "Avoid ASCII art spinners; provide clear text status lines and explicit prompts.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b719433"
+                  "_id": "6b11bcbbf984e55521c03d0d"
                 }
               ],
               "quiz": {
@@ -753,42 +891,43 @@
                 "questions": [
                   {
                     "question_text": "Which keyword defines a reusable function in Python?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "def",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719436"
+                        "_id": "6b11bcbbf984e55521c03d10"
                       },
                       {
                         "text": "func",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719437"
+                        "_id": "6b11bcbbf984e55521c03d11"
                       },
                       {
                         "text": "create",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719438"
+                        "_id": "6b11bcbbf984e55521c03d12"
                       }
                     ],
                     "explanation": "The \"def\" keyword defines a Python function.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719435"
+                    "_id": "6b11bcbbf984e55521c03d0f"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b719434"
+                "_id": "6b11bcbbf984e55521c03d0e"
               },
-              "_id": "6b100af2f5e9218b5b719432"
+              "_id": "6b11bcbbf984e55521c03d0c"
             }
           ],
-          "_id": "6b100af2f5e9218b5b71942a"
+          "_id": "6b11bcbbf984e55521c03d04"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.942Z",
-      "updatedAt": "2026-12-02T12:11:30.942Z"
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719439",
+      "_id": "6b11bcbbf984e55521c03d13",
       "title": "Data Science & Accessible Visualization",
       "description": "Analyze datasets with Python and build charts with colorblind-safe palettes, sonification concepts, and screen-reader data tables.",
       "instructor": "65f000000000000000000002",
@@ -803,9 +942,10 @@
       "isPublished": true,
       "accessibilityFeatures": [
         "Colorblind Safe Charts",
-        "Full Transcripts",
+        "Lesson Notes",
         "Tabular Data Alternatives"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Inclusive Data Storytelling",
@@ -817,10 +957,13 @@
               "duration": "11 min",
               "duration_minutes": 11,
               "content_url": "https://www.youtube.com/watch?v=ua-CiDNNj30",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Every chart tells a story—but visual charts alone exclude blind and colorblind readers. Learn how to pair visualizations with concise summary alt text, patterns/textures, and clean HTML data tables.",
+              "sign_language_url": "",
+              "lesson_notes": "Every chart tells a story—but visual charts alone exclude blind and colorblind readers. Learn how to pair visualizations with concise summary alt text, patterns/textures, and clean HTML data tables.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 1,
               "resources": [
@@ -830,7 +973,7 @@
                   "description": "Essential checks for colorblind-safe and screen-reader-friendly charts.",
                   "content": "1. Use Viridis or Okabe-Ito colorblind-safe palettes.\n2. Add direct data labels.\n3. Provide an accompanying summary & accessible table.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b71943c"
+                  "_id": "6b11bcbbf984e55521c03d16"
                 }
               ],
               "quiz": {
@@ -840,42 +983,43 @@
                 "questions": [
                   {
                     "question_text": "What should accompany complex visual charts for screen reader users?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "A clear text summary and accessible underlying data table",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b71943f"
+                        "_id": "6b11bcbbf984e55521c03d19"
                       },
                       {
                         "text": "Only a decorative CSS animation",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719440"
+                        "_id": "6b11bcbbf984e55521c03d1a"
                       },
                       {
                         "text": "Removing axis labels",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719441"
+                        "_id": "6b11bcbbf984e55521c03d1b"
                       }
                     ],
                     "explanation": "Providing a takeaway summary plus structured tabular data ensures full comprehension.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b71943e"
+                    "_id": "6b11bcbbf984e55521c03d18"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b71943d"
+                "_id": "6b11bcbbf984e55521c03d17"
               },
-              "_id": "6b100af2f5e9218b5b71943b"
+              "_id": "6b11bcbbf984e55521c03d15"
             }
           ],
-          "_id": "6b100af2f5e9218b5b71943a"
+          "_id": "6b11bcbbf984e55521c03d14"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.943Z",
-      "updatedAt": "2026-12-02T12:11:30.943Z"
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719442",
+      "_id": "6b11bcbbf984e55521c03d1c",
       "title": "Assistive Technology & Screen Reader Mastery",
       "description": "Hands-on mastery of NVDA, VoiceOver, keyboard-first workflows, Braille displays, and voice-driven productivity tools.",
       "instructor": "65f000000000000000000002",
@@ -889,11 +1033,10 @@
       "enrolledCount": 1120,
       "isPublished": true,
       "accessibilityFeatures": [
-        "Audio Descriptions",
         "Keyboard Shortcuts",
-        "Sign Language Videos",
         "Screen Reader Ready"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Navigating the Modern Web",
@@ -905,10 +1048,13 @@
               "duration": "9 min",
               "duration_minutes": 9,
               "content_url": "https://www.youtube.com/watch?v=3elGSZSWTbM",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "Master rapid navigation using headings (H), landmarks (D), links (K), and form fields (F) in NVDA and VoiceOver rotor controls.",
+              "sign_language_url": "",
+              "lesson_notes": "Master rapid navigation using headings (H), landmarks (D), links (K), and form fields (F) in NVDA and VoiceOver rotor controls.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": true,
               "order": 1,
               "resources": [
@@ -918,7 +1064,7 @@
                   "description": "Quick reference for web navigation keys.",
                   "content": "NVDA: H = Next Heading | D = Next Landmark | F = Form Field | Insert+F7 = Elements List.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b719445"
+                  "_id": "6b11bcbbf984e55521c03d1f"
                 }
               ],
               "quiz": {
@@ -928,42 +1074,43 @@
                 "questions": [
                   {
                     "question_text": "Which key commonly jumps to the next heading in browse mode on NVDA/JAWS?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "H",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719448"
+                        "_id": "6b11bcbbf984e55521c03d22"
                       },
                       {
                         "text": "Q",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719449"
+                        "_id": "6b11bcbbf984e55521c03d23"
                       },
                       {
                         "text": "Z",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b71944a"
+                        "_id": "6b11bcbbf984e55521c03d24"
                       }
                     ],
                     "explanation": "Pressing H cycles through page headings when using NVDA or JAWS in browse mode.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719447"
+                    "_id": "6b11bcbbf984e55521c03d21"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b719446"
+                "_id": "6b11bcbbf984e55521c03d20"
               },
-              "_id": "6b100af2f5e9218b5b719444"
+              "_id": "6b11bcbbf984e55521c03d1e"
             }
           ],
-          "_id": "6b100af2f5e9218b5b719443"
+          "_id": "6b11bcbbf984e55521c03d1d"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.943Z",
-      "updatedAt": "2026-12-02T12:11:30.943Z"
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b71944b",
+      "_id": "6b11bcbbf984e55521c03d25",
       "title": "Accessible React & Modern Frontend Architecture",
       "description": "Build production React apps with accessible dialogs, focus trapping, custom hooks, and automated accessibility testing.",
       "instructor": "65f000000000000000000002",
@@ -977,11 +1124,11 @@
       "enrolledCount": 730,
       "isPublished": true,
       "accessibilityFeatures": [
-        "Sign Language Videos",
         "Code Examples",
-        "Full Transcripts",
+        "Lesson Notes",
         "Interactive Quizzes"
       ],
+      "skillTags": [],
       "modules": [
         {
           "title": "Module 1: Accessible Component Patterns",
@@ -993,10 +1140,13 @@
               "duration": "15 min",
               "duration_minutes": 15,
               "content_url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
-              "sign_language_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-              "transcript": "When a modal dialog opens in React, keyboard focus must move inside it, Escape must close it, and focus must return to the trigger button upon closing.",
+              "sign_language_url": "",
+              "lesson_notes": "When a modal dialog opens in React, keyboard focus must move inside it, Escape must close it, and focus must return to the trigger button upon closing.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
               "hasTranscript": true,
-              "hasSignLanguage": true,
+              "hasSignLanguage": false,
               "hasAudioDescription": false,
               "order": 1,
               "resources": [
@@ -1006,7 +1156,7 @@
                   "description": "Reusable pattern for returning focus on modal close.",
                   "content": "Use Radix Dialog or track triggerRef.current.focus() in a cleanup effect.",
                   "url": "",
-                  "_id": "6b100af2f5e9218b5b71944e"
+                  "_id": "6b11bcbbf984e55521c03d28"
                 }
               ],
               "quiz": {
@@ -1016,112 +1166,1125 @@
                 "questions": [
                   {
                     "question_text": "Where should keyboard focus go immediately after closing an accessible modal dialog?",
+                    "question_type": "multiple_choice",
                     "options": [
                       {
                         "text": "Back to the button or element that opened the modal",
                         "is_correct": true,
-                        "_id": "6b100af2f5e9218b5b719451"
+                        "_id": "6b11bcbbf984e55521c03d2b"
                       },
                       {
                         "text": "Nowhere (blurred)",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719452"
+                        "_id": "6b11bcbbf984e55521c03d2c"
                       },
                       {
                         "text": "To the browser address bar",
                         "is_correct": false,
-                        "_id": "6b100af2f5e9218b5b719453"
+                        "_id": "6b11bcbbf984e55521c03d2d"
                       }
                     ],
                     "explanation": "Returning focus to the trigger preserves the user’s place on the page.",
                     "points": 1,
-                    "_id": "6b100af2f5e9218b5b719450"
+                    "_id": "6b11bcbbf984e55521c03d2a"
                   }
                 ],
-                "_id": "6b100af2f5e9218b5b71944f"
+                "_id": "6b11bcbbf984e55521c03d29"
               },
-              "_id": "6b100af2f5e9218b5b71944d"
+              "_id": "6b11bcbbf984e55521c03d27"
             }
           ],
-          "_id": "6b100af2f5e9218b5b71944c"
+          "_id": "6b11bcbbf984e55521c03d26"
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.943Z",
-      "updatedAt": "2026-12-02T12:11:30.943Z"
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d2e",
+      "title": "Inclusive Mobile App Accessibility (iOS & Android)",
+      "description": "Design and build mobile apps that work seamlessly with VoiceOver, TalkBack, Dynamic Type, and switch access controls.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Sarah Williams",
+      "thumbnail": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60",
+      "duration": "3 weeks",
+      "duration_hours": 5,
+      "level": "intermediate",
+      "category": "Mobile Development",
+      "rating": 4.8,
+      "enrolledCount": 640,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Screen Reader Ready",
+        "Lesson Notes",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Mobile Screen Readers & Touch Targets",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "VoiceOver, TalkBack & Accessible Touch Targets",
+              "type": "video",
+              "duration": "12 min",
+              "duration_minutes": 12,
+              "content_url": "https://www.youtube.com/watch?v=20SHvU2PKsM",
+              "sign_language_url": "",
+              "lesson_notes": "Mobile accessibility requires minimum 44x44pt (iOS) or 48x48dp (Android) touch targets, meaningful content descriptions, and logical swipe order for VoiceOver and TalkBack.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Mobile Accessibility Quick Checklist",
+                  "type": "checklist",
+                  "description": "Touch target sizes, Dynamic Type, and screen reader label guidelines.",
+                  "content": "1. Minimum touch target: 48x48dp / 44x44pt.\n2. Provide accessibilityLabel / contentDescription for icon buttons.\n3. Support text scaling up to 200% without truncation.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d31"
+                }
+              ],
+              "quiz": {
+                "title": "Mobile Accessibility Check",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What is the recommended minimum touch target size on Android Material Guidelines?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "48 x 48 dp",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d34"
+                      },
+                      {
+                        "text": "16 x 16 dp",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d35"
+                      },
+                      {
+                        "text": "24 x 24 dp",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d36"
+                      }
+                    ],
+                    "explanation": "48 x 48 dp ensures comfortable tapping for users with motor impairments.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d33"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d32"
+              },
+              "_id": "6b11bcbbf984e55521c03d30"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d2f"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d37",
+      "title": "AI Tools & Voice-First Productivity Workflows",
+      "description": "Leverage speech-to-text, AI summarization, screen-reader-friendly prompts, and hands-free automation to supercharge daily learning.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "James Chen",
+      "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=60",
+      "duration": "3 weeks",
+      "duration_hours": 5,
+      "level": "beginner",
+      "category": "AI & Assistive Tech",
+      "rating": 4.9,
+      "enrolledCount": 1210,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Voice Controls",
+        "Text-to-Speech Ready",
+        "Lesson Notes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Voice Prompts & Structured Summaries",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Designing Hands-Free AI Study Workflows",
+              "type": "video",
+              "duration": "11 min",
+              "duration_minutes": 11,
+              "content_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+              "sign_language_url": "",
+              "lesson_notes": "Combine browser speech recognition, structured bullet-point prompts, and audio readback to study complex technical topics without heavy typing.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Accessible Prompt Templates",
+                  "type": "guide",
+                  "description": "Prompt patterns for plain-language summaries and step-by-step breakdowns.",
+                  "content": "Ask for concise headings, numbered steps, and plain-language definitions for faster audio scanning.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d3a"
+                }
+              ],
+              "quiz": {
+                "title": "AI & Voice Workflows Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What output format makes AI responses easiest to scan with a screen reader?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "Clear headings and concise numbered or bulleted lists",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d3d"
+                      },
+                      {
+                        "text": "Unformatted walls of text with ASCII tables",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d3e"
+                      },
+                      {
+                        "text": "All-caps paragraphs",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d3f"
+                      }
+                    ],
+                    "explanation": "Structured headings and lists allow quick keyboard navigation between sections.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d3c"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d3b"
+              },
+              "_id": "6b11bcbbf984e55521c03d39"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d38"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d40",
+      "title": "Cybersecurity Essentials & Accessible Authentication",
+      "description": "Learn network security basics, phishing defense, password managers, passkeys, and WCAG-compliant accessible MFA flows.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Dr. Sarah Mitchell",
+      "thumbnail": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=60",
+      "duration": "4 weeks",
+      "duration_hours": 6,
+      "level": "intermediate",
+      "category": "Cybersecurity",
+      "rating": 4.8,
+      "enrolledCount": 770,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Lesson Notes",
+        "Interactive Quizzes",
+        "Keyboard Focus"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Accessible Auth & Threat Awareness",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Passkeys, Password Managers & WCAG 2.2 Accessible Auth",
+              "type": "video",
+              "duration": "13 min",
+              "duration_minutes": 13,
+              "content_url": "https://www.youtube.com/watch?v=inWWhr5tnEA",
+              "sign_language_url": "",
+              "lesson_notes": "WCAG 2.2 Accessible Authentication avoids cognitive function tests by allowing password manager paste support, passkeys, and biometrics.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": true,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Accessible Authentication Checklist",
+                  "type": "checklist",
+                  "description": "Ensuring login and MFA flows work for everyone.",
+                  "content": "1. Never block paste in password fields.\n2. Support WebAuthn / passkeys.\n3. Avoid timed-out OTPs without extension options.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d43"
+                }
+              ],
+              "quiz": {
+                "title": "Accessible Security Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Why should login forms never disable pasting into the password field?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "It blocks password managers and increases cognitive load for users",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d46"
+                      },
+                      {
+                        "text": "It makes HTTPS stop working",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d47"
+                      },
+                      {
+                        "text": "It disables CSS styling",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d48"
+                      }
+                    ],
+                    "explanation": "Password managers rely on pasting strong unique passwords without memorization.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d45"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d44"
+              },
+              "_id": "6b11bcbbf984e55521c03d42"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d41"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d49",
+      "title": "Cloud Computing & Inclusive DevOps Foundations",
+      "description": "Understand cloud architecture, containers, CI/CD pipelines, and automated accessibility linting in modern deployment workflows.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "James Chen",
+      "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=60",
+      "duration": "4 weeks",
+      "duration_hours": 6,
+      "level": "intermediate",
+      "category": "Cloud & DevOps",
+      "rating": 4.8,
+      "enrolledCount": 590,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Code Examples",
+        "Lesson Notes",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Cloud Basics & Automated Checks",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Containers, CI Pipelines & Accessibility Gates",
+              "type": "video",
+              "duration": "14 min",
+              "duration_minutes": 14,
+              "content_url": "https://www.youtube.com/watch?v=M988_fsOSWo",
+              "sign_language_url": "",
+              "lesson_notes": "Integrating automated axe-core and Lighthouse accessibility checks directly into CI/CD pipelines prevents regressions before code reaches production.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "CI Accessibility Check Example",
+                  "type": "code",
+                  "description": "Sample npm script to run automated accessibility audits.",
+                  "content": "npx @axe-core/cli http://localhost:5173 --exit",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d4c"
+                }
+              ],
+              "quiz": {
+                "title": "Cloud & CI Accessibility Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What is a key benefit of running automated accessibility checks in CI/CD?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "Catching regressions like missing labels or low contrast before deployment",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d4f"
+                      },
+                      {
+                        "text": "Replacing all manual keyboard testing completely",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d50"
+                      },
+                      {
+                        "text": "Removing the need for semantic HTML",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d51"
+                      }
+                    ],
+                    "explanation": "Automated checks catch common regressions early while complementing manual testing.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d4e"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d4d"
+              },
+              "_id": "6b11bcbbf984e55521c03d4b"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d4a"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d52",
+      "title": "SQL & Relational Databases Full Course",
+      "description": "Master SQL queries, schema design, joins, aggregations, nested queries, and relational database modeling from scratch.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "freeCodeCamp.org",
+      "thumbnail": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&auto=format&fit=crop&q=60",
+      "duration": "4h 21m",
+      "duration_hours": 4.3,
+      "level": "beginner",
+      "category": "Data Science",
+      "rating": 4.9,
+      "enrolledCount": 1340,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Captions Ready",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: SQL Foundations & Queries",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Tables, Primary Keys, SELECT & Joins",
+              "type": "video",
+              "duration": "4h 21m",
+              "duration_minutes": 261,
+              "content_url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+              "sign_language_url": "",
+              "lesson_notes": "Complete beginner-to-intermediate relational database course covering CREATE TABLE, INSERT, UPDATE, WHERE filters, aggregate functions, GROUP BY, and JOIN queries.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "SQL Query Quick Reference",
+                  "type": "code",
+                  "description": "Essential SELECT, JOIN, and GROUP BY patterns.",
+                  "content": "SELECT name, COUNT(*) FROM enrollments GROUP BY name ORDER BY COUNT(*) DESC;",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d55"
+                }
+              ],
+              "quiz": {
+                "title": "SQL & Databases Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which SQL clause filters rows before grouping or returning results?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "WHERE",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d58"
+                      },
+                      {
+                        "text": "ORDER BY",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d59"
+                      },
+                      {
+                        "text": "INSERT INTO",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d5a"
+                      }
+                    ],
+                    "explanation": "WHERE filters individual rows matching a condition.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d57"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d56"
+              },
+              "_id": "6b11bcbbf984e55521c03d54"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d53"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d5b",
+      "title": "Node.js & Express.js Backend Development",
+      "description": "Build scalable REST APIs, middleware, routing, async patterns, and server-side applications with Node.js and Express.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "freeCodeCamp.org",
+      "thumbnail": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&auto=format&fit=crop&q=60",
+      "duration": "8h 17m",
+      "duration_hours": 8.3,
+      "level": "intermediate",
+      "category": "Web Development",
+      "rating": 4.9,
+      "enrolledCount": 1180,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Code Guides",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Node.js Runtime & Express APIs",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "HTTP Modules, Express Routing & Middleware",
+              "type": "video",
+              "duration": "8h 17m",
+              "duration_minutes": 497,
+              "content_url": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+              "sign_language_url": "",
+              "lesson_notes": "Build production Express REST APIs with structured routes, custom middleware, async error handling, and JSON request/response pipelines.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Express Middleware Pattern",
+                  "type": "code",
+                  "description": "Standard Express route and middleware signature.",
+                  "content": "app.use((req, res, next) => { console.log(req.method, req.url); next(); });",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d5e"
+                }
+              ],
+              "quiz": {
+                "title": "Node.js & Express Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What does calling next() inside an Express middleware function do?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "Passes control to the next matching middleware or route handler",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d61"
+                      },
+                      {
+                        "text": "Restarts the Node.js server process",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d62"
+                      },
+                      {
+                        "text": "Deletes the incoming request headers",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d63"
+                      }
+                    ],
+                    "explanation": "next() forwards execution down the Express middleware chain.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d60"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d5f"
+              },
+              "_id": "6b11bcbbf984e55521c03d5d"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d5c"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d64",
+      "title": "Git & GitHub Version Control Mastery",
+      "description": "Learn branching, merging, pull requests, resolving merge conflicts, and keyboard-friendly collaborative Git workflows.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "freeCodeCamp.org",
+      "thumbnail": "https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=800&auto=format&fit=crop&q=60",
+      "duration": "1h 21m",
+      "duration_hours": 1.4,
+      "level": "beginner",
+      "category": "Cloud & DevOps",
+      "rating": 4.8,
+      "enrolledCount": 1090,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "CLI Workflows",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Git Fundamentals & Collaboration",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Commits, Branches, Merging & Pull Requests",
+              "type": "video",
+              "duration": "1h 21m",
+              "duration_minutes": 81,
+              "content_url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
+              "sign_language_url": "",
+              "lesson_notes": "Hands-on walkthrough of git init, staging, committing, branching, merging, resolving conflicts, and collaborating via GitHub pull requests.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Essential Git Commands",
+                  "type": "code",
+                  "description": "Common daily Git CLI commands.",
+                  "content": "git status\ngit switch -c feature-branch\ngit add .\ngit commit -m \"Describe change\"\ngit push -u origin feature-branch",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d67"
+                }
+              ],
+              "quiz": {
+                "title": "Git & GitHub Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which command stages modified files before creating a Git commit?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "git add",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d6a"
+                      },
+                      {
+                        "text": "git clone",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d6b"
+                      },
+                      {
+                        "text": "git log",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d6c"
+                      }
+                    ],
+                    "explanation": "git add places changes into the staging area for the next commit.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d69"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d68"
+              },
+              "_id": "6b11bcbbf984e55521c03d66"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d65"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d6d",
+      "title": "TypeScript for Modern Web Apps",
+      "description": "Write safer, strongly typed JavaScript with interfaces, generics, union types, and compiler tooling.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Programming with Mosh",
+      "thumbnail": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&auto=format&fit=crop&q=60",
+      "duration": "1h 4m",
+      "duration_hours": 1.1,
+      "level": "intermediate",
+      "category": "Web Development",
+      "rating": 4.9,
+      "enrolledCount": 970,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Lesson Notes",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: TypeScript Type System",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Annotations, Interfaces, Unions & Compiler Config",
+              "type": "video",
+              "duration": "1h 4m",
+              "duration_minutes": 64,
+              "content_url": "https://www.youtube.com/watch?v=d56mG7DezGs",
+              "sign_language_url": "",
+              "lesson_notes": "Learn static type checking, interfaces, type aliases, union types, narrowing, and tsconfig.json setup for React and Node apps.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "TypeScript Interface Example",
+                  "type": "code",
+                  "description": "Typed component props and union types.",
+                  "content": "interface CourseProps { id: string; level: \"beginner\" | \"intermediate\" | \"advanced\"; }",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d70"
+                }
+              ],
+              "quiz": {
+                "title": "TypeScript Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "When does TypeScript catch type mismatch errors?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "At compile time before the code runs in production",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d73"
+                      },
+                      {
+                        "text": "Only after deploying to a database",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d74"
+                      },
+                      {
+                        "text": "TypeScript never checks types",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d75"
+                      }
+                    ],
+                    "explanation": "TypeScript performs static type checking during development and compilation.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d72"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d71"
+              },
+              "_id": "6b11bcbbf984e55521c03d6f"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d6e"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d76",
+      "title": "Figma UI/UX Design & Prototyping",
+      "description": "Design inclusive interfaces, reusable components, auto-layout systems, and interactive prototypes in Figma.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Saurabh Saini",
+      "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&auto=format&fit=crop&q=60",
+      "duration": "3h 9m",
+      "duration_hours": 3.2,
+      "level": "beginner",
+      "category": "UX Design",
+      "rating": 4.8,
+      "enrolledCount": 860,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Visual Design Guides",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Figma Components & Auto Layout",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Frames, Auto Layout, Components & Interactive Prototypes",
+              "type": "video",
+              "duration": "3h 9m",
+              "duration_minutes": 189,
+              "content_url": "https://www.youtube.com/watch?v=WqWldGvZdNw",
+              "sign_language_url": "",
+              "lesson_notes": "Create responsive design systems in Figma using frames, auto-layout spacing, reusable component variants, accessible color styles, and clickable prototypes.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Figma Accessible Design Checklist",
+                  "type": "checklist",
+                  "description": "Design system checks before developer handoff.",
+                  "content": "1. Define high-contrast color tokens.\n2. Annotate heading hierarchy and focus states.\n3. Use Auto Layout for responsive text scaling.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d79"
+                }
+              ],
+              "quiz": {
+                "title": "Figma UI/UX Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What does Auto Layout in Figma help achieve?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "Frames that adapt cleanly as text length or screen size changes",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d7c"
+                      },
+                      {
+                        "text": "Compiling SQL queries automatically",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d7d"
+                      },
+                      {
+                        "text": "Disabling contrast ratios",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d7e"
+                      }
+                    ],
+                    "explanation": "Auto Layout keeps padding and alignment consistent when content grows.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d7b"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d7a"
+              },
+              "_id": "6b11bcbbf984e55521c03d78"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d77"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d7f",
+      "title": "Digital Marketing & Inclusive SEO Strategy",
+      "description": "Learn search engine optimization, accessible content marketing, analytics, social strategy, and ethical audience growth.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Piyush Sachdeva",
+      "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60",
+      "duration": "11h 42m",
+      "duration_hours": 11.7,
+      "level": "beginner",
+      "category": "Digital Marketing",
+      "rating": 4.7,
+      "enrolledCount": 810,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Lesson Notes",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: SEO, Content & Analytics",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Search Intent, On-Page SEO & Accessible Content",
+              "type": "video",
+              "duration": "11h 42m",
+              "duration_minutes": 702,
+              "content_url": "https://www.youtube.com/watch?v=n8O1n1bjzdc",
+              "sign_language_url": "",
+              "lesson_notes": "Comprehensive digital marketing course covering keyword research, semantic headings for SEO & screen readers, descriptive alt text, and campaign analytics.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "SEO & Accessibility Overlap Guide",
+                  "type": "guide",
+                  "description": "How semantic headings and alt text improve both SEO and accessibility.",
+                  "content": "Clear H1-H3 hierarchy, descriptive image alt text, and video transcripts boost both search visibility and screen-reader usability.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d82"
+                }
+              ],
+              "quiz": {
+                "title": "Digital Marketing & SEO Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "Which practice improves both search engine optimization (SEO) and screen-reader accessibility?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "Using clear heading hierarchy, descriptive alt text, and video transcripts",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d85"
+                      },
+                      {
+                        "text": "Hiding all text inside unlabelled images",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d86"
+                      },
+                      {
+                        "text": "Removing page titles and descriptions",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d87"
+                      }
+                    ],
+                    "explanation": "Search engines and assistive technologies both rely on semantic structure and text alternatives.",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d84"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d83"
+              },
+              "_id": "6b11bcbbf984e55521c03d81"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d80"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
+    },
+    {
+      "_id": "6b11bcbbf984e55521c03d88",
+      "title": "Excel & Accessible Spreadsheet Productivity",
+      "description": "Master formulas, formatting, charts, sorting, and keyboard-accessible spreadsheet workflows for data productivity.",
+      "instructor": "65f000000000000000000002",
+      "instructorName": "Technology for Teachers and Students",
+      "thumbnail": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60",
+      "duration": "55 min",
+      "duration_hours": 0.9,
+      "level": "beginner",
+      "category": "Productivity & Career",
+      "rating": 4.8,
+      "enrolledCount": 920,
+      "isPublished": true,
+      "accessibilityFeatures": [
+        "Chapter-wise Lessons",
+        "Keyboard Shortcuts",
+        "Interactive Quizzes"
+      ],
+      "skillTags": [],
+      "modules": [
+        {
+          "title": "Module 1: Formulas, Tables & Charts",
+          "order": 1,
+          "lessons": [
+            {
+              "title": "Cells, Formulas, Functions & Accessible Tables",
+              "type": "video",
+              "duration": "55 min",
+              "duration_minutes": 55,
+              "content_url": "https://www.youtube.com/watch?v=wbJcJCkBcMg",
+              "sign_language_url": "",
+              "lesson_notes": "Step-by-step Excel mastery covering cell navigation, SUM/AVERAGE formulas, clean header rows, sorting, filtering, and readable charts.",
+              "textContent": "",
+              "assignmentPrompt": "",
+              "transcript": "",
+              "hasTranscript": true,
+              "hasSignLanguage": false,
+              "hasAudioDescription": false,
+              "order": 1,
+              "resources": [
+                {
+                  "title": "Excel Keyboard Shortcuts",
+                  "type": "guide",
+                  "description": "Fast keyboard navigation for spreadsheets.",
+                  "content": "Ctrl+Arrow: Jump to edge of data | Ctrl+Shift+L: Toggle filters | Alt+=: AutoSum.",
+                  "url": "",
+                  "_id": "6b11bcbbf984e55521c03d8b"
+                }
+              ],
+              "quiz": {
+                "title": "Excel Productivity Quiz",
+                "description": "Test your understanding of this lesson.",
+                "passing_score": 70,
+                "questions": [
+                  {
+                    "question_text": "What should every Excel formula begin with?",
+                    "question_type": "multiple_choice",
+                    "options": [
+                      {
+                        "text": "An equals sign (=)",
+                        "is_correct": true,
+                        "_id": "6b11bcbbf984e55521c03d8e"
+                      },
+                      {
+                        "text": "A hashtag (#)",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d8f"
+                      },
+                      {
+                        "text": "A semicolon (;)",
+                        "is_correct": false,
+                        "_id": "6b11bcbbf984e55521c03d90"
+                      }
+                    ],
+                    "explanation": "Excel recognizes formulas starting with =, such as =SUM(A1:A10).",
+                    "points": 1,
+                    "_id": "6b11bcbbf984e55521c03d8d"
+                  }
+                ],
+                "_id": "6b11bcbbf984e55521c03d8c"
+              },
+              "_id": "6b11bcbbf984e55521c03d8a"
+            }
+          ],
+          "_id": "6b11bcbbf984e55521c03d89"
+        }
+      ],
+      "__v": 0,
+      "createdAt": "2026-12-03T19:02:19.646Z",
+      "updatedAt": "2026-12-03T19:02:19.646Z"
     }
   ],
   "badgedefinitions": [
     {
-      "_id": "6b100af2f5e9218b5b7193dd",
+      "_id": "6b11bcbbf984e55521c03cb0",
       "badgeId": "b1",
       "name": "First Steps",
       "description": "Complete your first lesson",
       "icon": "Star",
       "order": 1,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193de",
+      "_id": "6b11bcbbf984e55521c03cb1",
       "badgeId": "b2",
       "name": "Quick Learner",
       "description": "Complete 2+ lessons in a day or earn 500+ XP",
       "icon": "Zap",
       "order": 2,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193df",
+      "_id": "6b11bcbbf984e55521c03cb2",
       "badgeId": "b3",
       "name": "Streak Master",
       "description": "Maintain a 7-day learning streak",
       "icon": "Flame",
       "order": 3,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e0",
+      "_id": "6b11bcbbf984e55521c03cb3",
       "badgeId": "b4",
       "name": "Course Champion",
       "description": "Complete a full course",
       "icon": "Trophy",
       "order": 4,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e1",
+      "_id": "6b11bcbbf984e55521c03cb4",
       "badgeId": "b5",
       "name": "Community Helper",
       "description": "Post or reply in the community forum",
       "icon": "Award",
       "order": 5,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e2",
+      "_id": "6b11bcbbf984e55521c03cb5",
       "badgeId": "b6",
       "name": "Quiz Perfectionist",
       "description": "Score 100% on a lesson quiz",
       "icon": "Target",
       "order": 6,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     }
   ],
   "knowledgearticles": [
     {
-      "_id": "6b100af2f5e9218b5b7193c8",
+      "_id": "6b11bcbbf984e55521c03c9b",
       "title": "WCAG 2.2 POUR Principles & Contrast Ratios",
       "slug": "wcag-pour-contrast",
       "category": "Accessibility",
@@ -1139,11 +2302,11 @@
       "codeExample": "/* Accessible focus indicator */\nbutton:focus-visible {\n  outline: 3px solid #0ea5e9;\n  outline-offset: 2px;\n}",
       "relatedRoute": "/wcag",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193c9",
+      "_id": "6b11bcbbf984e55521c03c9c",
       "title": "Screen Reader Shortcuts (NVDA, JAWS & VoiceOver)",
       "slug": "screen-reader-shortcuts",
       "category": "Assistive Technology",
@@ -1162,11 +2325,11 @@
       "codeExample": "<main aria-label=\"Course Content\">\n  <div role=\"status\" aria-live=\"polite\">Lesson progress saved!</div>\n</main>",
       "relatedRoute": "/assistive-tech",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193ca",
+      "_id": "6b11bcbbf984e55521c03c9d",
       "title": "Accessible Modals, Focus Trapping & ARIA in React",
       "slug": "accessible-react-modals",
       "category": "Web Development",
@@ -1185,11 +2348,11 @@
       "codeExample": "useEffect(() => {\n  const onKeyDown = (e: KeyboardEvent) => {\n    if (e.key === \"Escape\") onClose();\n  };\n  window.addEventListener(\"keydown\", onKeyDown);\n  return () => window.removeEventListener(\"keydown\", onKeyDown);\n}, [onClose]);",
       "relatedRoute": "/courses",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193cb",
+      "_id": "6b11bcbbf984e55521c03c9e",
       "title": "Accessible Forms & Error Announcements in React",
       "slug": "accessible-react-forms",
       "category": "Web Development",
@@ -1207,11 +2370,11 @@
       "codeExample": "<label htmlFor=\"email\">Email</label>\n<input id=\"email\" aria-invalid={!!err} aria-describedby={err ? \"email-error\" : undefined} />\n{err && <p id=\"email-error\" role=\"alert\">{err}</p>}",
       "relatedRoute": "/community",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193cc",
+      "_id": "6b11bcbbf984e55521c03c9f",
       "title": "Python Foundations: Clean Syntax, Functions & Data Structures",
       "slug": "python-foundations",
       "category": "Python & Programming",
@@ -1230,11 +2393,11 @@
       "codeExample": "def calculate_average(scores: list[int]) -> float:\n    \"\"\"Return average quiz score.\"\"\"\n    return sum(scores) / len(scores) if scores else 0.0",
       "relatedRoute": "/courses",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193cd",
+      "_id": "6b11bcbbf984e55521c03ca0",
       "title": "Sign Language PiP, Transcripts & Audio Accessibility on BeyonDextra",
       "slug": "sign-language-pip-guide",
       "category": "Platform Guide",
@@ -1254,11 +2417,11 @@
       "codeExample": "",
       "relatedRoute": "/features",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193ce",
+      "_id": "6b11bcbbf984e55521c03ca1",
       "title": "Dyslexia-Friendly Typography, High Contrast & Cognitive Support",
       "slug": "dyslexia-contrast-settings",
       "category": "Platform Guide",
@@ -1278,11 +2441,11 @@
       "codeExample": "",
       "relatedRoute": "/settings",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193cf",
+      "_id": "6b11bcbbf984e55521c03ca2",
       "title": "Accessible Data Visualization & Colorblind-Safe Charts",
       "slug": "accessible-data-viz",
       "category": "Data Science",
@@ -1300,129 +2463,145 @@
       "codeExample": "",
       "relatedRoute": "/courses",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     }
   ],
   "communitythreads": [
     {
-      "_id": "6b100af2f5e9218b5b71945d",
+      "_id": "6b11bcbbf984e55521c03d9a",
       "title": "Tips for using screen readers with code editors?",
       "content": "I am transitioning to full-time web development using NVDA and VS Code. Does anyone have keyboard shortcut sheets or plugin recommendations that speed up debugging?",
       "author": "65f000000000000000000001",
       "authorName": "Diya Shah",
       "authorAvatar": "👩‍🎓",
       "category": "Accessibility",
+      "courseId": null,
+      "courseTitle": "",
       "replies": [
         {
           "author": "65f000000000000000000002",
           "authorName": "Dr. Sarah Mitchell",
           "authorAvatar": "👩‍🏫",
           "content": "Great question, Diya! Enable VS Code Screen Reader Mode (Alt+F1) and turn on audio cues for breakpoint hits and syntax errors.",
-          "createdAt": "2026-12-02T10:11:30.963Z",
-          "_id": "6b100af2f5e9218b5b71945e"
+          "createdAt": "2026-12-03T17:02:19.725Z",
+          "_id": "6b11bcbbf984e55521c03d9b"
         },
         {
-          "author": "6b100af2f5e9218b5b7193fa",
+          "author": "6b11bcbbf984e55521c03ccd",
           "authorName": "Marcus Thompson",
           "authorAvatar": "👨‍🦯",
           "content": "Also try Ctrl+Shift+O to jump directly between symbols/functions—it saves so much time!",
-          "createdAt": "2026-12-02T11:11:30.963Z",
-          "_id": "6b100af2f5e9218b5b71945f"
+          "createdAt": "2026-12-03T18:02:19.725Z",
+          "_id": "6b11bcbbf984e55521c03d9c"
         }
       ],
       "views": 156,
       "isPinned": true,
       "isSolved": true,
+      "isHidden": false,
       "likes": [
         "65f000000000000000000002",
-        "6b100af2f5e9218b5b7193fa",
-        "6b100af2f5e9218b5b7193fc"
+        "6b11bcbbf984e55521c03ccd",
+        "6b11bcbbf984e55521c03ccf"
       ],
+      "reports": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.965Z",
-      "updatedAt": "2026-12-02T12:11:30.965Z"
+      "createdAt": "2026-12-03T19:02:19.726Z",
+      "updatedAt": "2026-12-03T19:02:19.726Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719460",
+      "_id": "6b11bcbbf984e55521c03d9d",
       "title": "Study Group: Accessible React Components with ARIA",
       "content": "Looking for 3-4 peers to practice building accessible modals, tabs, and carousels from scratch following WCAG 2.2 AA guidelines.",
       "author": "65f000000000000000000002",
       "authorName": "Dr. Sarah Mitchell",
       "authorAvatar": "👩‍🏫",
       "category": "Study Groups",
+      "courseId": null,
+      "courseTitle": "",
       "replies": [
         {
-          "author": "6b100af2f5e9218b5b7193fc",
+          "author": "6b11bcbbf984e55521c03ccf",
           "authorName": "Emily Rodriguez",
           "authorAvatar": "👩‍💻",
           "content": "Count me in! I would love to pair on accessible form validation.",
-          "createdAt": "2026-12-02T10:41:30.964Z",
-          "_id": "6b100af2f5e9218b5b719461"
+          "createdAt": "2026-12-03T17:32:19.725Z",
+          "_id": "6b11bcbbf984e55521c03d9e"
         }
       ],
       "views": 89,
       "isPinned": false,
       "isSolved": false,
+      "isHidden": false,
       "likes": [
         "65f000000000000000000001",
-        "6b100af2f5e9218b5b7193fe"
+        "6b11bcbbf984e55521c03cd1"
       ],
+      "reports": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.965Z",
-      "updatedAt": "2026-12-02T12:11:30.965Z"
+      "createdAt": "2026-12-03T19:02:19.726Z",
+      "updatedAt": "2026-12-03T19:02:19.726Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719462",
+      "_id": "6b11bcbbf984e55521c03d9f",
       "title": "How to implement accessible form error announcements in React?",
       "content": "What is the cleanest way to connect error messages to inputs using aria-describedby and aria-invalid?",
-      "author": "6b100af2f5e9218b5b7193fc",
+      "author": "6b11bcbbf984e55521c03ccf",
       "authorName": "Emily Rodriguez",
       "authorAvatar": "👩‍💻",
       "category": "Technical Help",
+      "courseId": null,
+      "courseTitle": "",
       "replies": [
         {
           "author": "65f000000000000000000002",
           "authorName": "Dr. Sarah Mitchell",
           "authorAvatar": "👩‍🏫",
           "content": "Set aria-invalid={Boolean(error)} on the <input>, give the error <p> a stable id, and reference it via aria-describedby.",
-          "createdAt": "2026-12-02T07:11:30.964Z",
-          "_id": "6b100af2f5e9218b5b719463"
+          "createdAt": "2026-12-03T14:02:19.725Z",
+          "_id": "6b11bcbbf984e55521c03da0"
         }
       ],
       "views": 124,
       "isPinned": false,
       "isSolved": true,
+      "isHidden": false,
       "likes": [
         "65f000000000000000000001"
       ],
+      "reports": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.965Z",
-      "updatedAt": "2026-12-02T12:11:30.965Z"
+      "createdAt": "2026-12-03T19:02:19.726Z",
+      "updatedAt": "2026-12-03T19:02:19.726Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719464",
+      "_id": "6b11bcbbf984e55521c03da1",
       "title": "Transitioning into an Accessibility Engineer career",
       "content": "For anyone preparing for CPACC or WAS certifications, what portfolio projects stood out most to hiring teams?",
-      "author": "6b100af2f5e9218b5b7193fe",
+      "author": "6b11bcbbf984e55521c03cd1",
       "authorName": "Aisha Patel",
       "authorAvatar": "👩‍🎨",
       "category": "Career Advice",
+      "courseId": null,
+      "courseTitle": "",
       "replies": [],
       "views": 74,
       "isPinned": false,
       "isSolved": false,
+      "isHidden": false,
       "likes": [
-        "6b100af2f5e9218b5b7193fa"
+        "6b11bcbbf984e55521c03ccd"
       ],
+      "reports": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.965Z",
-      "updatedAt": "2026-12-02T12:11:30.965Z"
+      "createdAt": "2026-12-03T19:02:19.726Z",
+      "updatedAt": "2026-12-03T19:02:19.726Z"
     }
   ],
   "rewarditems": [
     {
-      "_id": "6b100af2f5e9218b5b7193e3",
+      "_id": "6b11bcbbf984e55521c03cb6",
       "rewardId": "r1",
       "name": "Premium Course Access",
       "description": "Unlock exclusive accessibility masterclasses",
@@ -1430,11 +2609,11 @@
       "icon": "Gift",
       "order": 1,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.264Z",
+      "updatedAt": "2026-12-03T19:02:19.264Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e4",
+      "_id": "6b11bcbbf984e55521c03cb7",
       "rewardId": "r2",
       "name": "Custom Profile Badge",
       "description": "Display a golden champion flair on your profile",
@@ -1442,11 +2621,11 @@
       "icon": "Medal",
       "order": 2,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.264Z",
+      "updatedAt": "2026-12-03T19:02:19.264Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e5",
+      "_id": "6b11bcbbf984e55521c03cb8",
       "rewardId": "r3",
       "name": "Certificate Frame",
       "description": "Special embossed border on earned certificates",
@@ -1454,11 +2633,11 @@
       "icon": "Award",
       "order": 3,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.264Z",
+      "updatedAt": "2026-12-03T19:02:19.264Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193e6",
+      "_id": "6b11bcbbf984e55521c03cb9",
       "rewardId": "r4",
       "name": "Theme Pack Unlock",
       "description": "Extra high-contrast & warm reading themes",
@@ -1466,27 +2645,27 @@
       "icon": "Star",
       "order": 4,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.395Z",
-      "updatedAt": "2026-12-02T12:11:30.395Z"
+      "createdAt": "2026-12-03T19:02:19.264Z",
+      "updatedAt": "2026-12-03T19:02:19.264Z"
     }
   ],
   "platformsettings": [
     {
-      "_id": "6b100af2f5e9218b5b71946d",
+      "_id": "6b11bcbbf984e55521c03daa",
       "key": "global",
       "requireAdmin2FA": true,
       "sessionTimeoutMinutes": 30,
       "emailNotifications": true,
       "weeklyReports": true,
       "allowPublicRegistration": true,
-      "createdAt": "2026-12-02T12:11:30.971Z",
-      "updatedAt": "2026-12-02T12:11:30.971Z",
+      "createdAt": "2026-12-03T19:02:19.732Z",
+      "updatedAt": "2026-12-03T19:02:19.732Z",
       "__v": 0
     }
   ],
   "sitecontents": [
     {
-      "_id": "6b100af2f5e9218b5b7193d0",
+      "_id": "6b11bcbbf984e55521c03ca3",
       "key": "about",
       "badge": "About Us",
       "title": "Education That Includes Everyone",
@@ -1562,11 +2741,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d1",
+      "_id": "6b11bcbbf984e55521c03ca4",
       "key": "features",
       "badge": "Features",
       "title": "Built for Accessibility",
@@ -1649,11 +2828,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d2",
+      "_id": "6b11bcbbf984e55521c03ca5",
       "key": "page:pricing",
       "badge": "Pricing",
       "title": "Accessible Education for Everyone",
@@ -1677,11 +2856,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d3",
+      "_id": "6b11bcbbf984e55521c03ca6",
       "key": "page:careers",
       "badge": "Careers",
       "title": "Build the Future of Inclusive Learning",
@@ -1700,11 +2879,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d4",
+      "_id": "6b11bcbbf984e55521c03ca7",
       "key": "page:blog",
       "badge": "Blog",
       "title": "Insights on Universal Design & EdTech",
@@ -1722,11 +2901,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d5",
+      "_id": "6b11bcbbf984e55521c03ca8",
       "key": "page:contact",
       "badge": "Contact Us",
       "title": "Get in Touch With Our Team",
@@ -1736,11 +2915,11 @@
         "showForm": "contact"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d6",
+      "_id": "6b11bcbbf984e55521c03ca9",
       "key": "page:accessibility",
       "badge": "Accessibility Statement",
       "title": "Our Commitment to Universal Access",
@@ -1760,11 +2939,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d7",
+      "_id": "6b11bcbbf984e55521c03caa",
       "key": "page:wcag",
       "badge": "WCAG 2.2 Compliance",
       "title": "How BeyonDextra Implements WCAG 2.2",
@@ -1784,11 +2963,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d8",
+      "_id": "6b11bcbbf984e55521c03cab",
       "key": "page:assistive-tech",
       "badge": "Assistive Tech Support",
       "title": "Compatible Screen Readers, Braille & Voice Tools",
@@ -1807,11 +2986,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193d9",
+      "_id": "6b11bcbbf984e55521c03cac",
       "key": "page:accommodations",
       "badge": "Request Accommodation",
       "title": "Need a Custom Learning Accommodation?",
@@ -1821,11 +3000,11 @@
         "showForm": "accommodation"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193da",
+      "_id": "6b11bcbbf984e55521c03cad",
       "key": "page:privacy",
       "badge": "Legal",
       "title": "Privacy Policy",
@@ -1839,11 +3018,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193db",
+      "_id": "6b11bcbbf984e55521c03cae",
       "key": "page:terms",
       "badge": "Legal",
       "title": "Terms of Service",
@@ -1857,11 +3036,11 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193dc",
+      "_id": "6b11bcbbf984e55521c03caf",
       "key": "page:cookies",
       "badge": "Legal",
       "title": "Cookie & Local Storage Policy",
@@ -1875,13 +3054,13 @@
         ]
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.394Z",
-      "updatedAt": "2026-12-02T12:11:30.394Z"
+      "createdAt": "2026-12-03T19:02:19.263Z",
+      "updatedAt": "2026-12-03T19:02:19.263Z"
     }
   ],
   "playlists": [
     {
-      "_id": "6b100af2f5e9218b5b7193b2",
+      "_id": "6b11bcbbf984e55521c03c85",
       "playlistId": "pl-web-1",
       "tags": [
         "web",
@@ -1896,6 +3075,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "SuperSimpleDev & Web Dev Simplified",
       "videoCount": 2,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "mU6anWqZJcc",
@@ -1904,7 +3085,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193b3"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c86",
+          "chapters": []
         },
         {
           "videoId": "3elGSZSWTbM",
@@ -1913,15 +3097,18 @@
           "thumbnail": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60",
           "position": 2,
           "channelTitle": "Kevin Powell",
-          "_id": "6b100af2f5e9218b5b7193b4"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c87",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.389Z",
-      "updatedAt": "2026-12-02T12:11:30.389Z"
+      "createdAt": "2026-12-03T19:02:19.261Z",
+      "updatedAt": "2026-12-03T19:02:19.261Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193b5",
+      "_id": "6b11bcbbf984e55521c03c88",
       "playlistId": "pl-react-1",
       "tags": [
         "react",
@@ -1936,6 +3123,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "freeCodeCamp.org",
       "videoCount": 2,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "bMknfKXIFA8",
@@ -1944,7 +3133,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193b6"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c89",
+          "chapters": []
         },
         {
           "videoId": "PkZNo7MFNFg",
@@ -1953,15 +3145,18 @@
           "thumbnail": "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=800&auto=format&fit=crop&q=60",
           "position": 2,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193b7"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c8a",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.389Z",
-      "updatedAt": "2026-12-02T12:11:30.389Z"
+      "createdAt": "2026-12-03T19:02:19.261Z",
+      "updatedAt": "2026-12-03T19:02:19.261Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193b8",
+      "_id": "6b11bcbbf984e55521c03c8b",
       "playlistId": "pl-python-1",
       "tags": [
         "python",
@@ -1975,6 +3170,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "freeCodeCamp.org",
       "videoCount": 3,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "rfscVS0vtbw",
@@ -1983,7 +3180,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193b9"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c8c",
+          "chapters": []
         },
         {
           "videoId": "_uQrJ0TkZlc",
@@ -1992,7 +3192,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&auto=format&fit=crop&q=60",
           "position": 2,
           "channelTitle": "Programming with Mosh",
-          "_id": "6b100af2f5e9218b5b7193ba"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c8d",
+          "chapters": []
         },
         {
           "videoId": "kqtD5dpn9C8",
@@ -2001,15 +3204,18 @@
           "thumbnail": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=60",
           "position": 3,
           "channelTitle": "Programming with Mosh",
-          "_id": "6b100af2f5e9218b5b7193bb"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c8e",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.389Z",
-      "updatedAt": "2026-12-02T12:11:30.389Z"
+      "createdAt": "2026-12-03T19:02:19.261Z",
+      "updatedAt": "2026-12-03T19:02:19.261Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193bc",
+      "_id": "6b11bcbbf984e55521c03c8f",
       "playlistId": "pl-ds-1",
       "tags": [
         "data",
@@ -2025,6 +3231,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "freeCodeCamp.org",
       "videoCount": 2,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "ua-CiDNNj30",
@@ -2033,7 +3241,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193bd"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c90",
+          "chapters": []
         },
         {
           "videoId": "NWONeJKn6kc",
@@ -2042,15 +3253,18 @@
           "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=60",
           "position": 2,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193be"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c91",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.389Z",
-      "updatedAt": "2026-12-02T12:11:30.389Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193bf",
+      "_id": "6b11bcbbf984e55521c03c92",
       "playlistId": "pl-ux-1",
       "tags": [
         "ux",
@@ -2065,6 +3279,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1581291518655-9523c93269c3?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "DesignCourse & freeCodeCamp",
       "videoCount": 2,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "c9Wg6Cb_YlU",
@@ -2073,7 +3289,10 @@
           "thumbnail": "https://images.unsplash.com/photo-1581291518655-9523c93269c3?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "freeCodeCamp.org",
-          "_id": "6b100af2f5e9218b5b7193c0"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c93",
+          "chapters": []
         },
         {
           "videoId": "FTFaQWZBqQ8",
@@ -2082,15 +3301,18 @@
           "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&auto=format&fit=crop&q=60",
           "position": 2,
           "channelTitle": "AJ&Smart",
-          "_id": "6b100af2f5e9218b5b7193c1"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c94",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.389Z",
-      "updatedAt": "2026-12-02T12:11:30.389Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193c2",
+      "_id": "6b11bcbbf984e55521c03c95",
       "playlistId": "pl-mkt-1",
       "tags": [
         "marketing",
@@ -2104,6 +3326,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60",
       "channelTitle": "Simplilearn & HubSpot",
       "videoCount": 1,
+      "duration": "",
+      "totalDurationSeconds": 0,
       "videos": [
         {
           "videoId": "bixR-KIJKYM",
@@ -2112,17 +3336,20 @@
           "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60",
           "position": 1,
           "channelTitle": "Simplilearn",
-          "_id": "6b100af2f5e9218b5b7193c3"
+          "duration": "",
+          "durationSeconds": 0,
+          "_id": "6b11bcbbf984e55521c03c96",
+          "chapters": []
         }
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.390Z",
-      "updatedAt": "2026-12-02T12:11:30.390Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     }
   ],
   "testimonials": [
     {
-      "_id": "6b100af2f5e9218b5b7193c4",
+      "_id": "6b11bcbbf984e55521c03c97",
       "name": "Emily Rodriguez",
       "role": "Software Developer",
       "avatar": "👩‍💻",
@@ -2131,11 +3358,11 @@
       "disability": "Dyslexia",
       "order": 1,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.393Z",
-      "updatedAt": "2026-12-02T12:11:30.393Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193c5",
+      "_id": "6b11bcbbf984e55521c03c98",
       "name": "Marcus Thompson",
       "role": "Data Analyst",
       "avatar": "👨‍🦯",
@@ -2144,11 +3371,11 @@
       "disability": "Visual Impairment",
       "order": 2,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.393Z",
-      "updatedAt": "2026-12-02T12:11:30.393Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193c6",
+      "_id": "6b11bcbbf984e55521c03c99",
       "name": "Aisha Patel",
       "role": "UX Designer",
       "avatar": "👩‍🎨",
@@ -2157,11 +3384,11 @@
       "disability": "Deaf",
       "order": 3,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.393Z",
-      "updatedAt": "2026-12-02T12:11:30.393Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193c7",
+      "_id": "6b11bcbbf984e55521c03c9a",
       "name": "David Kim",
       "role": "Project Manager",
       "avatar": "👨‍💼",
@@ -2170,17 +3397,17 @@
       "disability": "ADHD",
       "order": 4,
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.393Z",
-      "updatedAt": "2026-12-02T12:11:30.393Z"
+      "createdAt": "2026-12-03T19:02:19.262Z",
+      "updatedAt": "2026-12-03T19:02:19.262Z"
     }
   ],
   "events": [
     {
-      "_id": "6b100af2f5e9218b5b719466",
+      "_id": "6b11bcbbf984e55521c03da3",
       "title": "Live Q&A: WCAG 2.2 & Accessible Web Apps",
       "description": "Interactive office hours covering keyboard traps, focus visible, and ARIA live regions with live sign language interpretation.",
       "dateLabel": "Tomorrow, 3:00 PM",
-      "scheduledAt": "2026-12-03T12:11:30.967Z",
+      "scheduledAt": "2026-12-04T19:02:19.729Z",
       "instructor": "Dr. Sarah Mitchell",
       "category": "Live Q&A",
       "accessibilitySupport": [
@@ -2192,15 +3419,15 @@
         "65f000000000000000000001"
       ],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.968Z",
-      "updatedAt": "2026-12-02T12:11:30.968Z"
+      "createdAt": "2026-12-03T19:02:19.730Z",
+      "updatedAt": "2026-12-03T19:02:19.730Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719467",
+      "_id": "6b11bcbbf984e55521c03da4",
       "title": "Workshop: Debugging Python with Screen Readers",
       "description": "Practical walkthrough on navigating tracebacks, virtual environments, and pytest with NVDA.",
       "dateLabel": "Friday, 2:00 PM",
-      "scheduledAt": "2026-12-05T12:11:30.967Z",
+      "scheduledAt": "2026-12-06T19:02:19.729Z",
       "instructor": "James Chen",
       "category": "Workshop",
       "accessibilitySupport": [
@@ -2209,15 +3436,15 @@
       ],
       "attendees": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.969Z",
-      "updatedAt": "2026-12-02T12:11:30.969Z"
+      "createdAt": "2026-12-03T19:02:19.730Z",
+      "updatedAt": "2026-12-03T19:02:19.730Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b719468",
+      "_id": "6b11bcbbf984e55521c03da5",
       "title": "Inclusive Design Critique & Portfolio Review",
       "description": "Get constructive feedback on color contrast, typography, and cognitive clarity from UX mentors.",
       "dateLabel": "Next Tuesday, 5:00 PM",
-      "scheduledAt": "2026-12-07T12:11:30.967Z",
+      "scheduledAt": "2026-12-08T19:02:19.729Z",
       "instructor": "Aisha Patel",
       "category": "Design Crit",
       "accessibilitySupport": [
@@ -2226,13 +3453,13 @@
       ],
       "attendees": [],
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.969Z",
-      "updatedAt": "2026-12-02T12:11:30.969Z"
+      "createdAt": "2026-12-03T19:02:19.730Z",
+      "updatedAt": "2026-12-03T19:02:19.730Z"
     }
   ],
   "languages": [
     {
-      "_id": "6b100af2f5e9218b5b7193ac",
+      "_id": "6b11bcbbf984e55521c03c7f",
       "code": "en",
       "name": "English",
       "native_name": "English",
@@ -2249,11 +3476,11 @@
         "nav.getStarted": "Get Started"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.387Z",
-      "updatedAt": "2026-12-02T12:11:30.387Z"
+      "createdAt": "2026-12-03T19:02:19.257Z",
+      "updatedAt": "2026-12-03T19:02:19.257Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193ad",
+      "_id": "6b11bcbbf984e55521c03c80",
       "code": "es",
       "name": "Spanish",
       "native_name": "Español",
@@ -2270,11 +3497,11 @@
         "nav.getStarted": "Comenzar"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.388Z",
-      "updatedAt": "2026-12-02T12:11:30.388Z"
+      "createdAt": "2026-12-03T19:02:19.259Z",
+      "updatedAt": "2026-12-03T19:02:19.259Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193ae",
+      "_id": "6b11bcbbf984e55521c03c81",
       "code": "fr",
       "name": "French",
       "native_name": "Français",
@@ -2291,11 +3518,11 @@
         "nav.getStarted": "Commencer"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.388Z",
-      "updatedAt": "2026-12-02T12:11:30.388Z"
+      "createdAt": "2026-12-03T19:02:19.259Z",
+      "updatedAt": "2026-12-03T19:02:19.259Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193af",
+      "_id": "6b11bcbbf984e55521c03c82",
       "code": "hi",
       "name": "Hindi",
       "native_name": "हिन्दी",
@@ -2312,11 +3539,11 @@
         "nav.getStarted": "शुरू करें"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.388Z",
-      "updatedAt": "2026-12-02T12:11:30.388Z"
+      "createdAt": "2026-12-03T19:02:19.259Z",
+      "updatedAt": "2026-12-03T19:02:19.259Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193b0",
+      "_id": "6b11bcbbf984e55521c03c83",
       "code": "de",
       "name": "German",
       "native_name": "Deutsch",
@@ -2333,11 +3560,11 @@
         "nav.getStarted": "Loslegen"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.388Z",
-      "updatedAt": "2026-12-02T12:11:30.388Z"
+      "createdAt": "2026-12-03T19:02:19.259Z",
+      "updatedAt": "2026-12-03T19:02:19.259Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b7193b1",
+      "_id": "6b11bcbbf984e55521c03c84",
       "code": "ja",
       "name": "Japanese",
       "native_name": "日本語",
@@ -2354,13 +3581,13 @@
         "nav.getStarted": "始める"
       },
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.388Z",
-      "updatedAt": "2026-12-02T12:11:30.388Z"
+      "createdAt": "2026-12-03T19:02:19.259Z",
+      "updatedAt": "2026-12-03T19:02:19.259Z"
     }
   ],
   "supporttickets": [
     {
-      "_id": "6b100af2f5e9218b5b71946a",
+      "_id": "6b11bcbbf984e55521c03da7",
       "name": "Marcus Thompson",
       "email": "marcus@beyondextra.com",
       "type": "accommodation",
@@ -2368,13 +3595,13 @@
       "message": "Could we also download a plain-text BRF-ready version of Module 1 notes?",
       "accommodationDetails": "Refreshable Braille Display (40-cell)",
       "status": "open",
-      "user": "6b100af2f5e9218b5b7193fa",
+      "user": "6b11bcbbf984e55521c03ccd",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.970Z",
-      "updatedAt": "2026-12-02T12:11:30.970Z"
+      "createdAt": "2026-12-03T19:02:19.731Z",
+      "updatedAt": "2026-12-03T19:02:19.731Z"
     },
     {
-      "_id": "6b100af2f5e9218b5b71946b",
+      "_id": "6b11bcbbf984e55521c03da8",
       "name": "Emily Rodriguez",
       "email": "emily@beyondextra.com",
       "type": "contact",
@@ -2382,108 +3609,115 @@
       "message": "Just wanted to thank the team—the increased line spacing helped me finish Module 1 smoothly!",
       "accommodationDetails": "",
       "status": "resolved",
-      "user": "6b100af2f5e9218b5b7193fc",
+      "user": "6b11bcbbf984e55521c03ccf",
       "__v": 0,
-      "createdAt": "2026-12-02T12:11:30.970Z",
-      "updatedAt": "2026-12-02T12:11:30.970Z"
+      "createdAt": "2026-12-03T19:02:19.731Z",
+      "updatedAt": "2026-12-03T19:02:19.731Z"
     }
   ],
   "chatconversations": [
     {
-      "_id": "6b100af2f5e9218b5b71946f",
+      "_id": "6b11bcbbf984e55521c03dac",
       "user": "65f000000000000000000001",
       "title": "WCAG & Screen Reader Tips",
       "messages": [
         {
           "role": "user",
           "content": "What are the best practices for screen reader accessibility?",
-          "createdAt": "2026-12-02T11:11:30.972Z",
-          "_id": "6b100af2f5e9218b5b719470",
+          "createdAt": "2026-12-03T18:02:19.733Z",
+          "_id": "6b11bcbbf984e55521c03dad",
           "sources": []
         },
         {
           "role": "assistant",
           "content": "Start with native semantic HTML (<main>, <nav>, <button>, <label>), maintain a logical heading hierarchy, and use aria-live=\"polite\" for dynamic status updates.",
-          "createdAt": "2026-12-02T11:11:40.972Z",
-          "_id": "6b100af2f5e9218b5b719471",
+          "createdAt": "2026-12-03T18:02:29.733Z",
+          "_id": "6b11bcbbf984e55521c03dae",
           "sources": []
         }
       ],
-      "createdAt": "2026-12-02T12:11:30.972Z",
-      "updatedAt": "2026-12-02T12:11:30.972Z",
+      "createdAt": "2026-12-03T19:02:19.733Z",
+      "updatedAt": "2026-12-03T19:02:19.733Z",
       "__v": 0
     }
   ],
   "enrollments": [
     {
-      "_id": "6b100af2f5e9218b5b719455",
+      "_id": "6b11bcbbf984e55521c03d92",
       "user": "65f000000000000000000001",
-      "course": "6b100af2f5e9218b5b719400",
+      "course": "6b11bcbbf984e55521c03cd3",
       "progress": 33,
       "completedLessons": [
-        "6b100af2f5e9218b5b719402"
+        "6b11bcbbf984e55521c03cd5"
       ],
+      "lastAccessedLessonId": null,
       "watchTimeSeconds": {
-        "6b100af2f5e9218b5b719402": 480
+        "6b11bcbbf984e55521c03cd5": 480
       },
       "quizAttempts": [
         {
-          "lessonId": "6b100af2f5e9218b5b719402",
+          "lessonId": "6b11bcbbf984e55521c03cd5",
           "score": 2,
           "maxScore": 2,
           "passed": true,
-          "answers": {},
-          "completedAt": "2026-12-01T12:11:30.950Z",
-          "_id": "6b100af2f5e9218b5b719456"
+          "completedAt": "2026-12-02T19:02:19.717Z",
+          "_id": "6b11bcbbf984e55521c03d93"
         }
       ],
       "completedAt": null,
-      "createdAt": "2026-12-02T12:11:30.954Z",
-      "updatedAt": "2026-12-02T12:11:30.954Z",
+      "lastAccessedAt": "2026-12-03T19:02:19.718Z",
+      "notes": [],
+      "createdAt": "2026-12-03T19:02:19.719Z",
+      "updatedAt": "2026-12-03T19:02:19.719Z",
       "__v": 0
     },
     {
-      "_id": "6b100af2f5e9218b5b719458",
+      "_id": "6b11bcbbf984e55521c03d95",
       "user": "65f000000000000000000001",
-      "course": "6b100af2f5e9218b5b719442",
+      "course": "6b11bcbbf984e55521c03d1c",
       "progress": 100,
       "completedLessons": [
-        "6b100af2f5e9218b5b719444"
+        "6b11bcbbf984e55521c03d1e"
       ],
+      "lastAccessedLessonId": null,
       "watchTimeSeconds": {
-        "6b100af2f5e9218b5b719444": 540
+        "6b11bcbbf984e55521c03d1e": 540
       },
       "quizAttempts": [
         {
-          "lessonId": "6b100af2f5e9218b5b719444",
+          "lessonId": "6b11bcbbf984e55521c03d1e",
           "score": 1,
           "maxScore": 1,
           "passed": true,
-          "answers": {},
-          "completedAt": "2026-11-30T12:11:30.957Z",
-          "_id": "6b100af2f5e9218b5b719459"
+          "completedAt": "2026-12-01T19:02:19.721Z",
+          "_id": "6b11bcbbf984e55521c03d96"
         }
       ],
-      "completedAt": "2026-11-30T12:11:30.957Z",
-      "createdAt": "2026-12-02T12:11:30.957Z",
-      "updatedAt": "2026-12-02T12:11:30.957Z",
+      "completedAt": "2026-12-01T19:02:19.721Z",
+      "lastAccessedAt": "2026-12-03T19:02:19.721Z",
+      "notes": [],
+      "createdAt": "2026-12-03T19:02:19.722Z",
+      "updatedAt": "2026-12-03T19:02:19.722Z",
       "__v": 0
     },
     {
-      "_id": "6b100af2f5e9218b5b71945b",
-      "user": "6b100af2f5e9218b5b7193fa",
-      "course": "6b100af2f5e9218b5b719429",
+      "_id": "6b11bcbbf984e55521c03d98",
+      "user": "6b11bcbbf984e55521c03ccd",
+      "course": "6b11bcbbf984e55521c03d03",
       "progress": 50,
       "completedLessons": [
-        "6b100af2f5e9218b5b71942b"
+        "6b11bcbbf984e55521c03d05"
       ],
+      "lastAccessedLessonId": null,
       "watchTimeSeconds": {
-        "6b100af2f5e9218b5b71942b": 720
+        "6b11bcbbf984e55521c03d05": 720
       },
       "completedAt": null,
+      "lastAccessedAt": "2026-12-03T19:02:19.723Z",
+      "notes": [],
       "quizAttempts": [],
-      "createdAt": "2026-12-02T12:11:30.962Z",
-      "updatedAt": "2026-12-02T12:11:30.962Z",
+      "createdAt": "2026-12-03T19:02:19.723Z",
+      "updatedAt": "2026-12-03T19:02:19.723Z",
       "__v": 0
     }
   ]

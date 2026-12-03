@@ -17,6 +17,9 @@ import {
   Flame,
   Award,
   X,
+  Sparkles,
+  History,
+  Compass,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -39,6 +42,7 @@ export default function DashboardPage() {
 
   const [enrollments, setEnrollments] = useState<any[]>([]);
   const [gamification, setGamification] = useState<any>(null);
+  const [insights, setInsights] = useState<any>(null);
   const [events, setEvents] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [eventsModalOpen, setEventsModalOpen] = useState(false);
@@ -54,14 +58,16 @@ export default function DashboardPage() {
     if (!user) return;
     setLoading(true);
     try {
-      const [enrRes, gamRes, evRes] = await Promise.all([
+      const [enrRes, gamRes, evRes, insRes] = await Promise.all([
         userApi.getEnrollments(),
         userApi.getGamification(),
         platformApi.getEvents(),
+        userApi.getDashboardInsights(),
       ]);
       if (enrRes.success) setEnrollments(enrRes.data || []);
       if (gamRes.success) setGamification(gamRes.data || null);
       if (evRes.success) setEvents(evRes.data || []);
+      if (insRes.success) setInsights(insRes.data || null);
     } catch {
       // handled gracefully
     } finally {
@@ -209,8 +215,9 @@ export default function DashboardPage() {
                 ) : (
                   <div className="space-y-4">
                     {enrollments.map((course) => {
-                      const lessonLink = course.nextLessonId
-                        ? `/courses/${course.courseId}/lessons/${course.nextLessonId}`
+                      const resumeId = course.lastAccessedLessonId || course.nextLessonId;
+                      const lessonLink = resumeId
+                        ? `/courses/${course.courseId}/lessons/${resumeId}`
                         : `/courses/${course.courseId}`;
 
                       return (
@@ -293,6 +300,94 @@ export default function DashboardPage() {
                   })}
                 </div>
               </motion.section>
+
+              {/* Recommended Courses Based on History & Career Interests */}
+              {insights?.recommendations && insights.recommendations.length > 0 && (
+                <section aria-labelledby="recommended-courses" className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 id="recommended-courses" className="text-xl font-semibold flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-primary" aria-hidden="true" />
+                      Recommended for Your Goals
+                    </h2>
+                    <Link to="/careers" className="text-primary hover:underline text-sm flex items-center gap-1">
+                      <Compass className="w-4 h-4" /> Edit Career Interests
+                    </Link>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {insights.recommendations.slice(0, 4).map((rec: any) => (
+                      <article key={rec._id} className="card-elevated flex flex-col justify-between gap-3">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="badge-primary text-xs">{rec.category}</span>
+                            <span className="text-xs capitalize text-muted-foreground">{rec.level}</span>
+                          </div>
+                          <h3 className="font-semibold">{rec.title}</h3>
+                          <p className="text-xs text-primary mt-1">{rec.reason}</p>
+                        </div>
+                        <Button variant="outline" size="sm" asChild>
+                          <Link to={`/courses/${rec._id}`}>Explore Course</Link>
+                        </Button>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Recent Lesson Activity & Quiz History */}
+              {(insights?.recentlyAccessed?.length > 0 || insights?.quizHistory?.length > 0) && (
+                <section className="grid sm:grid-cols-2 gap-6" aria-label="Recent learning activity">
+                  <div className="card-elevated space-y-3">
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <History className="w-4 h-4 text-primary" aria-hidden="true" />
+                      Recently Accessed Lessons
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      Completed {insights?.completedLessonsTotal || 0} • Pending {insights?.pendingLessonsTotal || 0} lessons
+                    </p>
+                    <div className="space-y-2">
+                      {(insights?.recentlyAccessed || []).slice(0, 4).map((item: any) => (
+                        <Link
+                          key={`${item.courseId}-${item.lessonId}`}
+                          to={`/courses/${item.courseId}/lessons/${item.lessonId}`}
+                          className="block p-2.5 rounded-lg bg-muted/40 hover:bg-muted transition-colors"
+                        >
+                          <p className="font-medium text-sm truncate">{item.lessonTitle}</p>
+                          <p className="text-xs text-muted-foreground truncate">
+                            {item.courseTitle} • {item.progress}% complete
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="card-elevated space-y-3">
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <Award className="w-4 h-4 text-warning" aria-hidden="true" />
+                      Recent Quiz Scores
+                    </h3>
+                    {(insights?.quizHistory || []).length === 0 ? (
+                      <p className="text-xs text-muted-foreground">No quizzes attempted yet. Take a lesson quiz to see scores here.</p>
+                    ) : (
+                      <div className="space-y-2">
+                        {(insights?.quizHistory || []).slice(0, 4).map((q: any) => (
+                          <div
+                            key={q.id}
+                            className="flex items-center justify-between p-2.5 rounded-lg bg-muted/40 text-xs"
+                          >
+                            <div className="min-w-0 pr-2">
+                              <p className="font-medium truncate">{q.lessonTitle}</p>
+                              <p className="text-muted-foreground truncate">{q.courseTitle}</p>
+                            </div>
+                            <span className={q.passed ? 'text-success font-semibold flex-shrink-0' : 'text-destructive font-semibold flex-shrink-0'}>
+                              {q.score}/{q.maxScore} ({q.percentage}%)
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Sidebar */}

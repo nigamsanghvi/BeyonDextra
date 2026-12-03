@@ -42,6 +42,11 @@ export const updateLessonProgress = async (req, res, next) => {
       enrollment.watchTimeSeconds.set(lessonId, watchTimeSeconds);
     }
 
+    if (lessonId !== 'initial') {
+      enrollment.lastAccessedLessonId = lessonId;
+      enrollment.lastAccessedAt = new Date();
+    }
+
     let xpAwarded = 0;
     let newlyCompletedLesson = false;
 
@@ -111,6 +116,67 @@ export const getCourseProgress = async (req, res, next) => {
       success: true,
       enrolled: true,
       data: enrollment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Save or update student note, bookmark, or assignment reflection for a lesson
+// @route   PUT /api/courses/:courseId/lessons/:lessonId/note
+// @access  Private
+export const saveLessonNote = async (req, res, next) => {
+  try {
+    const { courseId, lessonId } = req.params;
+    const { content, bookmarked, assignmentSubmission } = req.body;
+
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({ success: false, message: 'Course not found' });
+    }
+
+    if (!course.modules.some((module) => module.lessons.id(lessonId) || module.lessons.some((l) => l._id.toString() === lessonId))) {
+      return res.status(404).json({ success: false, message: 'Lesson not found in this course' });
+    }
+
+    let enrollment = await Enrollment.findOne({ user: req.user._id, course: courseId });
+    if (!enrollment) {
+      enrollment = await Enrollment.create({
+        user: req.user._id,
+        course: courseId,
+        completedLessons: [],
+        watchTimeSeconds: {},
+      });
+      await Course.findByIdAndUpdate(courseId, { $inc: { enrolledCount: 1 } });
+    }
+
+    const existingIdx = (enrollment.notes || []).findIndex((n) => n.lessonId === lessonId);
+    if (existingIdx >= 0) {
+      if (content !== undefined) enrollment.notes[existingIdx].content = String(content);
+      if (bookmarked !== undefined) enrollment.notes[existingIdx].bookmarked = Boolean(bookmarked);
+      if (assignmentSubmission !== undefined) {
+        enrollment.notes[existingIdx].assignmentSubmission = String(assignmentSubmission);
+      }
+      enrollment.notes[existingIdx].updatedAt = new Date();
+    } else {
+      enrollment.notes.push({
+        lessonId,
+        content: content !== undefined ? String(content) : '',
+        bookmarked: Boolean(bookmarked),
+        assignmentSubmission: assignmentSubmission !== undefined ? String(assignmentSubmission) : '',
+        updatedAt: new Date(),
+      });
+    }
+
+    enrollment.lastAccessedLessonId = lessonId;
+    enrollment.lastAccessedAt = new Date();
+    await enrollment.save();
+
+    const savedNote = enrollment.notes.find((n) => n.lessonId === lessonId);
+    res.status(200).json({
+      success: true,
+      message: 'Lesson note saved',
+      data: savedNote,
     });
   } catch (error) {
     next(error);

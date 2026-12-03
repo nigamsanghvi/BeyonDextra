@@ -69,6 +69,15 @@ function getYouTubeId(url?: string) {
   return url?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1];
 }
 
+function resolveMediaUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (url.startsWith('/uploads/') || url.startsWith('/static/')) {
+    const apiBase = import.meta.env.VITE_API_URL || `http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:5000/api`;
+    return `${apiBase.replace(/\/api\/?$/, '')}${url}`;
+  }
+  return url;
+}
+
 function getYouTubeTimeBounds(url?: string): { startSeconds: number; endSeconds: number } {
   if (!url) return { startSeconds: 0, endSeconds: 0 };
   try {
@@ -104,15 +113,19 @@ function LessonVideo({
   const youtubeContainer = useRef<HTMLDivElement>(null);
   const youtubePlayer = useRef<YouTubePlayer | null>(null);
   const [showInterpreter, setShowInterpreter] = useState(false);
+  const [interpreterSize, setInterpreterSize] = useState<'sm' | 'md' | 'lg'>('md');
+  const [interpreterPaused, setInterpreterPaused] = useState(false);
   const [showSignAvatar3D, setShowSignAvatar3D] = useState(false);
+  const resolvedSrc = resolveMediaUrl(src);
+  const resolvedSignSrc = resolveMediaUrl(signLanguageSrc);
   const [currentTime, setCurrentTime] = useState(initialTime);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [interpreterFailed, setInterpreterFailed] = useState(false);
   const [pipError, setPipError] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [trackingFailed, setTrackingFailed] = useState(false);
-  const youtubeId = getYouTubeId(src);
-  const { startSeconds, endSeconds } = getYouTubeTimeBounds(src);
+  const youtubeId = getYouTubeId(resolvedSrc);
+  const { startSeconds, endSeconds } = getYouTubeTimeBounds(resolvedSrc);
   const handlers = useRef({ onProgress, onComplete, initialTime });
   useEffect(() => {
     handlers.current = { onProgress, onComplete, initialTime };
@@ -208,7 +221,7 @@ function LessonVideo({
         ) : (
           <video
             ref={mainVideo}
-            src={src}
+            src={resolvedSrc}
             poster={poster}
             aria-label={title}
             className="h-full w-full"
@@ -232,20 +245,54 @@ function LessonVideo({
             onError={() => setVideoFailed(true)}
           />
         )}
-        {signLanguageSrc && showInterpreter && !interpreterFailed && (
-          <video
-            ref={interpreter}
-            src={signLanguageSrc}
-            aria-label="Sign language interpretation"
-            className="pointer-events-none absolute right-2 top-2 w-1/3 rounded-md border-2 border-primary bg-black"
-            muted
-            playsInline
-            onLoadedMetadata={() => {
-              if (youtubePlayer.current) syncYouTube(youtubePlayer.current);
-              else syncNative();
-            }}
-            onError={() => setInterpreterFailed(true)}
-          />
+        {resolvedSignSrc && showInterpreter && !interpreterFailed && (
+          <div
+            className={`absolute right-2 top-2 z-20 rounded-md border-2 border-primary bg-black overflow-hidden transition-all ${
+              interpreterSize === 'sm' ? 'w-1/4' : interpreterSize === 'lg' ? 'w-1/2' : 'w-1/3'
+            }`}
+          >
+            <div className="absolute top-1 right-1 z-10 flex gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const track = interpreter.current;
+                  if (!track) return;
+                  if (track.paused) {
+                    void track.play().catch(() => {});
+                    setInterpreterPaused(false);
+                  } else {
+                    track.pause();
+                    setInterpreterPaused(true);
+                  }
+                }}
+                className="px-1.5 py-0.5 rounded bg-black/75 text-white text-[10px]"
+                aria-label={interpreterPaused ? 'Play sign language video' : 'Pause sign language video'}
+              >
+                {interpreterPaused ? 'Play' : 'Pause'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setInterpreterSize((s) => (s === 'sm' ? 'md' : s === 'md' ? 'lg' : 'sm'))}
+                className="px-1.5 py-0.5 rounded bg-black/75 text-white text-[10px] uppercase"
+                aria-label="Resize sign language video"
+              >
+                {interpreterSize}
+              </button>
+            </div>
+            <video
+              ref={interpreter}
+              src={resolvedSignSrc}
+              aria-label="Sign language interpretation"
+              className="w-full h-full object-cover"
+              muted
+              playsInline
+              onLoadedMetadata={() => {
+                if (youtubePlayer.current) syncYouTube(youtubePlayer.current);
+                else syncNative();
+              }}
+              onError={() => setInterpreterFailed(true)}
+            />
+          </div>
         )}
         {showSignAvatar3D && (
           <div className="hidden sm:block sm:absolute sm:right-3 sm:top-3 sm:w-72 z-20">
@@ -286,12 +333,12 @@ function LessonVideo({
           <HandMetal className="w-4 h-4" />
           {showSignAvatar3D ? 'Hide 3D Sign Avatar (PiP)' : '3D Sign Avatar (PiP)'}
         </Button>
-        {signLanguageSrc && !trackingFailed && !interpreterFailed && !videoFailed && (
+        {resolvedSignSrc && !trackingFailed && !interpreterFailed && !videoFailed && (
           <Button variant="outline" size="sm" aria-pressed={showInterpreter} onClick={() => setShowInterpreter(!showInterpreter)}>
             Sign language interpreter
           </Button>
         )}
-        {showInterpreter && signLanguageSrc && !interpreterFailed && document.pictureInPictureEnabled && (
+        {showInterpreter && resolvedSignSrc && !interpreterFailed && document.pictureInPictureEnabled && (
           <Button variant="outline" size="sm" onClick={async () => {
             try {
               const track = interpreter.current;

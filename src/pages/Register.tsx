@@ -20,6 +20,7 @@ export default function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [accountRole, setAccountRole] = useState<'learner' | 'instructor'>('learner');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({});
   
@@ -53,11 +54,11 @@ export default function RegisterPage() {
     }
 
     setIsSubmitting(true);
-    const { error } = await register(name, email, password);
+    const { error } = await register(name, email, password, accountRole);
     setIsSubmitting(false);
 
     if (!error) {
-      navigate(destination, { replace: true });
+      navigate(accountRole === 'instructor' ? '/instructor' : destination, { replace: true });
     }
   };
 
@@ -169,6 +170,37 @@ export default function RegisterPage() {
                 <p id="password-error" className="text-destructive text-sm mt-1">{errors.password}</p>
               )}
             </div>
+            <fieldset>
+              <legend className="block text-sm font-medium mb-2">Account Type</legend>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setAccountRole('learner')}
+                  aria-pressed={accountRole === 'learner'}
+                  className={`p-3 rounded-xl border text-left transition-colors ${
+                    accountRole === 'learner'
+                      ? 'border-primary bg-primary/10 text-foreground'
+                      : 'border-border hover:bg-muted'
+                  }`}
+                >
+                  <p className="font-semibold text-sm">Student</p>
+                  <p className="text-xs text-muted-foreground">Enroll in courses & earn badges</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAccountRole('instructor')}
+                  aria-pressed={accountRole === 'instructor'}
+                  className={`p-3 rounded-xl border text-left transition-colors ${
+                    accountRole === 'instructor'
+                      ? 'border-primary bg-primary/10 text-foreground'
+                      : 'border-border hover:bg-muted'
+                  }`}
+                >
+                  <p className="font-semibold text-sm">Instructor</p>
+                  <p className="text-xs text-muted-foreground">Create courses & sign videos</p>
+                </button>
+              </div>
+            </fieldset>
             <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>

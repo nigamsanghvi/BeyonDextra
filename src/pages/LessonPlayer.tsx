@@ -12,17 +12,26 @@ import {
   ListChecks,
   Loader2,
   Volume2,
+  Pause,
+  Play,
   Square,
   Eye,
   Headphones,
+  Bookmark,
+  BookmarkCheck,
+  NotebookPen,
+  Save,
+  MessageSquare,
 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { VideoPlayer } from '@/components/video/VideoPlayer';
 import { QuizPlayer } from '@/components/quiz/QuizPlayer';
 import { VoiceStudyMode } from '@/components/quiz/VoiceStudyMode';
+import { SpeechDictationBar } from '@/components/accessibility/SpeechDictationBar';
 import { useCourseData, Lesson, LessonResource } from '@/hooks/useCourseData';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useToast } from '@/hooks/use-toast';
@@ -33,13 +42,24 @@ export default function LessonPlayer() {
   const { courseId, lessonId } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { speak, stopSpeaking, isSpeaking } = useAccessibility();
+  const {
+    speak,
+    pauseSpeaking,
+    resumeSpeaking,
+    stopSpeaking,
+    speakSelectedText,
+    isSpeaking,
+    isPaused,
+    speechSupported,
+  } = useAccessibility();
   const {
     course,
     lessonProgress,
+    notesMap,
     loading,
     markLessonComplete,
     updateWatchTime,
+    saveLessonNote,
     getCompletedLessonsCount,
     getTotalLessonsCount,
   } = useCourseData(courseId);
@@ -50,6 +70,10 @@ export default function LessonPlayer() {
   const [previewResource, setPreviewResource] = useState<LessonResource | null>(null);
   const [activeTab, setActiveTab] = useState('transcript');
   const [downloadingPack, setDownloadingPack] = useState<'html' | 'txt' | 'transcript' | null>(null);
+  const [noteContent, setNoteContent] = useState('');
+  const [assignmentText, setAssignmentText] = useState('');
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [savingNote, setSavingNote] = useState(false);
 
   useEffect(() => {
     if (course && lessonId) {
@@ -69,6 +93,14 @@ export default function LessonPlayer() {
     setCurrentLesson(null);
     setPreviewResource(null);
   }, [course, lessonId]);
+
+  useEffect(() => {
+    if (!lessonId) return;
+    const saved = notesMap.get(lessonId);
+    setNoteContent(saved?.content || '');
+    setAssignmentText(saved?.assignmentSubmission || '');
+    setIsBookmarked(Boolean(saved?.bookmarked));
+  }, [lessonId, notesMap]);
 
   const handleProgress = (seconds: number) => {
     if (lessonId) {
@@ -107,20 +139,59 @@ export default function LessonPlayer() {
   };
 
   const handleReadTranscript = () => {
-    const text = currentLesson?.transcript || currentLesson?.lesson_notes;
+    const text = [currentLesson?.textContent, currentLesson?.transcript, currentLesson?.lesson_notes]
+      .filter(Boolean)
+      .join('\n\n');
     if (!text) return;
     if (isSpeaking) {
       stopSpeaking();
       return;
     }
-    if (!('speechSynthesis' in window)) {
+    if (!speechSupported) {
       toast({ title: 'Read aloud is unavailable in this browser.' });
       return;
     }
     speak(text, true);
   };
 
+  const handleToggleBookmark = async () => {
+    if (!lessonId) return;
+    const nextVal = !isBookmarked;
+    setIsBookmarked(nextVal);
+    const { error } = await saveLessonNote(lessonId, { bookmarked: nextVal });
+    if (error) {
+      setIsBookmarked(!nextVal);
+      toast({ title: 'Sign in required', description: error, variant: 'destructive' });
+    } else {
+      toast({ title: nextVal ? 'Lesson Bookmarked' : 'Bookmark Removed' });
+    }
+  };
+
+  const handleSaveNotesAndAssignment = async () => {
+    if (!lessonId) return;
+    setSavingNote(true);
+    const { error } = await saveLessonNote(lessonId, {
+      content: noteContent,
+      assignmentSubmission: assignmentText,
+      bookmarked: isBookmarked,
+    });
+    setSavingNote(false);
+    if (error) {
+      toast({ title: 'Unable to Save', description: error, variant: 'destructive' });
+    } else {
+      toast({ title: 'Saved to MongoDB', description: 'Your lesson notes and assignment reflection are saved.' });
+    }
+  };
+
   const handleDownloadResource = (res: LessonResource) => {
+    if (res.url) {
+      const targetUrl =
+        res.url.startsWith('/uploads/') || res.url.startsWith('/static/')
+          ? `${(import.meta.env.VITE_API_URL || `http://${window.location.hostname}:5000/api`).replace(/\/api\/?$/, '')}${res.url}`
+          : res.url;
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     const body = `${res.title}\n${'='.repeat(res.title.length)}\n\n${res.description || ''}\n\n${res.content || ''}`;
     triggerTextFileDownload(`${res.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`, body);
   };
@@ -265,6 +336,25 @@ export default function LessonPlayer() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleToggleBookmark}
+                  aria-label={isBookmarked ? 'Remove lesson bookmark' : 'Bookmark lesson'}
+                  title={isBookmarked ? 'Bookmarked' : 'Bookmark this lesson'}
+                >
+                  {isBookmarked ? (
+                    <BookmarkCheck className="w-4 h-4 text-primary" />
+                  ) : (
+                    <Bookmark className="w-4 h-4" />
+                  )}
+                </Button>
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to={`/community?courseId=${courseId}`} className="gap-1.5">
+                    <MessageSquare className="w-4 h-4" />
+                    <span className="hidden sm:inline">Course Discussion</span>
+                  </Link>
+                </Button>
                 {!isCompleted ? (
                   <Button variant="outline" size="sm" onClick={handleMarkComplete}>
                     <CheckCircle2 className="w-4 h-4 mr-2" />
@@ -311,6 +401,10 @@ export default function LessonPlayer() {
                     <Download className="w-4 h-4" />
                     Resources ({resources.length})
                   </TabsTrigger>
+                  <TabsTrigger value="notes" className="flex items-center gap-2">
+                    <NotebookPen className="w-4 h-4" />
+                    Notes &amp; Assignment
+                  </TabsTrigger>
                   <TabsTrigger value="quiz" className="flex items-center gap-2">
                     <ListChecks className="w-4 h-4" />
                     Quiz
@@ -352,7 +446,7 @@ export default function LessonPlayer() {
                           )}
                           Offline Study Pack
                         </Button>
-                        {(currentLesson.transcript || currentLesson.lesson_notes) && (
+                        {(currentLesson.textContent || currentLesson.transcript || currentLesson.lesson_notes) && (
                           <Button variant="outline" size="sm" onClick={handleReadTranscript}>
                             {isSpeaking ? (
                               <>
@@ -365,10 +459,49 @@ export default function LessonPlayer() {
                             )}
                           </Button>
                         )}
+                        {isSpeaking && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={isPaused ? resumeSpeaking : pauseSpeaking}
+                          >
+                            {isPaused ? (
+                              <>
+                                <Play className="w-3.5 h-3.5 mr-1" /> Resume
+                              </>
+                            ) : (
+                              <>
+                                <Pause className="w-3.5 h-3.5 mr-1" /> Pause
+                              </>
+                            )}
+                          </Button>
+                        )}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            if (!speakSelectedText()) {
+                              toast({
+                                title: 'Select Text First',
+                                description: speechSupported
+                                  ? 'Highlight any text in the lesson first, then click Read Selected.'
+                                  : 'Text-to-Speech is unavailable in this browser.',
+                              });
+                            }
+                          }}
+                        >
+                          Read Selected
+                        </Button>
                       </div>
                     </div>
+                    {currentLesson.textContent && (
+                      <div className="mb-4 p-4 rounded-xl bg-muted/40 border border-border text-sm leading-relaxed">
+                        <p className="font-medium text-xs uppercase text-primary mb-1.5">Lesson Guide</p>
+                        {currentLesson.textContent}
+                      </div>
+                    )}
                     <div className="prose prose-sm max-w-none text-muted-foreground whitespace-pre-line">
-                      {currentLesson.transcript || currentLesson.lesson_notes || 'No written materials are available for this lesson.'}
+                      {currentLesson.transcript || currentLesson.lesson_notes || currentLesson.textContent || 'No written materials are available for this lesson.'}
                     </div>
                   </div>
                 </TabsContent>
@@ -479,6 +612,52 @@ export default function LessonPlayer() {
                         ))}
                       </div>
                     )}
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="notes" className="mt-4">
+                  <div className="bg-card rounded-xl p-6 border border-border space-y-5">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-semibold">Personal Lesson Notes</h3>
+                        <p className="text-xs text-muted-foreground">Saved directly in your MongoDB learning profile.</p>
+                      </div>
+                      <Button size="sm" onClick={handleSaveNotesAndAssignment} disabled={savingNote} className="gap-1.5">
+                        {savingNote ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                        Save Notes
+                      </Button>
+                    </div>
+
+                    <SpeechDictationBar
+                      label="Dictate Lesson Note"
+                      onInsertText={(text) => setNoteContent((prev) => (prev ? `${prev}\n${text}` : text))}
+                    />
+
+                    <div>
+                      <label htmlFor="lesson-notes-textarea" className="block text-sm font-medium mb-1.5">
+                        Study Notes
+                      </label>
+                      <Textarea
+                        id="lesson-notes-textarea"
+                        rows={5}
+                        placeholder="Write or dictate key takeaways, questions, or accessibility reminders..."
+                        value={noteContent}
+                        onChange={(e) => setNoteContent(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="pt-3 border-t border-border space-y-2">
+                      <label htmlFor="lesson-assignment-textarea" className="block text-sm font-medium">
+                        {currentLesson.assignmentPrompt || 'Practice Reflection / Mini-Assignment'}
+                      </label>
+                      <Textarea
+                        id="lesson-assignment-textarea"
+                        rows={3}
+                        placeholder="Submit your short solution, summary, or reflection for this lesson..."
+                        value={assignmentText}
+                        onChange={(e) => setAssignmentText(e.target.value)}
+                      />
                     </div>
                   </div>
                 </TabsContent>

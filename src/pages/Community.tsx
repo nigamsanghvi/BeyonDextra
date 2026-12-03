@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -20,8 +20,23 @@ import {
   ThumbsUp,
   Trash2,
   Edit,
+  Flag,
+  ChevronLeft,
+  ChevronRight,
+  BookOpen,
 } from 'lucide-react';
-import { communityApi } from '@/services/api';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { SpeechDictationBar } from '@/components/accessibility/SpeechDictationBar';
+import { communityApi, coursesApi } from '@/services/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 
@@ -31,8 +46,10 @@ export default function CommunityPage() {
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [threads, setThreads] = useState<any[]>([]);
+  const [coursesList, setCoursesList] = useState<any[]>([]);
   const [stats, setStats] = useState<any>({
     totalMembers: 0,
     totalDiscussions: 0,
@@ -42,7 +59,10 @@ export default function CommunityPage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCourseId, setSelectedCourseId] = useState(searchParams.get('courseId') || 'all');
   const [sortBy, setSortBy] = useState('latest');
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   // Create / Edit modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,7 +70,13 @@ export default function CommunityPage() {
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
   const [newCategory, setNewCategory] = useState('General');
+  const [newCourseId, setNewCourseId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Report & Delete confirmation state
+  const [reportTargetId, setReportTargetId] = useState<string | null>(null);
+  const [reportReason, setReportReason] = useState('');
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   // Active thread modal
   const [activeThread, setActiveThread] = useState<any | null>(null);
@@ -59,9 +85,12 @@ export default function CommunityPage() {
 
   const loadStats = async () => {
     try {
-      const res = await communityApi.getStats();
+      const [res, crsRes] = await Promise.all([communityApi.getStats(), coursesApi.getAll({ limit: 40 })]);
       if (res.success && res.data) {
         setStats(res.data);
+      }
+      if (crsRes.success && Array.isArray(crsRes.data)) {
+        setCoursesList(crsRes.data);
       }
     } catch {
       // ignore
@@ -73,11 +102,15 @@ export default function CommunityPage() {
     try {
       const res = await communityApi.getThreads({
         category: selectedCategory === 'All' ? undefined : selectedCategory,
+        courseId: selectedCourseId === 'all' ? undefined : selectedCourseId,
         search: searchQuery || undefined,
         sort: sortBy === 'latest' ? undefined : sortBy,
+        page,
+        limit: 8,
       });
       if (res.success && Array.isArray(res.data)) {
         setThreads(res.data);
+        setTotalPages(res.totalPages || 1);
       }
     } catch {
       // keep current list
@@ -91,8 +124,12 @@ export default function CommunityPage() {
   }, []);
 
   useEffect(() => {
+    setPage(1);
+  }, [selectedCategory, selectedCourseId, searchQuery, sortBy]);
+
+  useEffect(() => {
     loadThreads();
-  }, [selectedCategory, searchQuery, sortBy]);
+  }, [selectedCategory, selectedCourseId, searchQuery, sortBy, page]);
 
   const openThreadDetail = async (thread: any) => {
     setActiveThread(thread);
@@ -154,6 +191,7 @@ export default function CommunityPage() {
           title: newTitle,
           content: newContent,
           category: newCategory,
+          courseId: newCourseId || undefined,
           authorAvatar: user?.avatar || '👨‍🎓',
         });
         if (res.success && res.data) {
@@ -174,18 +212,39 @@ export default function CommunityPage() {
     }
   };
 
-  const handleDeleteThread = async (threadId: string, e?: React.MouseEvent) => {
+  const requestDeleteThread = (threadId: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    setDeleteTargetId(threadId);
+  };
+
+  const handleDeleteThread = async () => {
+    if (!deleteTargetId) return;
     try {
-      const res = await communityApi.deleteThread(threadId);
+      const res = await communityApi.deleteThread(deleteTargetId);
       if (res.success) {
-        setThreads((prev) => prev.filter((t) => t._id !== threadId));
-        if (activeThread?._id === threadId) setActiveThread(null);
+        setThreads((prev) => prev.filter((t) => t._id !== deleteTargetId));
+        if (activeThread?._id === deleteTargetId) setActiveThread(null);
         toast({ title: 'Deleted', description: 'Discussion thread removed.' });
+        setDeleteTargetId(null);
         loadStats();
       }
     } catch (err: any) {
       toast({ title: 'Error', description: err.message || 'Could not delete thread', variant: 'destructive' });
+    }
+  };
+
+  const handleSubmitReport = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reportTargetId || !reportReason.trim()) return;
+    try {
+      const res = await communityApi.reportThread(reportTargetId, reportReason);
+      if (res.success) {
+        toast({ title: 'Report Submitted', description: 'Moderators have been notified for review.' });
+        setReportTargetId(null);
+        setReportReason('');
+      }
+    } catch (err: any) {
+      toast({ title: 'Report Failed', description: err.message, variant: 'destructive' });
     }
   };
 
@@ -369,6 +428,19 @@ export default function CommunityPage() {
                   <option value="popular">Most Viewed</option>
                   <option value="replies">Most Replies</option>
                 </select>
+                <select
+                  aria-label="Filter by course"
+                  value={selectedCourseId}
+                  onChange={(e) => setSelectedCourseId(e.target.value)}
+                  className="px-3 py-2 border border-input rounded-md bg-background text-sm max-w-[200px]"
+                >
+                  <option value="all">All Courses</option>
+                  {coursesList.map((c) => (
+                    <option key={c._id} value={c._id}>
+                      {c.title}
+                    </option>
+                  ))}
+                </select>
                 <Button variant="outline" onClick={loadThreads}>
                   {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <TrendingUp className="w-4 h-4 mr-2" />}
                   Refresh
@@ -415,29 +487,53 @@ export default function CommunityPage() {
                                 <span className="text-xs bg-muted px-2 py-0.5 rounded-full">
                                   {thread.category || 'General'}
                                 </span>
+                                {thread.courseTitle && (
+                                  <span className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                                    <BookOpen className="w-3 h-3" aria-hidden="true" />
+                                    {thread.courseTitle}
+                                  </span>
+                                )}
                               </div>
-                              {isOwnerOrAdmin && (
-                                <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1">
+                                {user && (
                                   <Button
                                     size="icon"
                                     variant="ghost"
-                                    className="h-7 w-7"
-                                    aria-label="Edit thread"
-                                    onClick={(e) => openEditModal(thread, e)}
+                                    className="h-7 w-7 text-muted-foreground hover:text-warning"
+                                    aria-label="Report thread"
+                                    title="Report inappropriate content"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setReportTargetId(thread._id);
+                                      setReportReason('');
+                                    }}
                                   >
-                                    <Edit className="w-3.5 h-3.5" />
+                                    <Flag className="w-3.5 h-3.5" />
                                   </Button>
-                                  <Button
-                                    size="icon"
-                                    variant="ghost"
-                                    className="h-7 w-7 text-destructive"
-                                    aria-label="Delete thread"
-                                    onClick={(e) => handleDeleteThread(thread._id, e)}
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </Button>
-                                </div>
-                              )}
+                                )}
+                                {isOwnerOrAdmin && (
+                                  <>
+                                    <Button
+                                      size="icon"
+                                      variant="ghost"
+                                      className="h-7 w-7"
+                                      aria-label="Edit thread"
+                                      onClick={(e) => openEditModal(thread, e)}
+                                    >
+                                      <Edit className="w-3.5 h-3.5" />
+                                    </Button>
+                                    <Button
+                                      size="icon"
+                                      variant="ghost"
+                                      className="h-7 w-7 text-destructive"
+                                      aria-label="Delete thread"
+                                      onClick={(e) => requestDeleteThread(thread._id, e)}
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </Button>
+                                  </>
+                                )}
+                              </div>
                             </div>
 
                             <h3 className="font-semibold text-lg hover:text-primary transition-colors">
@@ -484,6 +580,32 @@ export default function CommunityPage() {
                   <h3 className="font-semibold text-lg mb-2">No discussions found</h3>
                   <p className="text-muted-foreground">Try adjusting your search or start a new discussion.</p>
                 </div>
+              )}
+
+              {totalPages > 1 && (
+                <nav aria-label="Forum pagination" className="flex items-center justify-center gap-3 mt-8">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={page <= 1}
+                    className="gap-1"
+                  >
+                    <ChevronLeft className="w-4 h-4" /> Previous
+                  </Button>
+                  <span className="text-sm text-muted-foreground">
+                    Page {page} of {totalPages}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={page >= totalPages}
+                    className="gap-1"
+                  >
+                    Next <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </nav>
               )}
             </div>
           </div>
@@ -536,6 +658,27 @@ export default function CommunityPage() {
                       ))}
                   </select>
                 </div>
+                {!editingThreadId && (
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Related Course (Optional)</label>
+                    <select
+                      className="w-full px-3 py-2 border border-input rounded-md bg-background text-sm"
+                      value={newCourseId}
+                      onChange={(e) => setNewCourseId(e.target.value)}
+                    >
+                      <option value="">General Platform Discussion</option>
+                      {coursesList.map((c) => (
+                        <option key={c._id} value={c._id}>
+                          {c.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <SpeechDictationBar
+                  label="Dictate Post"
+                  onInsertText={(spoken) => setNewContent((prev) => (prev ? `${prev} ${spoken}` : spoken))}
+                />
                 <div>
                   <label className="block text-sm font-medium mb-1">Question or Discussion Details</label>
                   <Textarea
@@ -653,29 +796,87 @@ export default function CommunityPage() {
                 </div>
 
                 {/* Add Reply Form */}
-                <form onSubmit={handleAddReply} className="flex gap-2">
-                  <Input
-                    placeholder={user ? 'Write a helpful, accessible reply...' : 'Sign in to write a reply...'}
-                    value={replyContent}
-                    onChange={(e) => setReplyContent(e.target.value)}
-                    className="flex-1"
+                <div className="space-y-3">
+                  <SpeechDictationBar
+                    label="Dictate Reply"
+                    onInsertText={(spoken) => setReplyContent((prev) => (prev ? `${prev} ${spoken}` : spoken))}
                   />
-                  <Button type="submit" disabled={isSubmittingReply}>
-                    {isSubmittingReply ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4 mr-2" />
-                        Reply
-                      </>
-                    )}
-                  </Button>
-                </form>
+                  <form onSubmit={handleAddReply} className="flex gap-2">
+                    <Input
+                      placeholder={user ? 'Write a helpful, accessible reply...' : 'Sign in to write a reply...'}
+                      value={replyContent}
+                      onChange={(e) => setReplyContent(e.target.value)}
+                      className="flex-1"
+                    />
+                    <Button type="submit" disabled={isSubmittingReply}>
+                      {isSubmittingReply ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4 mr-2" />
+                          Reply
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </div>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+
+      {/* Report Content Dialog */}
+      {reportTargetId && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Report inappropriate content"
+        >
+          <div className="bg-card w-full max-w-md rounded-2xl border border-border p-6 space-y-4 shadow-xl">
+            <h2 className="text-lg font-bold">Report Inappropriate Content</h2>
+            <p className="text-sm text-muted-foreground">
+              Tell moderators why this discussion should be reviewed.
+            </p>
+            <form onSubmit={handleSubmitReport} className="space-y-4">
+              <Textarea
+                required
+                rows={3}
+                value={reportReason}
+                onChange={(e) => setReportReason(e.target.value)}
+                placeholder="Spam, harassment, accessibility barrier, or misleading content..."
+              />
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => setReportTargetId(null)}>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="destructive">
+                  Submit Report
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={Boolean(deleteTargetId)} onOpenChange={(open) => !open && setDeleteTargetId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Discussion?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently remove your discussion thread and its replies from MongoDB.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteThread} className="bg-destructive text-destructive-foreground">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Layout>
   );
 }

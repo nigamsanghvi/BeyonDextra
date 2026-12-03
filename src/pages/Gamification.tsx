@@ -20,7 +20,9 @@ import {
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { Switch } from '@/components/ui/switch';
 import { useAuth } from '@/contexts/AuthContext';
+import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { userApi } from '@/services/api';
 import { useToast } from '@/hooks/use-toast';
 
@@ -38,6 +40,7 @@ const iconMap: Record<string, any> = {
 
 export default function Gamification() {
   const { user, refreshProfile } = useAuth();
+  const { settings, updateSetting } = useAccessibility();
   const { toast } = useToast();
 
   const [data, setData] = useState<any>(null);
@@ -45,6 +48,23 @@ export default function Gamification() {
   const [loading, setLoading] = useState(true);
   const [redeemingId, setRedeemingId] = useState<string | null>(null);
   const [showFullLeaderboard, setShowFullLeaderboard] = useState(false);
+
+  const handleToggleLeaderboardOptOut = async (optOut: boolean) => {
+    try {
+      const res = await userApi.updateProfile({ leaderboardOptOut: optOut });
+      if (res.success) {
+        await refreshProfile();
+        const lbRes = await userApi.getLeaderboard(20);
+        if (lbRes.success) setLeaderboard(lbRes.data || []);
+        toast({
+          title: optOut ? 'Hidden from Public Leaderboard' : 'Joined Public Leaderboard',
+          description: 'Your preference is saved in MongoDB.',
+        });
+      }
+    } catch (err: any) {
+      toast({ title: 'Update Failed', description: err.message, variant: 'destructive' });
+    }
+  };
 
   const loadGamification = async () => {
     setLoading(true);
@@ -129,6 +149,30 @@ export default function Gamification() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Earn XP from lessons, quizzes, and community contributions — unlock badges and redeem rewards
             </p>
+            <div className="mt-6 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 bg-card border border-border rounded-xl px-5 py-3 text-sm">
+              <div className="flex items-center gap-2.5">
+                <Switch
+                  id="gam-reduce-motion"
+                  checked={settings.reduceMotion}
+                  onCheckedChange={(val) => updateSetting('reduceMotion', val)}
+                />
+                <label htmlFor="gam-reduce-motion" className="cursor-pointer">
+                  Disable Distracting Animations
+                </label>
+              </div>
+              {user && (
+                <div className="flex items-center gap-2.5">
+                  <Switch
+                    id="gam-opt-out"
+                    checked={Boolean(user.leaderboardOptOut)}
+                    onCheckedChange={handleToggleLeaderboardOptOut}
+                  />
+                  <label htmlFor="gam-opt-out" className="cursor-pointer">
+                    Private Mode (Opt out of Leaderboard)
+                  </label>
+                </div>
+              )}
+            </div>
             {!user && (
               <div className="mt-4">
                 <Button asChild>

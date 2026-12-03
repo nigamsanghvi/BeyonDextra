@@ -4,7 +4,7 @@ import { useVoice } from '@/hooks/useVoice';
 import { useToast } from '@/hooks/use-toast';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, User, Settings, LogOut, ChevronDown, Trophy, Shield, LayoutDashboard } from 'lucide-react';
+import { Menu, X, User, Settings, LogOut, ChevronDown, Trophy, Shield, LayoutDashboard, GraduationCap } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
@@ -69,9 +69,9 @@ export function Header() {
 
   const navLinks = [
     { href: '/', label: t('nav.home', 'Home') },
-    { href: '/about', label: t('nav.about', 'About') },
     { href: '/features', label: t('nav.features', 'Features') },
     { href: '/courses', label: t('nav.courses', 'Courses') },
+    { href: '/careers', label: t('nav.careers', 'Careers & Skills') },
     { href: '/community', label: t('nav.community', 'Community') },
     { href: '/ai-chat', label: t('nav.aiChat', 'AI Chat') },
   ];
@@ -176,6 +176,17 @@ export function Header() {
                           <Trophy className="w-4 h-4" aria-hidden="true" />
                           Rewards & Leaderboard
                         </Link>
+                        {(role === 'instructor' || role === 'admin') && (
+                          <Link
+                            to="/instructor"
+                            className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-muted transition-colors text-primary"
+                            role="menuitem"
+                            onClick={() => setUserMenuOpen(false)}
+                          >
+                            <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                            Instructor Studio
+                          </Link>
+                        )}
                         {role === 'admin' && (
                           <Link
                             to="/admin"

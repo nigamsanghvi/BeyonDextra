@@ -7,6 +7,7 @@ import {
   getLeaderboard,
   getGamificationData,
   redeemReward,
+  getDashboardInsights,
 } from '../controllers/userController.js';
 import { protect } from '../middleware/authMiddleware.js';
 
@@ -17,6 +18,7 @@ router.route('/profile')
   .put(protect, updateUserProfile);
 
 router.get('/enrollments', protect, getUserEnrollments);
+router.get('/dashboard-insights', protect, getDashboardInsights);
 
 router.route('/accessibility')
   .patch(protect, updateAccessibilitySettings);

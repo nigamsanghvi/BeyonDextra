@@ -17,6 +17,9 @@ export interface AppUser {
   level?: number;
   streak?: number;
   badges?: any[];
+  careerInterests?: string[];
+  skillLevel?: string;
+  leaderboardOptOut?: boolean;
   twoFactorEnabled?: boolean;
   notificationsEnabled?: boolean;
   createdAt?: string;
@@ -66,6 +69,9 @@ function mapUserToState(u: any) {
     level: u.level || 1,
     streak: u.streak || 1,
     badges: u.badges || [],
+    careerInterests: u.careerInterests || [],
+    skillLevel: u.skillLevel || 'beginner',
+    leaderboardOptOut: Boolean(u.leaderboardOptOut),
     twoFactorEnabled: u.twoFactorEnabled,
     notificationsEnabled: u.notificationsEnabled,
     createdAt: u.createdAt,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, XCircle, Trophy, RotateCcw, Loader2, Sparkles } from 'lucide-react';
+import { CheckCircle2, XCircle, Trophy, RotateCcw, Loader2, Sparkles, History } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useQuiz } from '@/hooks/useQuiz';
@@ -17,13 +17,14 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
   const {
     quiz,
     attempt,
+    attempts,
     feedback,
     selectedAnswers,
+    answeredCount,
     loading,
     submitting,
-    error,
-    refetch,
     selectAnswer,
+    toggleMultiAnswer,
     submitQuiz,
     resetQuiz,
     isAllAnswered,
@@ -45,6 +46,11 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
         title: 'Quiz Passed!',
         description: `You earned +${result.xpAwarded} XP!`,
       });
+    } else if (result.passed) {
+      toast({
+        title: 'Quiz Passed!',
+        description: 'Review score recorded (first-pass XP was already awarded).',
+      });
     }
 
     if (onComplete) {
@@ -54,18 +60,13 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
 
   if (loading) {
     return (
-      <div role="status" className="flex items-center justify-center py-12">
-        <span className="sr-only">Loading quiz</span>
+      <div className="flex items-center justify-center py-12" role="status" aria-label="Loading quiz">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
 
-  if (error) {
-    return <div><p role="alert">{error}</p><Button onClick={refetch}>Retry loading quiz</Button></div>;
-  }
-
-  if (!quiz || !quiz.questions.length) {
+  if (!quiz) {
     return (
       <div className="text-center py-12 text-muted-foreground">
         <p>No quiz available for this lesson.</p>
@@ -74,44 +75,50 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
   }
 
   if (attempt?.completed_at) {
-    const percentage = Math.round((attempt.score / attempt.max_score) * 100);
+    const percentage = Math.round((attempt.score / Math.max(1, attempt.max_score)) * 100);
 
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="text-center py-8"
+        className="text-center py-6 space-y-6"
+        role="region"
+        aria-live="polite"
+        aria-label="Quiz results"
       >
-        <div
-          className={`w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center ${
-            attempt.passed ? 'bg-success/20' : 'bg-destructive/20'
-          }`}
-        >
-          {attempt.passed ? (
-            <Trophy className="w-12 h-12 text-success" />
-          ) : (
-            <XCircle className="w-12 h-12 text-destructive" />
-          )}
+        <div>
+          <div
+            className={`w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center ${
+              attempt.passed ? 'bg-success/20' : 'bg-destructive/20'
+            }`}
+          >
+            {attempt.passed ? (
+              <Trophy className="w-10 h-10 text-success" aria-hidden="true" />
+            ) : (
+              <XCircle className="w-10 h-10 text-destructive" aria-hidden="true" />
+            )}
+          </div>
+
+          <h3 className="text-2xl font-bold mb-2">
+            {attempt.passed ? 'Congratulations!' : 'Keep Trying!'}
+          </h3>
+
+          <p className="text-muted-foreground mb-4">
+            You scored {attempt.score} out of {attempt.max_score} ({percentage}%)
+          </p>
+
+          <Progress value={percentage} className="max-w-xs mx-auto mb-4" />
+
+          <p className="text-sm text-muted-foreground">
+            {attempt.passed
+              ? 'You passed the quiz! Your progress and attempt history have been saved.'
+              : `You need ${quiz.passing_score}% to pass. Review the lesson and try again.`}
+          </p>
         </div>
 
-        <h3 className="text-2xl font-bold mb-2">
-          {attempt.passed ? 'Congratulations!' : 'Keep Trying!'}
-        </h3>
-
-        <p className="text-muted-foreground mb-4">
-          You scored {attempt.score} out of {attempt.max_score} ({percentage}%)
-        </p>
-
-        <Progress value={percentage} className="max-w-xs mx-auto mb-6" />
-
-        <p className="text-sm text-muted-foreground mb-6">
-          {attempt.passed
-            ? 'You passed the quiz! Your progress and XP have been saved.'
-            : `You need ${quiz.passing_score}% to pass. Review the lesson and try again.`}
-        </p>
-
         {feedback.length > 0 && (
-          <div className="text-left space-y-3 max-w-xl mx-auto mb-6">
+          <div className="text-left space-y-3 max-w-xl mx-auto">
+            <h4 className="font-semibold text-sm">Question Feedback</h4>
             {quiz.questions.map((q, idx) => {
               const fb = feedback.find((f) => f.questionId === q.id);
               if (!fb) return null;
@@ -123,7 +130,7 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
                   }`}
                 >
                   <p className="font-medium mb-1">
-                    {fb.isCorrect ? 'Correct' : 'Incorrect'} · {idx + 1}. {q.question_text}
+                    {idx + 1}. {q.question_text} — {fb.isCorrect ? 'Correct' : 'Incorrect'}
                   </p>
                   {fb.explanation && <p className="text-muted-foreground text-xs">{fb.explanation}</p>}
                 </div>
@@ -136,6 +143,31 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
           <RotateCcw className="w-4 h-4" />
           {attempt.passed ? 'Retake Quiz' : 'Retry Quiz'}
         </Button>
+
+        {attempts.length > 0 && (
+          <div className="max-w-xl mx-auto text-left pt-4 border-t border-border">
+            <h4 className="font-semibold text-sm flex items-center gap-2 mb-3">
+              <History className="w-4 h-4 text-primary" />
+              Your Attempt History ({attempts.length})
+            </h4>
+            <div className="space-y-2">
+              {attempts.slice(0, 6).map((a, idx) => {
+                const pct = Math.round((a.score / Math.max(1, a.max_score)) * 100);
+                return (
+                  <div
+                    key={a.id || idx}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/40 text-xs"
+                  >
+                    <span>{a.completed_at ? new Date(a.completed_at).toLocaleString() : 'Attempt'}</span>
+                    <span className={a.passed ? 'text-success font-semibold' : 'text-destructive font-semibold'}>
+                      {a.score}/{a.max_score} ({pct}%) — {a.passed ? 'Passed' : 'Needs Review'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </motion.div>
     );
   }
@@ -147,72 +179,75 @@ export function QuizPlayer({ courseId, lessonId, onComplete }: QuizPlayerProps) 
           <h3 className="font-semibold flex items-center gap-2">
             {quiz.title}
             <span className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-              <Sparkles className="w-3 h-3" /> +75 XP
+              <Sparkles className="w-3 h-3" /> +75 XP first pass
             </span>
           </h3>
         </div>
-        <span className="text-sm text-muted-foreground">
-          {Object.keys(selectedAnswers).length} / {quiz.questions.length} answered
+        <span className="text-sm text-muted-foreground" aria-live="polite">
+          {answeredCount} / {quiz.questions.length} answered
         </span>
       </div>
 
       {quiz.description && <p className="text-muted-foreground text-sm">{quiz.description}</p>}
 
-      <Progress
-        value={(Object.keys(selectedAnswers).length / quiz.questions.length) * 100}
-        className="h-2"
-      />
+      <Progress value={(answeredCount / Math.max(1, quiz.questions.length)) * 100} className="h-2" />
 
       <div className="space-y-6">
-        {quiz.questions.map((question, qIndex) => (
-          <motion.div
-            key={question.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: qIndex * 0.08 }}
-            className="p-4 bg-muted/50 rounded-lg"
-          >
-            <fieldset>
-            <legend className="font-medium mb-3">
-              {qIndex + 1}. {question.question_text}
-            </legend>
-            <div className="space-y-2">
-              {question.answers.map((answer) => {
-                const isSelected = selectedAnswers[question.id] === answer.id;
+        {quiz.questions.map((question, qIndex) => {
+          const isMultiSelect = question.question_type === 'multiple_select';
+          const isTrueFalse = question.question_type === 'true_false';
+          const selectedArr = Array.isArray(selectedAnswers[question.id])
+            ? (selectedAnswers[question.id] as string[])
+            : [];
 
-                return (
-                  <label
-                    key={answer.id}
-                    className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
-                      isSelected
-                        ? 'bg-primary/10 border-2 border-primary'
-                        : 'bg-background hover:bg-primary/5 border-2 border-transparent'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name={`question-${question.id}`}
-                      checked={isSelected}
-                      onChange={() => selectAnswer(question.id, answer.id)}
-                      className="w-4 h-4 text-primary"
-                    />
-                    <span>{answer.answer_text}</span>
-                    {isSelected && <CheckCircle2 className="w-4 h-4 text-primary ml-auto" />}
-                  </label>
-                );
-              })}
-            </div>
+          return (
+            <fieldset key={question.id} className="p-4 bg-muted/50 rounded-lg border border-border/60">
+              <legend className="font-medium mb-3 flex flex-wrap items-center gap-2">
+                <span>
+                  {qIndex + 1}. {question.question_text}
+                </span>
+                <span className="text-[11px] font-normal px-2 py-0.5 rounded bg-background border border-border text-muted-foreground">
+                  {isMultiSelect ? 'Select all that apply' : isTrueFalse ? 'True / False' : 'Single choice'}
+                </span>
+              </legend>
+              <div className="space-y-2">
+                {question.answers.map((answer) => {
+                  const isSelected = isMultiSelect
+                    ? selectedArr.includes(answer.id)
+                    : selectedAnswers[question.id] === answer.id;
+
+                  return (
+                    <label
+                      key={answer.id}
+                      className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
+                        isSelected
+                          ? 'bg-primary/10 border-2 border-primary'
+                          : 'bg-background hover:bg-primary/5 border-2 border-transparent'
+                      }`}
+                    >
+                      <input
+                        type={isMultiSelect ? 'checkbox' : 'radio'}
+                        name={`question-${question.id}`}
+                        checked={isSelected}
+                        onChange={() =>
+                          isMultiSelect
+                            ? toggleMultiAnswer(question.id, answer.id)
+                            : selectAnswer(question.id, answer.id)
+                        }
+                        className="w-4 h-4 text-primary"
+                      />
+                      <span>{answer.answer_text}</span>
+                      {isSelected && <CheckCircle2 className="w-4 h-4 text-primary ml-auto" aria-hidden="true" />}
+                    </label>
+                  );
+                })}
+              </div>
             </fieldset>
-          </motion.div>
-        ))}
+          );
+        })}
       </div>
 
-      <Button
-        onClick={handleSubmit}
-        disabled={!isAllAnswered() || submitting}
-        className="w-full"
-        size="lg"
-      >
+      <Button onClick={handleSubmit} disabled={!isAllAnswered() || submitting} className="w-full" size="lg">
         {submitting ? (
           <>
             <Loader2 className="w-4 h-4 mr-2 animate-spin" />

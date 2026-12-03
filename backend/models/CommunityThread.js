@@ -52,6 +52,15 @@ const communityThreadSchema = new mongoose.Schema(
       enum: ['General', 'Technical Help', 'Study Groups', 'Accessibility', 'Career Advice'],
       default: 'General',
     },
+    courseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Course',
+      default: null,
+    },
+    courseTitle: {
+      type: String,
+      default: '',
+    },
     replies: [replySchema],
     views: {
       type: Number,
@@ -65,6 +74,21 @@ const communityThreadSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    isHidden: {
+      type: Boolean,
+      default: false,
+    },
+    reports: [
+      {
+        reporter: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'User',
+        },
+        reporterName: { type: String, default: 'User' },
+        reason: { type: String, required: true },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,

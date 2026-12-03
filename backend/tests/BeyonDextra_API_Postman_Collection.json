@@ -2,330 +2,898 @@
   "info": {
     "name": "BeyonDextra RESTful API - IT645 Postman Collection",
     "_postman_id": "beyondextra-it645-collection",
-    "description": "Comprehensive Postman test collection for BeyonDextra MERN stack REST APIs. Covers all HTTP methods (GET, POST, PUT, DELETE, PATCH), authentication, role authorization, status codes (200, 201, 400, 401, 403, 404), and validation edge cases.",
+    "description": "Comprehensive Postman test collection for BeyonDextra MERN stack REST APIs. Tests all major endpoints across Auth, Courses, Lessons, Quizzes, Study Packs, Community, Accessibility, Gamification, and Admin with HTTP methods (GET, POST, PUT, PATCH, DELETE), status codes (200, 201, 400, 401, 403, 404), JWT/RBAC authorization, and invalid input handling.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000/api",
-      "type": "string"
-    },
-    {
-      "key": "authToken",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "courseId",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "threadId",
-      "value": "",
-      "type": "string"
-    }
+    { "key": "baseUrl", "value": "http://localhost:5173/api", "type": "string" },
+    { "key": "authToken", "value": "", "type": "string" },
+    { "key": "instructorToken", "value": "", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "string" },
+    { "key": "courseId", "value": "", "type": "string" },
+    { "key": "lessonId", "value": "", "type": "string" },
+    { "key": "createdCourseId", "value": "", "type": "string" },
+    { "key": "threadId", "value": "", "type": "string" }
   ],
   "item": [
     {
-      "name": "1. Healthcheck",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["health"]
-        }
-      }
-    },
-    {
-      "name": "2. Auth - Register User (POST - 201 Created)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Test Learner\",\n  \"email\": \"test.learner@beyondextra.com\",\n  \"password\": \"password123\",\n  \"role\": \"learner\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/auth/register",
-          "host": ["{{baseUrl}}"],
-          "path": ["auth", "register"]
-        }
-      }
-    },
-    {
-      "name": "3. Auth - Register Invalid Input (POST - 400 Bad Request)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/auth/register",
-          "host": ["{{baseUrl}}"],
-          "path": ["auth", "register"]
-        }
-      }
-    },
-    {
-      "name": "4. Auth - Login User (POST - 200 OK)",
-      "event": [
+      "name": "01. Healthcheck",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "var jsonData = pm.response.json();",
-              "if (jsonData.data && jsonData.data.token) {",
-              "    pm.collectionVariables.set('authToken', jsonData.data.token);",
-              "}"
-            ],
-            "type": "text/javascript"
+          "name": "1.1 GET /health - Server & MongoDB Healthcheck (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Database & API status is OK', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json.status).to.eql('OK');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
           }
         }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"password123\"\n}"
+      ]
+    },
+    {
+      "name": "02. Authentication, OAuth & Invalid Inputs",
+      "item": [
+        {
+          "name": "2.1 POST /auth/register - Invalid Input Validation (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Error message returned', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json.success).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/auth/login",
-          "host": ["{{baseUrl}}"],
-          "path": ["auth", "login"]
-        }
-      }
-    },
-    {
-      "name": "5. Auth - Login Invalid Password (POST - 401 Unauthorized)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"wrongpassword\"\n}"
+        {
+          "name": "2.2 POST /auth/register - Register New Learner (201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Returns JWT token and user payload', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json.success).to.eql(true);",
+                  "  pm.expect(json.data.token).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Demo Learner\",\n  \"email\": \"postman.{{$timestamp}}@beyondextra.com\",\n  \"password\": \"password123\",\n  \"role\": \"learner\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/auth/login",
-          "host": ["{{baseUrl}}"],
-          "path": ["auth", "login"]
-        }
-      }
-    },
-    {
-      "name": "6. Auth - Get Current User Profile (GET - Protected)",
-      "request": {
-        "method": "GET",
-        "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/auth/me",
-          "host": ["{{baseUrl}}"],
-          "path": ["auth", "me"]
-        }
-      }
-    },
-    {
-      "name": "7. Courses - Get All with Query Filtering (GET - 200 OK)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/courses?category=Web Development&sort=rating&page=1&limit=5",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses"],
-          "query": [
-            { "key": "category", "value": "Web Development" },
-            { "key": "sort", "value": "rating" },
-            { "key": "page", "value": "1" },
-            { "key": "limit", "value": "5" }
-          ]
-        }
-      }
-    },
-    {
-      "name": "8. Courses - Get Single by ID (GET - 200 OK)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/courses/{{courseId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses", "{{courseId}}"]
-        }
-      }
-    },
-    {
-      "name": "9. Courses - Get Invalid ID (GET - 404 Not Found)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/courses/654321654321654321654321",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses", "654321654321654321654321"]
-        }
-      }
-    },
-    {
-      "name": "10. Courses - Create Course (POST - 201 Created)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Inclusive Audio Engineering\",\n  \"description\": \"Comprehensive audio description and sonic branding for accessible media.\",\n  \"category\": \"Audio Production\",\n  \"duration\": \"2 weeks\",\n  \"level\": \"intermediate\",\n  \"accessibilityFeatures\": [\"Audio Descriptions\", \"Screen Reader Optimized\", \"Captions\"]\n}"
+        {
+          "name": "2.3 POST /auth/login - Invalid Password (401 Unauthorized)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Success is false', function () { pm.expect(pm.response.json().success).to.eql(false); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"wrongpassword\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/courses",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses"]
-        }
-      }
-    },
-    {
-      "name": "11. Courses - Update Course (PUT - 200 OK)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Accessible Web Development Fundamentals (Updated 2026)\",\n  \"rating\": 5.0\n}"
+        {
+          "name": "2.4 POST /auth/login - Valid Learner Login (200 OK & Save JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "pm.test('JWT token returned', function () { pm.expect(json.data.token).to.be.a('string'); });",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('authToken', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"learner@beyondextra.com\",\n  \"password\": \"password123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/courses/{{courseId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses", "{{courseId}}"]
-        }
-      }
-    },
-    {
-      "name": "12. Lesson Progress - Update Progress (PATCH - 200 OK)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"watchTimeSeconds\": 360,\n  \"completed\": true\n}"
+        {
+          "name": "2.5 GET /auth/me - Without Bearer Token (401 Unauthorized)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Protected route rejects missing token with 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/sample-lesson-id/progress",
-          "host": ["{{baseUrl}}"],
-          "path": ["courses", "{{courseId}}", "lessons", "sample-lesson-id", "progress"]
-        }
-      }
-    },
-    {
-      "name": "13. Community - Get Threads (GET - 200 OK)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/community?category=Accessibility",
-          "host": ["{{baseUrl}}"],
-          "path": ["community"],
-          "query": [{ "key": "category", "value": "Accessibility" }]
-        }
-      }
-    },
-    {
-      "name": "14. Community - Create Thread (POST - 201 Created)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"How to test high contrast mode on Windows with NVDA?\",\n  \"content\": \"Sharing effective verification checklists for WCAG AAA compliance.\",\n  \"category\": \"Technical Help\"\n}"
+        {
+          "name": "2.6 GET /auth/me - With Valid Bearer Token (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Returns authenticated user email', function () {",
+                  "  pm.expect(pm.response.json().data.email).to.eql('learner@beyondextra.com');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/community",
-          "host": ["{{baseUrl}}"],
-          "path": ["community"]
-        }
-      }
-    },
-    {
-      "name": "15. Community - Add Reply (POST - 201 Created)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"content\": \"You can press Left Alt + Left Shift + PrintScreen to toggle Windows High Contrast mode directly!\"\n}"
+        {
+          "name": "2.7 GET /auth/google/status - Google OAuth Config Status (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Returns redirectUri and configured boolean', function () {",
+                  "  var d = pm.response.json().data;",
+                  "  pm.expect(d).to.have.property('configured');",
+                  "  pm.expect(d).to.have.property('redirectUri');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/google/status", "host": ["{{baseUrl}}"], "path": ["auth", "google", "status"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/community/{{threadId}}/reply",
-          "host": ["{{baseUrl}}"],
-          "path": ["community", "{{threadId}}", "reply"]
-        }
-      }
-    },
-    {
-      "name": "16. User - Update Accessibility Settings (PATCH - 200 OK)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" },
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"highContrast\": true,\n  \"dyslexiaFont\": true,\n  \"largeText\": true,\n  \"textToSpeech\": true\n}"
+        {
+          "name": "2.8 POST /auth/google/exchange - Invalid OAuth Code (401 Unauthorized)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid OAuth code returns 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"invalid-expired-code\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/google/exchange", "host": ["{{baseUrl}}"], "path": ["auth", "google", "exchange"] }
+          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/users/accessibility",
-          "host": ["{{baseUrl}}"],
-          "path": ["users", "accessibility"]
+        {
+          "name": "2.9 POST /auth/login - Instructor Login (200 OK & Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('instructorToken', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"instructor@beyondextra.com\",\n  \"password\": \"password123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "2.10 POST /auth/login - Admin Login (200 OK & Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('adminToken', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@beyondextra.com\",\n  \"password\": \"password123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "17. User - Get Gamification Leaderboard (GET - 200 OK)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/users/leaderboard",
-          "host": ["{{baseUrl}}"],
-          "path": ["users", "leaderboard"]
+      "name": "03. Courses, Lessons, Quizzes & Study Packs",
+      "item": [
+        {
+          "name": "3.1 GET /courses - Unauthenticated Access (401 Unauthorized)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Unauthenticated /courses returns 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/courses", "host": ["{{baseUrl}}"], "path": ["courses"] }
+          }
+        },
+        {
+          "name": "3.2 GET /courses - Query Filtering & Pagination (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "pm.test('Returns paginated courses array', function () {",
+                  "  pm.expect(json.success).to.eql(true);",
+                  "  pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "});",
+                  "if (json.data && json.data.length > 0) {",
+                  "  pm.collectionVariables.set('courseId', json.data[0]._id);",
+                  "  if (json.data[0].modules && json.data[0].modules[0] && json.data[0].modules[0].lessons && json.data[0].modules[0].lessons[0]) {",
+                  "    pm.collectionVariables.set('lessonId', json.data[0].modules[0].lessons[0]._id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/courses?category=Web Development&sort=rating&page=1&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["courses"],
+              "query": [
+                { "key": "category", "value": "Web Development" },
+                { "key": "sort", "value": "rating" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3 GET /courses/:id - Get Single Course (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Course has modules and lessons', function () {",
+                  "  pm.expect(pm.response.json().data.modules).to.be.an('array').that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/courses/{{courseId}}", "host": ["{{baseUrl}}"], "path": ["courses", "{{courseId}}"] }
+          }
+        },
+        {
+          "name": "3.4 GET /courses/:id - Non-Existent Course ID (404 Not Found)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404 Not Found', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/courses/654321654321654321654321", "host": ["{{baseUrl}}"], "path": ["courses", "654321654321654321654321"] }
+          }
+        },
+        {
+          "name": "3.5 POST /courses - Learner Blocked by RBAC (403 Forbidden)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Learner role receives 403 Forbidden', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unauthorized Learner Course\",\n  \"description\": \"Should be rejected by roleMiddleware\",\n  \"category\": \"Accessibility\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/courses", "host": ["{{baseUrl}}"], "path": ["courses"] }
+          }
+        },
+        {
+          "name": "3.6 POST /courses - Instructor Creates Course (201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () { pm.response.to.have.status(201); });",
+                  "var json = pm.response.json();",
+                  "if (json.data && json.data._id) { pm.collectionVariables.set('createdCourseId', json.data._id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Test Course {{$timestamp}}\",\n  \"description\": \"Automated CRUD verification course.\",\n  \"category\": \"Accessibility\",\n  \"duration\": \"15 min\",\n  \"level\": \"beginner\",\n  \"accessibilityFeatures\": [\"Captions\", \"Lesson Notes\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/courses", "host": ["{{baseUrl}}"], "path": ["courses"] }
+          }
+        },
+        {
+          "name": "3.7 PUT /courses/:id - Instructor Updates Course (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Course rating updated', function () { pm.expect(pm.response.json().data.rating).to.eql(5); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"rating\": 5\n}" },
+            "url": { "raw": "{{baseUrl}}/courses/{{createdCourseId}}", "host": ["{{baseUrl}}"], "path": ["courses", "{{createdCourseId}}"] }
+          }
+        },
+        {
+          "name": "3.8 DELETE /courses/:id - Admin Deletes Test Course (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Success message returned', function () { pm.expect(pm.response.json().success).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/courses/{{createdCourseId}}", "host": ["{{baseUrl}}"], "path": ["courses", "{{createdCourseId}}"] }
+          }
+        },
+        {
+          "name": "3.9 PATCH /courses/:id/lessons/:lessonId/progress - Invalid Watch Time (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Negative watchTimeSeconds returns 400 Bad Request', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"watchTimeSeconds\": -10\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/{{lessonId}}/progress",
+              "host": ["{{baseUrl}}"],
+              "path": ["courses", "{{courseId}}", "lessons", "{{lessonId}}", "progress"]
+            }
+          }
+        },
+        {
+          "name": "3.10 PATCH /courses/:id/lessons/:lessonId/progress - Valid Progress Update (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Progress record returned', function () { pm.expect(pm.response.json().success).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"watchTimeSeconds\": 120,\n  \"completed\": false\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/{{lessonId}}/progress",
+              "host": ["{{baseUrl}}"],
+              "path": ["courses", "{{courseId}}", "lessons", "{{lessonId}}", "progress"]
+            }
+          }
+        },
+        {
+          "name": "3.11 GET /courses/:id/lessons/:lessonId/quiz - Fetch Lesson Quiz (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Quiz contains questions array', function () {",
+                  "  pm.expect(pm.response.json().data.quiz.questions).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/{{lessonId}}/quiz",
+              "host": ["{{baseUrl}}"],
+              "path": ["courses", "{{courseId}}", "lessons", "{{lessonId}}", "quiz"]
+            }
+          }
+        },
+        {
+          "name": "3.12 GET /courses/:id/lessons/:lessonId/study-pack - Offline Study Pack (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Study pack includes HTML, TXT, and transcript', function () {",
+                  "  var d = pm.response.json().data;",
+                  "  pm.expect(d.html).to.be.a('string').and.not.be.empty;",
+                  "  pm.expect(d.txt).to.be.a('string').and.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}/lessons/{{lessonId}}/study-pack",
+              "host": ["{{baseUrl}}"],
+              "path": ["courses", "{{courseId}}", "lessons", "{{lessonId}}", "study-pack"]
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "18. Community - Delete Thread (DELETE - 200 OK)",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/community/{{threadId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["community", "{{threadId}}"]
+      "name": "04. Community Forum CRUD & Stats",
+      "item": [
+        {
+          "name": "4.1 GET /community - Filter & Paginate Threads (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Returns pagination metadata', function () {",
+                  "  var json = pm.response.json();",
+                  "  pm.expect(json.totalPages).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/community?category=Accessibility&page=1&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["community"],
+              "query": [
+                { "key": "category", "value": "Accessibility" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.2 GET /community/stats - Real Contributors & Forum Stats (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Top contributors array returned', function () {",
+                  "  pm.expect(pm.response.json().data.topContributors).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/community/stats", "host": ["{{baseUrl}}"], "path": ["community", "stats"] }
+          }
+        },
+        {
+          "name": "4.3 POST /community - Invalid Empty Thread (400 Bad Request)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Empty title/content returns 400 Bad Request', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"content\": \"\"\n}" },
+            "url": { "raw": "{{baseUrl}}/community", "host": ["{{baseUrl}}"], "path": ["community"] }
+          }
+        },
+        {
+          "name": "4.4 POST /community - Create Discussion Thread (201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () { pm.response.to.have.status(201); });",
+                  "var json = pm.response.json();",
+                  "if (json.data && json.data._id) { pm.collectionVariables.set('threadId', json.data._id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Verification Thread {{$timestamp}}\",\n  \"content\": \"Testing full CRUD workflow for WCAG discussion threads.\",\n  \"category\": \"Technical Help\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/community", "host": ["{{baseUrl}}"], "path": ["community"] }
+          }
+        },
+        {
+          "name": "4.5 POST /community/:id/reply - Add Reply to Thread (201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"content\": \"Verified reply from Postman test runner.\"\n}" },
+            "url": { "raw": "{{baseUrl}}/community/{{threadId}}/reply", "host": ["{{baseUrl}}"], "path": ["community", "{{threadId}}", "reply"] }
+          }
+        },
+        {
+          "name": "4.6 PUT /community/:id - Update Thread (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"content\": \"Updated content verified via PUT /community/:id\"\n}" },
+            "url": { "raw": "{{baseUrl}}/community/{{threadId}}", "host": ["{{baseUrl}}"], "path": ["community", "{{threadId}}"] }
+          }
+        },
+        {
+          "name": "4.7 DELETE /community/:id - Delete Test Thread (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/community/{{threadId}}", "host": ["{{baseUrl}}"], "path": ["community", "{{threadId}}"] }
+          }
         }
-      }
+      ]
+    },
+    {
+      "name": "05. Users, Accessibility, Gamification & Admin",
+      "item": [
+        {
+          "name": "5.1 GET /users/profile - Learner Profile & Stats (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Profile includes stats object', function () { pm.expect(pm.response.json().data.stats).to.be.an('object'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/users/profile", "host": ["{{baseUrl}}"], "path": ["users", "profile"] }
+          }
+        },
+        {
+          "name": "5.2 PATCH /users/accessibility - Persist Accessibility Settings (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Updated textToSpeech persisted', function () {",
+                  "  pm.expect(pm.response.json().data.textToSpeech).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"highContrast\": false,\n  \"dyslexiaFont\": false,\n  \"textToSpeech\": true,\n  \"speechToText\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/users/accessibility", "host": ["{{baseUrl}}"], "path": ["users", "accessibility"] }
+          }
+        },
+        {
+          "name": "5.3 GET /users/leaderboard - Global XP Leaderboard (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Leaderboard array returned', function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/users/leaderboard", "host": ["{{baseUrl}}"], "path": ["users", "leaderboard"] }
+          }
+        },
+        {
+          "name": "5.4 GET /users/gamification - Badges, Challenges & Rewards (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Returns badges and dailyChallenges', function () {",
+                  "  var d = pm.response.json().data;",
+                  "  pm.expect(d.badges).to.be.an('array');",
+                  "  pm.expect(d.dailyChallenges).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/users/gamification", "host": ["{{baseUrl}}"], "path": ["users", "gamification"] }
+          }
+        },
+        {
+          "name": "5.5 GET /admin/overview - Learner Blocked (403 Forbidden)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Learner blocked from admin route with 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/overview", "host": ["{{baseUrl}}"], "path": ["admin", "overview"] }
+          }
+        },
+        {
+          "name": "5.6 GET /admin/overview - Admin Allowed (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin access returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Admin overview data present', function () { pm.expect(pm.response.json().success).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/overview", "host": ["{{baseUrl}}"], "path": ["admin", "overview"] }
+          }
+        }
+      ]
     }
   ]
 }

@@ -5,8 +5,16 @@ const quizAttemptSchema = new mongoose.Schema({
   score: { type: Number, required: true },
   maxScore: { type: Number, required: true },
   passed: { type: Boolean, required: true },
-  answers: { type: Map, of: String, default: {} },
+  answers: { type: mongoose.Schema.Types.Mixed, default: {} },
   completedAt: { type: Date, default: Date.now },
+});
+
+const lessonNoteSchema = new mongoose.Schema({
+  lessonId: { type: String, required: true },
+  content: { type: String, default: '' },
+  bookmarked: { type: Boolean, default: false },
+  assignmentSubmission: { type: String, default: '' },
+  updatedAt: { type: Date, default: Date.now },
 });
 
 const enrollmentSchema = new mongoose.Schema(
@@ -32,11 +40,20 @@ const enrollmentSchema = new mongoose.Schema(
         type: String,
       },
     ],
+    lastAccessedLessonId: {
+      type: String,
+      default: null,
+    },
+    lastAccessedAt: {
+      type: Date,
+      default: Date.now,
+    },
     watchTimeSeconds: {
       type: Map,
       of: Number,
       default: {},
     },
+    notes: [lessonNoteSchema],
     quizAttempts: [quizAttemptSchema],
     completedAt: {
       type: Date,

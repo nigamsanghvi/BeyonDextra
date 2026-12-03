@@ -14,6 +14,7 @@ export interface ApiResponse<T = any> {
   total?: number;
   page?: number;
   pages?: number;
+  totalPages?: number;
   enrolled?: boolean;
   rsvped?: boolean;
   xpAwarded?: number;
@@ -95,12 +96,13 @@ export const authApi = {
 // 2. Courses Endpoints
 export const coursesApi = {
   getFeatured: () => request('/courses/featured'),
-  getAll: (params?: { category?: string; level?: string; search?: string; sort?: string; page?: number; limit?: number }) => {
+  getAll: (params?: { category?: string; level?: string; search?: string; sort?: string; includeDrafts?: boolean; page?: number; limit?: number }) => {
     const query = new URLSearchParams();
     if (params?.category && params.category !== 'All') query.append('category', params.category);
     if (params?.level && params.level !== 'all') query.append('level', params.level);
     if (params?.search) query.append('search', params.search);
     if (params?.sort) query.append('sort', params.sort);
+    if (params?.includeDrafts) query.append('includeDrafts', 'true');
     if (params?.page) query.append('page', params.page.toString());
     if (params?.limit) query.append('limit', params.limit.toString());
 
@@ -109,6 +111,18 @@ export const coursesApi = {
   },
 
   getById: (id: string) => request(`/courses/${id}`, { method: 'GET' }),
+
+  getInstructorMine: () => request('/courses/instructor/mine', { method: 'GET' }),
+
+  getForManage: (id: string) => request(`/courses/${id}/manage`, { method: 'GET' }),
+
+  getStudents: (id: string) => request(`/courses/${id}/students`, { method: 'GET' }),
+
+  uploadMedia: (filename: string, dataBase64: string) =>
+    request('/courses/upload-media', {
+      method: 'POST',
+      body: JSON.stringify({ filename, dataBase64 }),
+    }),
 
   enroll: (id: string) => request(`/courses/${id}/enroll`, { method: 'POST' }),
 
@@ -164,13 +178,19 @@ export const lessonProgressApi = {
       method: 'PATCH',
       body: JSON.stringify(data),
     }),
+
+  saveNote: (courseId: string, lessonId: string, data: { content?: string; bookmarked?: boolean; assignmentSubmission?: string }) =>
+    request(`/courses/${courseId}/lessons/${lessonId}/note`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
 };
 
 export const quizApi = {
   getLessonQuiz: (courseId: string, lessonId: string) =>
     request(`/courses/${courseId}/lessons/${lessonId}/quiz`, { method: 'GET' }),
 
-  submitLessonQuiz: (courseId: string, lessonId: string, selected_answers: Record<string, string>) =>
+  submitLessonQuiz: (courseId: string, lessonId: string, selected_answers: Record<string, string | string[]>) =>
     request(`/courses/${courseId}/lessons/${lessonId}/quiz/submit`, {
       method: 'POST',
       body: JSON.stringify({ selected_answers }),
@@ -179,11 +199,15 @@ export const quizApi = {
 
 // 4. Community Endpoints
 export const communityApi = {
-  getThreads: (params?: { category?: string; search?: string; sort?: string }) => {
+  getThreads: (params?: { category?: string; courseId?: string; search?: string; sort?: string; page?: number; limit?: number; includeHidden?: boolean }) => {
     const query = new URLSearchParams();
     if (params?.category) query.append('category', params.category);
+    if (params?.courseId) query.append('courseId', params.courseId);
     if (params?.search) query.append('search', params.search);
     if (params?.sort) query.append('sort', params.sort);
+    if (params?.page) query.append('page', params.page.toString());
+    if (params?.limit) query.append('limit', params.limit.toString());
+    if (params?.includeHidden) query.append('includeHidden', 'true');
 
     const qs = query.toString() ? `?${query.toString()}` : '';
     return request(`/community${qs}`, { method: 'GET' });
@@ -193,7 +217,7 @@ export const communityApi = {
 
   getThreadById: (id: string) => request(`/community/${id}`, { method: 'GET' }),
 
-  createThread: (data: { title: string; content: string; category?: string; authorAvatar?: string }) =>
+  createThread: (data: { title: string; content: string; category?: string; courseId?: string; authorAvatar?: string }) =>
     request('/community', {
       method: 'POST',
       body: JSON.stringify(data),
@@ -210,6 +234,20 @@ export const communityApi = {
 
   toggleSolve: (threadId: string) =>
     request(`/community/${threadId}/solve`, { method: 'PATCH' }),
+
+  reportThread: (threadId: string, reason: string) =>
+    request(`/community/${threadId}/report`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    }),
+
+  getReportedThreads: () => request('/community/moderation/reported', { method: 'GET' }),
+
+  moderateThread: (threadId: string, action: 'hide' | 'unhide' | 'dismiss_reports' | 'pin' | 'unpin') =>
+    request(`/community/${threadId}/moderate`, {
+      method: 'PATCH',
+      body: JSON.stringify({ action }),
+    }),
 
   updateThread: (id: string, data: any) =>
     request(`/community/${id}`, {
@@ -228,6 +266,8 @@ export const userApi = {
   getProfile: () => request('/users/profile', { method: 'GET' }),
 
   getEnrollments: () => request('/users/enrollments', { method: 'GET' }),
+
+  getDashboardInsights: () => request('/users/dashboard-insights', { method: 'GET' }),
 
   updateProfile: (data: any) =>
     request('/users/profile', {

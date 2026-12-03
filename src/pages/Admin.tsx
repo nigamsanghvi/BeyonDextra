@@ -31,7 +31,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/contexts/AuthContext';
-import { adminApi, coursesApi } from '@/services/api';
+import { adminApi, coursesApi, communityApi } from '@/services/api';
 import { useToast } from '@/hooks/use-toast';
 
 export default function Admin() {
@@ -45,6 +45,7 @@ export default function Admin() {
   const [users, setUsers] = useState<any[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
   const [tickets, setTickets] = useState<any[]>([]);
+  const [reportedThreads, setReportedThreads] = useState<any[]>([]);
   const [platformSettings, setPlatformSettings] = useState<any>(null);
 
   // Filters
@@ -81,18 +82,20 @@ export default function Admin() {
   const loadAllAdminData = async () => {
     setLoading(true);
     try {
-      const [ovRes, usersRes, coursesRes, ticketsRes, settingsRes] = await Promise.all([
+      const [ovRes, usersRes, coursesRes, ticketsRes, settingsRes, repRes] = await Promise.all([
         adminApi.getOverview(),
         adminApi.getUsers({ search: userSearch || undefined, role: userRoleFilter }),
-        coursesApi.getAll({ search: courseSearch || undefined, limit: 50 }),
+        coursesApi.getAll({ search: courseSearch || undefined, includeDrafts: true, limit: 50 }),
         adminApi.getTickets(),
         adminApi.getSettings(),
+        communityApi.getReportedThreads().catch(() => ({ success: false, data: [] })),
       ]);
       if (ovRes.success) setOverview(ovRes.data);
       if (usersRes.success) setUsers(usersRes.data || []);
       if (coursesRes.success) setCourses(coursesRes.data || []);
       if (ticketsRes.success) setTickets(ticketsRes.data || []);
       if (settingsRes.success) setPlatformSettings(settingsRes.data);
+      if (repRes.success) setReportedThreads(repRes.data || []);
     } catch (err: any) {
       toast({ title: 'Error loading admin data', description: err.message, variant: 'destructive' });
     } finally {
@@ -286,6 +289,31 @@ export default function Admin() {
     }
   };
 
+  const handleModerate = async (threadId: string, action: 'hide' | 'unhide' | 'dismiss_reports') => {
+    try {
+      const res = await communityApi.moderateThread(threadId, action);
+      if (res.success) {
+        toast({ title: 'Moderation Applied', description: res.message });
+        const repRes = await communityApi.getReportedThreads();
+        if (repRes.success) setReportedThreads(repRes.data || []);
+      }
+    } catch (err: any) {
+      toast({ title: 'Moderation Failed', description: err.message, variant: 'destructive' });
+    }
+  };
+
+  const handleDeleteModeratedThread = async (threadId: string) => {
+    try {
+      const res = await communityApi.deleteThread(threadId);
+      if (res.success) {
+        setReportedThreads((prev) => prev.filter((t) => t._id !== threadId));
+        toast({ title: 'Thread Deleted' });
+      }
+    } catch (err: any) {
+      toast({ title: 'Error', description: err.message, variant: 'destructive' });
+    }
+  };
+
   if (isLoading || loading) {
     return (
       <Layout>
@@ -374,6 +402,10 @@ export default function Admin() {
               <TabsTrigger value="tickets" className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4" />
                 Tickets ({tickets.length})
+              </TabsTrigger>
+              <TabsTrigger value="moderation" className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4" />
+                Moderation ({reportedThreads.length})
               </TabsTrigger>
               <TabsTrigger value="settings" className="flex items-center gap-2">
                 <Settings className="w-4 h-4" />
@@ -671,6 +703,69 @@ export default function Admin() {
                           <CheckCircle2 className="w-4 h-4 mr-1" />
                           {t.status === 'resolved' ? 'Reopen' : 'Mark Resolved'}
                         </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </TabsContent>
+
+            {/* MODERATION */}
+            <TabsContent value="moderation" className="space-y-6">
+              <div className="bg-card rounded-xl p-6 border border-border">
+                <h3 className="font-semibold mb-4">Community Content Moderation Queue</h3>
+                {reportedThreads.length === 0 ? (
+                  <p className="text-muted-foreground text-sm">No reported or hidden community threads right now.</p>
+                ) : (
+                  <div className="space-y-4">
+                    {reportedThreads.map((t) => (
+                      <div key={t._id} className="p-4 rounded-xl bg-muted/40 border border-border space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-semibold">{t.title}</h4>
+                            {t.isHidden && (
+                              <span className="text-xs px-2 py-0.5 rounded-full bg-warning/20 text-warning">
+                                Hidden
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-xs text-destructive font-medium">
+                            {(t.reports || []).length} report(s)
+                          </span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{t.content}</p>
+                        {(t.reports || []).length > 0 && (
+                          <div className="text-xs bg-background p-2.5 rounded-lg border border-border space-y-1">
+                            {(t.reports || []).map((r: any, idx: number) => (
+                              <p key={idx}>
+                                <strong>{r.reporterName || 'User'}:</strong> {r.reason}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleModerate(t._id, t.isHidden ? 'unhide' : 'hide')}
+                          >
+                            {t.isHidden ? 'Unhide Post' : 'Hide Post'}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleModerate(t._id, 'dismiss_reports')}
+                          >
+                            Dismiss Reports
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            onClick={() => handleDeleteModeratedThread(t._id)}
+                          >
+                            Delete Thread
+                          </Button>
+                        </div>
                       </div>
                     ))}
                   </div>

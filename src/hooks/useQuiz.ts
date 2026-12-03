@@ -11,7 +11,7 @@ interface Answer {
 interface Question {
   id: string;
   question_text: string;
-  question_type: string;
+  question_type: 'multiple_choice' | 'multiple_select' | 'true_false' | string;
   order_index: number;
   points: number;
   answers: Answer[];
@@ -26,7 +26,7 @@ interface Quiz {
   questions: Question[];
 }
 
-interface QuizAttempt {
+export interface QuizAttempt {
   id: string;
   quiz_id: string;
   score: number;
@@ -35,21 +35,22 @@ interface QuizAttempt {
   completed_at: string | null;
 }
 
-interface SelectedAnswers {
-  [questionId: string]: string;
+export interface SelectedAnswers {
+  [questionId: string]: string | string[];
 }
 
 export function useQuiz(courseId: string | undefined, lessonId: string | undefined) {
   const { user, refreshProfile } = useAuth();
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [attempt, setAttempt] = useState<QuizAttempt | null>(null);
+  const [attempts, setAttempts] = useState<QuizAttempt[]>([]);
   const [feedback, setFeedback] = useState<any[]>([]);
   const [selectedAnswers, setSelectedAnswers] = useState<SelectedAnswers>({});
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchQuizData = async (retake = false) => {
+  const fetchQuizData = async () => {
     if (!courseId || !lessonId) return;
 
     setLoading(true);
@@ -59,7 +60,8 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
       const res = await quizApi.getLessonQuiz(courseId, lessonId);
       if (res.success && res.data) {
         setQuiz(res.data.quiz || null);
-        setAttempt(retake ? null : res.data.attempt || null);
+        setAttempt(res.data.attempt || null);
+        setAttempts(res.data.attempts || (res.data.attempt ? [res.data.attempt] : []));
       } else {
         setQuiz(null);
       }
@@ -87,6 +89,19 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
     }));
   };
 
+  const toggleMultiAnswer = (questionId: string, answerId: string) => {
+    setSelectedAnswers((prev) => {
+      const current = Array.isArray(prev[questionId]) ? (prev[questionId] as string[]) : [];
+      const next = current.includes(answerId)
+        ? current.filter((id) => id !== answerId)
+        : [...current, answerId];
+      return {
+        ...prev,
+        [questionId]: next,
+      };
+    });
+  };
+
   const submitQuiz = async () => {
     if (!courseId || !lessonId || !quiz) return { error: 'No quiz available' };
     if (!user) return { error: 'Please sign in to submit quizzes and earn XP' };
@@ -97,6 +112,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
       const res = await quizApi.submitLessonQuiz(courseId, lessonId, selectedAnswers);
       if (res.success && res.data) {
         setAttempt(res.data.attempt);
+        setAttempts(res.data.attempts || [res.data.attempt]);
         setFeedback(res.data.feedback || []);
         if (res.data.xpAwarded > 0) {
           refreshProfile().catch(() => {});
@@ -107,7 +123,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
           maxScore: res.data.maxScore,
           passed: res.data.passed,
           xpAwarded: res.data.xpAwarded || 0,
-          feedback: res.data.feedback || [],
+          alreadyPassedBefore: Boolean(res.data.alreadyPassedBefore),
         };
       }
       throw new Error(res.message || 'Failed to submit quiz');
@@ -123,25 +139,35 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
     setSelectedAnswers({});
     setAttempt(null);
     setFeedback([]);
-    void fetchQuizData(true);
   };
 
+  const answeredCount = quiz
+    ? quiz.questions.filter((q) => {
+        const val = selectedAnswers[q.id];
+        return Array.isArray(val) ? val.length > 0 : Boolean(val);
+      }).length
+    : 0;
+
   const isAllAnswered = () => {
-    return quiz?.questions.every((q) => selectedAnswers[q.id]) || false;
+    if (!quiz) return false;
+    return answeredCount === quiz.questions.length;
   };
 
   return {
     quiz,
     attempt,
+    attempts,
     feedback,
     selectedAnswers,
+    answeredCount,
     loading,
     submitting,
     error,
     selectAnswer,
+    toggleMultiAnswer,
     submitQuiz,
     resetQuiz,
     isAllAnswered,
-    refetch: () => fetchQuizData(),
+    refetch: fetchQuizData,
   };
 }

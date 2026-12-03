@@ -130,6 +130,55 @@ async function runTests() {
     if (res.status !== 200) throw new Error(`Expected status 200, got ${res.status}`);
   });
 
+  // Test 11: Personalized Dashboard Insights GET
+  await test('GET /users/dashboard-insights - Recommendations & progress (200 OK)', async () => {
+    const res = await fetch(`${BASE_URL}/users/dashboard-insights`, {
+      headers: { Authorization: `Bearer ${authToken}` },
+    });
+    if (res.status !== 200) throw new Error(`Expected status 200, got ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data.data?.recommendations)) throw new Error('Expected recommendations array');
+  });
+
+  // Test 12: Role-Based Authorization (Learner blocked from Instructor/Admin routes)
+  await test('GET /courses/instructor/mine - Learner blocked with 403 Forbidden', async () => {
+    const res = await fetch(`${BASE_URL}/courses/instructor/mine`, {
+      headers: { Authorization: `Bearer ${authToken}` },
+    });
+    if (res.status !== 403) throw new Error(`Expected status 403, got ${res.status}`);
+  });
+
+  await test('GET /admin/overview - Learner blocked with 403 Forbidden', async () => {
+    const res = await fetch(`${BASE_URL}/admin/overview`, {
+      headers: { Authorization: `Bearer ${authToken}` },
+    });
+    if (res.status !== 403) throw new Error(`Expected status 403, got ${res.status}`);
+  });
+
+  // Test 13: Instructor Role Login & Managed Courses
+  await test('GET /courses/instructor/mine - Instructor allowed (200 OK)', async () => {
+    const loginRes = await fetch(`${BASE_URL}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'instructor@beyondextra.com', password: 'password123' }),
+    });
+    const loginData = await loginRes.json();
+    const instToken = loginData.data?.token;
+    if (!instToken) throw new Error('Instructor login failed');
+    const res = await fetch(`${BASE_URL}/courses/instructor/mine`, {
+      headers: { Authorization: `Bearer ${instToken}` },
+    });
+    if (res.status !== 200) throw new Error(`Expected status 200, got ${res.status}`);
+  });
+
+  // Test 14: Community Pagination
+  await test('GET /community?page=1&limit=5 - Pagination metadata returned (200 OK)', async () => {
+    const res = await fetch(`${BASE_URL}/community?page=1&limit=5`);
+    if (res.status !== 200) throw new Error(`Expected status 200, got ${res.status}`);
+    const data = await res.json();
+    if (typeof data.totalPages !== 'number') throw new Error('Expected totalPages field');
+  });
+
   console.log(`\n==============================================`);
   console.log(`📊 Summary: ${passed} Passed, ${failed} Failed`);
   console.log(`==============================================\n`);

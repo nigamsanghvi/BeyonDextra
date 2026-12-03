@@ -19,6 +19,8 @@ import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import Gamification from "./pages/Gamification";
 import Admin from "./pages/Admin";
+import InstructorDashboard from "./pages/InstructorDashboard";
+import CareersPage from "./pages/Careers";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AIChat from "./pages/AIChat";
@@ -53,6 +55,7 @@ const App = () => (
                     <Route path="/courses" element={<Courses />} />
                     <Route path="/courses/:courseId" element={<CourseDetail />} />
                     <Route path="/courses/:courseId/lessons/:lessonId" element={<LessonPlayer />} />
+                    <Route path="/instructor" element={<InstructorDashboard />} />
                   </Route>
                   <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/community" element={<Community />} />
@@ -64,9 +67,9 @@ const App = () => (
                   <Route path="/register" element={<Register />} />
                   <Route path="/ai-chat" element={<AIChat />} />
 
-                  {/* Footer & Info Routes */}
+                  {/* Career & Info Routes */}
                   <Route path="/pricing" element={<ResourcePage pageKey="pricing" />} />
-                  <Route path="/careers" element={<ResourcePage pageKey="careers" />} />
+                  <Route path="/careers" element={<CareersPage />} />
                   <Route path="/blog" element={<ResourcePage pageKey="blog" />} />
                   <Route path="/contact" element={<ResourcePage pageKey="contact" />} />
                   <Route path="/accessibility" element={<ResourcePage pageKey="accessibility" />} />
