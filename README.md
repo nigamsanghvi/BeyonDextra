@@ -216,6 +216,7 @@ BeyonDextra/
 │   └── main.tsx                                     # React DOM entry point
 │
 ├── .gitignore                                       # Excludes node_modules, dist, .env & backend/.env
+├── BeyonDextra_Project_Report.pdf                   # Formatted 8-page project report with screenshots
 ├── package.json                                     # Root scripts & frontend dependencies
 ├── tailwind.config.ts                               # Tailwind CSS theme configuration
 ├── vercel.json                                      # Vercel multi-service config (Vite SPA + Express backend)
