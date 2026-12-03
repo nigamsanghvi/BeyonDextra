@@ -1,5 +1,7 @@
 # BeyonDextra — Inclusive Digital Learning Platform
 
+**Live Deployment:** https://beyondextra.vercel.app/
+
 ## i. Project Description and Features
 
 ### Project Description
@@ -216,6 +218,7 @@ BeyonDextra/
 ├── .gitignore                                       # Excludes node_modules, dist, .env & backend/.env
 ├── package.json                                     # Root scripts & frontend dependencies
 ├── tailwind.config.ts                               # Tailwind CSS theme configuration
+├── vercel.json                                      # Vercel multi-service config (Vite SPA + Express backend)
 └── vite.config.ts                                   # Vite configuration & embedded Express middleware
 ```
 
@@ -357,3 +360,17 @@ Store backend secrets and database credentials in `backend/.env` (template provi
 | Variable | Required | Default / Example | Description |
 | :--- | :---: | :--- | :--- |
 | `VITE_API_URL` | Optional | `/api` (dev) or `https://api.example.com/api` | Override API base URL when frontend and backend are hosted on separate domains |
+
+---
+
+## vi. Deployment Details
+
+- **Live Deployed URL**: [https://beyondextra.vercel.app/](https://beyondextra.vercel.app/)
+- **Hosting Platform**: **Vercel** (Multi-Service configuration in [vercel.json](vercel.json))
+  - **Frontend Service (`app`)**: Builds the Vite + React 18 TypeScript SPA (`npm run build` → `dist/`) and applies an SPA fallback rewrite (`"/((?!api/|static/|assets/|.*\\..*).*)"` → `"/index.html"`) for client-side React Router routes.
+  - **Backend Service (`backend`)**: Runs Express (`backend/app.js`) serverless on Vercel, routing `/api/*` and `/static/*` on the same origin (`https://beyondextra.vercel.app/api/*`).
+- **Database**: **MongoDB Atlas** cloud cluster connected via `MONGODB_URI` in Vercel Environment Variables.
+- **Google OAuth 2.0 (Production)**:
+  - **Authorized JavaScript Origin**: `https://beyondextra.vercel.app`
+  - **Authorized Redirect URI**: `https://beyondextra.vercel.app/api/auth/google/callback`
+  - **CORS & Trust Proxy**: Configured in `backend/app.js` via `app.set('trust proxy', 1)`, `CLIENT_URL`, and `VERCEL_URL`.
