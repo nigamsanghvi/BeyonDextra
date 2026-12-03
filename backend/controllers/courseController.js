@@ -4,12 +4,14 @@ import Enrollment from '../models/Enrollment.js';
 import User from '../models/User.js';
 import { rewardUserActivity } from '../utils/gamificationHelper.js';
 import {
+  extractVideoIdFromUrl,
   fetchYouTubeVideoDetails,
   formatCourseTotalDuration,
   formatSecondsToDuration,
   parseDurationTextToSeconds,
 } from '../utils/youtubeFetcher.js';
 import { generateVideoLearningQuiz, toCourseQuizFormat } from '../utils/youtubeQuizGenerator.js';
+import { buildOfflineStudyPack } from '../utils/studyPackBuilder.js';
 
 // Helper to sanitize quiz answers before sending to students
 const sanitizeCourseForStudent = (courseDoc) => {
@@ -671,6 +673,95 @@ export const importYouTubeCourse = async (req, res, next) => {
     });
 
     res.status(201).json({ success: true, data: sanitizeCourseForStudent(course) });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Generate offline study pack (.html/.txt) + live YouTube transcript for a lesson
+// @route   GET /api/courses/:courseId/lessons/:lessonId/study-pack
+// @access  Private
+export const getLessonStudyPack = async (req, res, next) => {
+  try {
+    const { courseId, lessonId } = req.params;
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({ success: false, message: 'Course not found' });
+    }
+
+    let foundLesson = null;
+    let foundModule = null;
+    for (const mod of course.modules || []) {
+      const les = mod.lessons.id(lessonId);
+      if (les) {
+        foundLesson = les;
+        foundModule = mod;
+        break;
+      }
+    }
+
+    if (!foundLesson) {
+      return res.status(404).json({ success: false, message: 'Lesson not found' });
+    }
+
+    const videoId = extractVideoIdFromUrl(foundLesson.content_url);
+    let details = null;
+    if (videoId) {
+      details = await fetchYouTubeVideoDetails(videoId).catch(() => null);
+    }
+
+    // Check if lesson is a chapter slice (&t=...&end=...)
+    let startSeconds = 0;
+    let endSeconds = 0;
+    if (foundLesson.content_url) {
+      try {
+        const parsed = new URL(foundLesson.content_url, 'https://youtube.com');
+        startSeconds = Number((parsed.searchParams.get('t') || '0').replace(/s$/i, '')) || 0;
+        endSeconds = Number((parsed.searchParams.get('end') || '0').replace(/s$/i, '')) || 0;
+      } catch {
+        // ignore
+      }
+    }
+
+    let segments = details?.transcriptSegments || [];
+    if (endSeconds > startSeconds && segments.length > 0) {
+      const sliced = segments.filter((s) => s.start >= Math.max(0, startSeconds - 3) && s.start <= endSeconds + 3);
+      if (sliced.length > 0) segments = sliced;
+    }
+
+    const transcript =
+      segments.length > 0
+        ? segments.map((s) => s.text).join(' ')
+        : foundLesson.transcript || details?.transcript || '';
+
+    const chapters =
+      endSeconds > startSeconds
+        ? [
+            {
+              title: foundLesson.title,
+              startSeconds,
+              endSeconds,
+              duration: foundLesson.duration || formatSecondsToDuration(endSeconds - startSeconds),
+            },
+          ]
+        : details?.chapters || [];
+
+    const pack = buildOfflineStudyPack({
+      courseTitle: course.title,
+      moduleTitle: foundModule?.title || '',
+      lessonTitle: foundLesson.title,
+      instructorName: course.instructorName || details?.author || 'BeyonDextra Instructor',
+      duration: foundLesson.duration || details?.duration || `${foundLesson.duration_minutes || 10} min`,
+      videoUrl: foundLesson.content_url || '',
+      lessonNotes: foundLesson.lesson_notes || details?.shortDescription || '',
+      transcript,
+      transcriptSegments: segments,
+      chapters,
+      resources: foundLesson.resources || [],
+      quiz: foundLesson.quiz || null,
+    });
+
+    res.status(200).json({ success: true, data: pack });
   } catch (error) {
     next(error);
   }

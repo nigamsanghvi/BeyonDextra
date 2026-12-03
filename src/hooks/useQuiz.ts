@@ -107,6 +107,7 @@ export function useQuiz(courseId: string | undefined, lessonId: string | undefin
           maxScore: res.data.maxScore,
           passed: res.data.passed,
           xpAwarded: res.data.xpAwarded || 0,
+          feedback: res.data.feedback || [],
         };
       }
       throw new Error(res.message || 'Failed to submit quiz');

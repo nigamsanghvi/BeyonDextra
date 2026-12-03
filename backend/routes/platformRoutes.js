@@ -12,6 +12,7 @@ import {
   generateYoutubeQuiz,
   recordYoutubeLearningXp,
   submitSupportRequest,
+  getYoutubeStudyPack,
 } from '../controllers/platformController.js';
 import { protect } from '../middleware/authMiddleware.js';
 
@@ -28,6 +29,7 @@ router.post('/events/:id/rsvp', protect, toggleEventRsvp);
 router.get('/youtube/search', protect, searchYoutubePlaylists);
 router.get('/youtube/suggestions', getYoutubeSuggestions);
 router.post('/youtube/quiz', protect, generateYoutubeQuiz);
+router.post('/youtube/study-pack', protect, getYoutubeStudyPack);
 router.post('/youtube/progress', protect, recordYoutubeLearningXp);
 
 router.post('/contact', submitSupportRequest);

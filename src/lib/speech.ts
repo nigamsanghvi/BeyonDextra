@@ -87,8 +87,15 @@ function pickBestVoice(locale: string): SpeechSynthesisVoice | undefined {
   );
 }
 
+let pendingAsyncResolve: ((completed: boolean) => void) | null = null;
+
 export function stopSpeechSynthesis(): void {
   activeSpeechToken += 1;
+  if (pendingAsyncResolve) {
+    const resolve = pendingAsyncResolve;
+    pendingAsyncResolve = null;
+    resolve(false);
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -180,4 +187,35 @@ export function speakTextChunked(
   }
 
   return true;
+}
+
+export function speakTextAsync(
+  text: string,
+  options: {
+    rate?: number;
+    pitch?: number;
+    locale?: string;
+    onStart?: () => void;
+  } = {}
+): Promise<boolean> {
+  if (pendingAsyncResolve) {
+    const prev = pendingAsyncResolve;
+    pendingAsyncResolve = null;
+    prev(false);
+  }
+  return new Promise((resolve) => {
+    pendingAsyncResolve = resolve;
+    const finish = (ok: boolean) => {
+      if (pendingAsyncResolve === resolve) {
+        pendingAsyncResolve = null;
+      }
+      resolve(ok);
+    };
+    const started = speakTextChunked(text, {
+      ...options,
+      onEnd: () => finish(true),
+      onError: () => finish(false),
+    });
+    if (!started) finish(false);
+  });
 }

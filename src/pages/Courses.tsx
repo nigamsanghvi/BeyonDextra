@@ -21,6 +21,8 @@ import {
   Clock,
   Sparkles,
   Users,
+  Download,
+  FileText,
 } from 'lucide-react';
 import { useYouTubePlaylists, YouTubePlaylist, YouTubeVideo, QuizQuestion } from '@/hooks/useYouTubePlaylists';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -28,6 +30,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { coursesApi, userApi, platformApi } from '@/services/api';
 import { useVoice } from '@/hooks/useVoice';
 import { useToast } from '@/hooks/use-toast';
+import { triggerTextFileDownload } from '@/lib/download';
 
 function getProgress(): Record<string, boolean> {
   try {
@@ -128,6 +131,7 @@ export default function CoursesPage() {
   const [playingVideo, setPlayingVideo] = useState<YouTubeVideo | null>(null);
   const [playingStartSeconds, setPlayingStartSeconds] = useState<number>(0);
   const [playingTitle, setPlayingTitle] = useState<string>('');
+  const [downloadingPackKey, setDownloadingPackKey] = useState<string | null>(null);
 
   // Load MongoDB Platform Courses
   useEffect(() => {
@@ -237,6 +241,56 @@ export default function CoursesPage() {
     setPlayingVideo(null);
     setPlayingStartSeconds(0);
     setPlayingTitle('');
+  };
+
+  const handleDownloadStudyPack = async (
+    video: YouTubeVideo,
+    mode: 'html' | 'transcript',
+    playlistTitle?: string,
+    chapter?: { title: string; startSeconds: number; endSeconds: number } | null
+  ) => {
+    const key = `${video.videoId}-${mode}-${chapter?.startSeconds || 0}`;
+    setDownloadingPackKey(key);
+    try {
+      const res = await platformApi.getYoutubeStudyPack({
+        videoId: video.videoId,
+        videoTitle: video.title,
+        videoDescription: video.description,
+        channelTitle: video.channelTitle,
+        playlistTitle,
+        chapterTitle: chapter?.title,
+        startSeconds: chapter?.startSeconds,
+        endSeconds: chapter?.endSeconds,
+      });
+      if (!res.success || !res.data) {
+        throw new Error(res.message || 'Could not generate study pack');
+      }
+      if (mode === 'html') {
+        triggerTextFileDownload(`${res.data.filenameBase}.html`, res.data.html, 'text/html;charset=utf-8');
+        toast({
+          title: 'Offline Study Pack Downloaded',
+          description: res.data.hasCaptions
+            ? 'Includes full YouTube caption transcript, chapters, notes & quiz.'
+            : 'Includes lesson notes, chapters, YouTube link & quiz.',
+        });
+      } else {
+        triggerTextFileDownload(res.data.transcriptFilename, res.data.transcript);
+        toast({
+          title: 'Transcript Downloaded (.txt)',
+          description: res.data.hasCaptions
+            ? 'Timestamped YouTube caption transcript saved.'
+            : 'No YouTube captions found; exported lesson reference.',
+        });
+      }
+    } catch (err: any) {
+      toast({
+        title: 'Download Failed',
+        description: err.message || 'Could not build study pack.',
+        variant: 'destructive',
+      });
+    } finally {
+      setDownloadingPackKey(null);
+    }
   };
 
   const startQuiz = async (
@@ -657,7 +711,22 @@ export default function CoursesPage() {
                                           {chapters.length >= 2 ? ` • ${chapters.length} chapters` : ''}
                                         </p>
                                       </div>
-                                      <div className="flex items-center gap-2 flex-shrink-0">
+                                      <div className="flex flex-wrap items-center gap-1.5 flex-shrink-0">
+                                        <Button
+                                          size="sm"
+                                          variant="ghost"
+                                          disabled={downloadingPackKey !== null}
+                                          onClick={() => handleDownloadStudyPack(video, 'html', playlist.title)}
+                                          className="text-xs"
+                                          title="Download Offline Study Pack (.html) with transcript, notes & quiz"
+                                        >
+                                          {downloadingPackKey === `${video.videoId}-html-0` ? (
+                                            <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
+                                          ) : (
+                                            <Download className="w-3.5 h-3.5 mr-1" />
+                                          )}
+                                          Study Pack
+                                        </Button>
                                         <Button
                                           size="sm"
                                           variant="ghost"
@@ -871,9 +940,25 @@ export default function CoursesPage() {
               className="w-full max-w-4xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h3 className="text-white font-semibold line-clamp-1 flex-1 mr-4">{playingTitle || playingVideo.title}</h3>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={downloadingPackKey !== null}
+                    onClick={() => handleDownloadStudyPack(playingVideo, 'html')}
+                    className="text-white/80 hover:text-white text-xs sm:text-sm flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-md"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Study Pack
+                  </button>
+                  <button
+                    type="button"
+                    disabled={downloadingPackKey !== null}
+                    onClick={() => handleDownloadStudyPack(playingVideo, 'transcript')}
+                    className="text-white/80 hover:text-white text-xs sm:text-sm flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-md"
+                  >
+                    <FileText className="w-3.5 h-3.5" /> Transcript
+                  </button>
                   <a
                     href={`https://www.youtube.com/watch?v=${playingVideo.videoId}${playingStartSeconds > 0 ? `&t=${playingStartSeconds}s` : ''}`}
                     target="_blank"

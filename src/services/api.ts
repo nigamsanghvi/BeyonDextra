@@ -141,6 +141,17 @@ export const coursesApi = {
     request(`/courses/${id}`, {
       method: 'DELETE',
     }),
+
+  getLessonStudyPack: (courseId: string, lessonId: string) =>
+    request<{
+      filenameBase: string;
+      transcriptFilename: string;
+      transcript: string;
+      txt: string;
+      html: string;
+      hasCaptions: boolean;
+      chapterCount: number;
+    }>(`/courses/${courseId}/lessons/${lessonId}/study-pack`, { method: 'GET' }),
 };
 
 // 3. Lessons, Progress & Quizzes Endpoints
@@ -331,6 +342,29 @@ export const platformApi = {
         videoId,
         ...(chapter || {}),
       }),
+    }),
+
+  getYoutubeStudyPack: (payload: {
+    videoId: string;
+    videoTitle: string;
+    videoDescription?: string;
+    channelTitle?: string;
+    playlistTitle?: string;
+    chapterTitle?: string;
+    startSeconds?: number;
+    endSeconds?: number;
+  }) =>
+    request<{
+      filenameBase: string;
+      transcriptFilename: string;
+      transcript: string;
+      txt: string;
+      html: string;
+      hasCaptions: boolean;
+      chapterCount: number;
+    }>('/platform/youtube/study-pack', {
+      method: 'POST',
+      body: JSON.stringify(payload),
     }),
 
   recordYoutubeProgress: (payload: {

@@ -14,6 +14,7 @@ import {
   Volume2,
   Square,
   Eye,
+  Headphones,
 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
@@ -21,9 +22,12 @@ import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { VideoPlayer } from '@/components/video/VideoPlayer';
 import { QuizPlayer } from '@/components/quiz/QuizPlayer';
+import { VoiceStudyMode } from '@/components/quiz/VoiceStudyMode';
 import { useCourseData, Lesson, LessonResource } from '@/hooks/useCourseData';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { useToast } from '@/hooks/use-toast';
+import { coursesApi } from '@/services/api';
+import { triggerTextFileDownload } from '@/lib/download';
 
 export default function LessonPlayer() {
   const { courseId, lessonId } = useParams();
@@ -44,6 +48,8 @@ export default function LessonPlayer() {
   const [currentModuleIndex, setCurrentModuleIndex] = useState(0);
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
   const [previewResource, setPreviewResource] = useState<LessonResource | null>(null);
+  const [activeTab, setActiveTab] = useState('transcript');
+  const [downloadingPack, setDownloadingPack] = useState<'html' | 'txt' | 'transcript' | null>(null);
 
   useEffect(() => {
     if (course && lessonId) {
@@ -116,15 +122,50 @@ export default function LessonPlayer() {
 
   const handleDownloadResource = (res: LessonResource) => {
     const body = `${res.title}\n${'='.repeat(res.title.length)}\n\n${res.description || ''}\n\n${res.content || ''}`;
-    const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${res.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    triggerTextFileDownload(`${res.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`, body);
+  };
+
+  const handleDownloadStudyPack = async (mode: 'html' | 'txt' | 'transcript') => {
+    if (!courseId || !lessonId) return;
+    setDownloadingPack(mode);
+    try {
+      const res = await coursesApi.getLessonStudyPack(courseId, lessonId);
+      if (!res.success || !res.data) {
+        throw new Error(res.message || 'Could not build study pack');
+      }
+      const pack = res.data;
+      if (mode === 'html') {
+        triggerTextFileDownload(`${pack.filenameBase}.html`, pack.html, 'text/html;charset=utf-8');
+        toast({
+          title: 'Offline Study Pack Downloaded (.html)',
+          description: pack.hasCaptions
+            ? 'Includes full YouTube caption transcript, chapter timestamps, notes, guides & quiz.'
+            : 'Includes lesson notes, chapter timestamps, study guides & quiz.',
+        });
+      } else if (mode === 'txt') {
+        triggerTextFileDownload(`${pack.filenameBase}.txt`, pack.txt);
+        toast({
+          title: 'Offline Study Pack Downloaded (.txt)',
+          description: 'Plain-text study pack ready for offline reading or screen readers.',
+        });
+      } else {
+        triggerTextFileDownload(pack.transcriptFilename, pack.transcript);
+        toast({
+          title: pack.hasCaptions ? 'Transcript Downloaded (.txt)' : 'Transcript Exported (.txt)',
+          description: pack.hasCaptions
+            ? 'Timestamped YouTube caption transcript saved.'
+            : 'No YouTube captions found for this video; saved lesson reference.',
+        });
+      }
+    } catch (err: any) {
+      toast({
+        title: 'Download Failed',
+        description: err.message || 'Could not generate offline study pack.',
+        variant: 'destructive',
+      });
+    } finally {
+      setDownloadingPack(null);
+    }
   };
 
   const navigateToLesson = (direction: 'prev' | 'next') => {
@@ -197,6 +238,9 @@ export default function LessonPlayer() {
   const completedCount = getCompletedLessonsCount();
   const totalCount = getTotalLessonsCount();
   const resources = currentLesson.resources || [];
+  const hasNextLesson =
+    currentModuleIndex < course.modules.length - 1 ||
+    currentLessonIndex < course.modules[currentModuleIndex].lessons.length - 1;
 
   return (
     <Layout hideFooter>
@@ -247,6 +291,9 @@ export default function LessonPlayer() {
                   src={currentLesson.content_url || undefined}
                   title={currentLesson.title}
                   signLanguageSrc={currentLesson.sign_language_url || undefined}
+                  transcript={currentLesson.transcript || ''}
+                  lessonNotes={currentLesson.lesson_notes || ''}
+                  durationSeconds={(currentLesson.duration_minutes || 0) * 60}
                   onProgress={handleProgress}
                   onComplete={handleVideoComplete}
                   initialTime={lessonProgress.get(lessonId!)?.watch_time_seconds || 0}
@@ -254,8 +301,8 @@ export default function LessonPlayer() {
               </motion.div>
 
               {/* Tabs Section */}
-              <Tabs defaultValue="transcript" className="w-full">
-                <TabsList className="w-full justify-start bg-muted/50 p-1 rounded-lg">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <TabsList className="w-full flex-wrap h-auto justify-start bg-muted/50 p-1 rounded-lg gap-1">
                   <TabsTrigger value="transcript" className="flex items-center gap-2">
                     <FileText className="w-4 h-4" />
                     {currentLesson.transcript ? 'Transcript' : 'Lesson Notes'}
@@ -268,25 +315,57 @@ export default function LessonPlayer() {
                     <ListChecks className="w-4 h-4" />
                     Quiz
                   </TabsTrigger>
+                  <TabsTrigger value="voice" className="flex items-center gap-2">
+                    <Headphones className="w-4 h-4" />
+                    Hands-Free Voice
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="transcript" className="mt-4">
                   <div className="bg-card rounded-xl p-6 border border-border">
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <h3 className="font-semibold">{currentLesson.transcript ? 'Lesson Transcript' : 'Lesson Notes'}</h3>
-                      {(currentLesson.transcript || currentLesson.lesson_notes) && (
-                        <Button variant="outline" size="sm" onClick={handleReadTranscript}>
-                          {isSpeaking ? (
-                            <>
-                              <Square className="w-3.5 h-3.5 mr-2" /> Stop Audio
-                            </>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={downloadingPack !== null}
+                          onClick={() => handleDownloadStudyPack('transcript')}
+                        >
+                          {downloadingPack === 'transcript' ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
                           ) : (
-                            <>
-                              <Volume2 className="w-3.5 h-3.5 mr-2" /> Listen
-                            </>
+                            <Download className="w-3.5 h-3.5 mr-2" />
                           )}
+                          Transcript (.txt)
                         </Button>
-                      )}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={downloadingPack !== null}
+                          onClick={() => handleDownloadStudyPack('html')}
+                        >
+                          {downloadingPack === 'html' ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
+                          ) : (
+                            <Download className="w-3.5 h-3.5 mr-2" />
+                          )}
+                          Offline Study Pack
+                        </Button>
+                        {(currentLesson.transcript || currentLesson.lesson_notes) && (
+                          <Button variant="outline" size="sm" onClick={handleReadTranscript}>
+                            {isSpeaking ? (
+                              <>
+                                <Square className="w-3.5 h-3.5 mr-2" /> Stop Audio
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 className="w-3.5 h-3.5 mr-2" /> Listen
+                              </>
+                            )}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                     <div className="prose prose-sm max-w-none text-muted-foreground whitespace-pre-line">
                       {currentLesson.transcript || currentLesson.lesson_notes || 'No written materials are available for this lesson.'}
@@ -295,7 +374,61 @@ export default function LessonPlayer() {
                 </TabsContent>
 
                 <TabsContent value="resources" className="mt-4">
-                  <div className="bg-card rounded-xl p-6 border border-border">
+                  <div className="bg-card rounded-xl p-6 border border-border space-y-6">
+                    {/* Offline Study Pack Card */}
+                    <div className="p-4 rounded-xl bg-primary/5 border border-primary/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-semibold text-base flex items-center gap-2">
+                          <Download className="w-4 h-4 text-primary" />
+                          Offline Study Pack &amp; YouTube Transcript
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Bundles lesson notes, full YouTube caption transcript, chapter timestamps, study guides, practice quiz, and direct YouTube link for offline &amp; screen-reader study.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+                        <Button
+                          size="sm"
+                          disabled={downloadingPack !== null}
+                          onClick={() => handleDownloadStudyPack('html')}
+                        >
+                          {downloadingPack === 'html' ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                          ) : (
+                            <Download className="w-3.5 h-3.5 mr-1.5" />
+                          )}
+                          Study Pack (.html)
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={downloadingPack !== null}
+                          onClick={() => handleDownloadStudyPack('txt')}
+                        >
+                          {downloadingPack === 'txt' ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                          ) : (
+                            <Download className="w-3.5 h-3.5 mr-1.5" />
+                          )}
+                          Study Pack (.txt)
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={downloadingPack !== null}
+                          onClick={() => handleDownloadStudyPack('transcript')}
+                        >
+                          {downloadingPack === 'transcript' ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                          ) : (
+                            <FileText className="w-3.5 h-3.5 mr-1.5" />
+                          )}
+                          Transcript (.txt)
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
                     <h3 className="font-semibold mb-4">Accessible Study Resources</h3>
                     {resources.length === 0 ? (
                       <div className="text-center py-8 text-muted-foreground">
@@ -346,11 +479,21 @@ export default function LessonPlayer() {
                         ))}
                       </div>
                     )}
+                    </div>
                   </div>
                 </TabsContent>
 
                 <TabsContent value="quiz" className="mt-4">
-                  <div className="bg-card rounded-xl p-6 border border-border">
+                  <div className="bg-card rounded-xl p-6 border border-border space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+                      <span className="text-xs text-muted-foreground">
+                        Prefer screen-free or hands-free? Answer this quiz completely by voice.
+                      </span>
+                      <Button type="button" size="sm" variant="outline" onClick={() => setActiveTab('voice')} className="gap-1.5 flex-shrink-0">
+                        <Headphones className="w-3.5 h-3.5" />
+                        Hands-Free Voice Mode
+                      </Button>
+                    </div>
                     <QuizPlayer
                       key={lessonId}
                       courseId={courseId!}
@@ -362,6 +505,24 @@ export default function LessonPlayer() {
                       }}
                     />
                   </div>
+                </TabsContent>
+
+                <TabsContent value="voice" className="mt-4">
+                  <VoiceStudyMode
+                    key={`voice-${lessonId}`}
+                    courseId={courseId!}
+                    lessonId={lessonId!}
+                    lessonTitle={currentLesson.title}
+                    moduleTitle={course.modules[currentModuleIndex]?.title}
+                    lessonSummary={currentLesson.transcript || currentLesson.lesson_notes || ''}
+                    hasNextLesson={hasNextLesson}
+                    onCompleteLesson={(passed) => {
+                      if (passed) {
+                        markLessonComplete(lessonId!);
+                      }
+                    }}
+                    onNextLesson={() => navigateToLesson('next')}
+                  />
                 </TabsContent>
               </Tabs>
             </div>

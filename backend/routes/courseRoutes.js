@@ -10,6 +10,7 @@ import {
   getLessonQuiz,
   submitLessonQuiz,
   importYouTubeCourse,
+  getLessonStudyPack,
 } from '../controllers/courseController.js';
 import {
   updateLessonProgress,
@@ -50,8 +51,9 @@ router.route('/:courseId/progress')
 router.route('/:courseId/lessons/:lessonId/progress')
   .patch(updateLessonProgress);
 
-// Lesson Quiz
+// Lesson Quiz & Offline Study Pack
 router.get('/:courseId/lessons/:lessonId/quiz', getLessonQuiz);
 router.post('/:courseId/lessons/:lessonId/quiz/submit', submitLessonQuiz);
+router.get('/:courseId/lessons/:lessonId/study-pack', getLessonStudyPack);
 
 export default router;

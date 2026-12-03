@@ -18,6 +18,7 @@ import {
   formatCourseTotalDuration,
 } from '../utils/youtubeFetcher.js';
 import { generateVideoLearningQuiz } from '../utils/youtubeQuizGenerator.js';
+import { buildOfflineStudyPack } from '../utils/studyPackBuilder.js';
 
 const getOptionalUserId = async (req) => {
   try {
@@ -452,6 +453,75 @@ export const submitSupportRequest = async (req, res, next) => {
       message: 'Your request has been saved to our database! Our accessibility & support team will respond shortly.',
       data: ticket,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Build offline study pack + live transcript for any YouTube video or chapter
+// @route   POST /api/platform/youtube/study-pack
+// @access  Private
+export const getYoutubeStudyPack = async (req, res, next) => {
+  try {
+    const {
+      videoId = '',
+      videoTitle = 'YouTube Lesson',
+      videoDescription = '',
+      channelTitle = 'YouTube Educator',
+      playlistTitle = 'Curated Video Learning',
+      chapterTitle = '',
+      startSeconds = 0,
+      endSeconds = 0,
+    } = req.body || {};
+
+    if (!videoId) {
+      return res.status(400).json({ success: false, message: 'videoId is required' });
+    }
+
+    const details = await fetchYouTubeVideoDetails(videoId).catch(() => null);
+    let segments = details?.transcriptSegments || [];
+    const start = Number(startSeconds) || 0;
+    const end = Number(endSeconds) || 0;
+    if (end > start && segments.length > 0) {
+      const sliced = segments.filter((s) => s.start >= Math.max(0, start - 3) && s.start <= end + 3);
+      if (sliced.length > 0) segments = sliced;
+    }
+
+    const quizQuestions = await generateVideoLearningQuiz({
+      videoId,
+      videoTitle: details?.title || videoTitle,
+      videoDescription: details?.shortDescription || videoDescription,
+      chapterTitle,
+      startSeconds: start,
+      endSeconds: end,
+      videoDetails: details,
+      count: 5,
+    });
+
+    const videoUrl = `https://www.youtube.com/watch?v=${videoId}${start > 0 ? `&t=${start}s` : ''}`;
+    const pack = buildOfflineStudyPack({
+      courseTitle: playlistTitle,
+      moduleTitle: chapterTitle ? details?.title || videoTitle : '',
+      lessonTitle: chapterTitle || details?.title || videoTitle,
+      instructorName: details?.author || channelTitle,
+      duration: details?.duration || '',
+      videoUrl,
+      lessonNotes: details?.shortDescription || videoDescription,
+      transcript: segments.length > 0 ? segments.map((s) => s.text).join(' ') : details?.transcript || '',
+      transcriptSegments: segments,
+      chapters: details?.chapters || [],
+      resources: [
+        {
+          title: `${chapterTitle || details?.title || videoTitle} — Direct Video Reference`,
+          type: 'guide',
+          description: 'Reference link for offline review.',
+          content: `YouTube URL: ${videoUrl}\nChannel: ${details?.author || channelTitle}`,
+        },
+      ],
+      quiz: { questions: quizQuestions },
+    });
+
+    res.status(200).json({ success: true, data: pack });
   } catch (error) {
     next(error);
   }

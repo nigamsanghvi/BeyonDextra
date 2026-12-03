@@ -255,6 +255,80 @@ export async function fetchLiveYouTubeVideos(query, limit = 8) {
   }
 }
 
+function decodeXmlEntities(str = '') {
+  return String(str)
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(Number(num)))
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseTimedTextXml(xml = '', maxSegments = 800) {
+  const segments = [];
+  if (!xml) return segments;
+
+  const pMatches = Array.from(xml.matchAll(/<p\s+[^>]*t="(\d+)"[^>]*>([\s\S]*?)<\/p>/g)).slice(0, maxSegments);
+  if (pMatches.length > 0) {
+    for (const m of pMatches) {
+      const text = decodeXmlEntities(m[2]);
+      if (text) segments.push({ start: Math.floor(Number(m[1]) / 1000), text });
+    }
+    return segments;
+  }
+
+  const textMatches = Array.from(xml.matchAll(/<text\s+[^>]*start="([^"]+)"[^>]*>([\s\S]*?)<\/text>/g)).slice(0, maxSegments);
+  for (const m of textMatches) {
+    const text = decodeXmlEntities(m[2]);
+    if (text) segments.push({ start: Math.floor(Number(m[1]) || 0), text });
+  }
+  return segments;
+}
+
+async function fetchYouTubeTranscriptSegments(videoId, initialTracks = []) {
+  const pickEnTrack = (tracks = []) =>
+    tracks.find((t) => /^en/i.test(t.languageCode || '') && t.kind !== 'asr') ||
+    tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
+    tracks[0];
+
+  const tryTrack = async (track) => {
+    if (!track?.baseUrl) return [];
+    const xml = await fetchHtml(track.baseUrl, 6000).catch(() => '');
+    return parseTimedTextXml(xml);
+  };
+
+  let segments = await tryTrack(pickEnTrack(initialTracks));
+  if (segments.length > 0) return segments;
+
+  // Fallback to Innertube player captionTracks when web timedtext returns empty
+  try {
+    const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'com.google.android.youtube/20.10.38 (Linux; U; Android 14)',
+      },
+      body: JSON.stringify({
+        context: { client: { clientName: 'ANDROID', clientVersion: '20.10.38', hl: 'en', gl: 'US' } },
+        videoId,
+      }),
+      signal: AbortSignal.timeout(7000),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const tracks = json?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+      segments = await tryTrack(pickEnTrack(tracks));
+    }
+  } catch {
+    // ignore
+  }
+  return segments;
+}
+
 export async function fetchYouTubeVideoDetails(videoId) {
   if (!videoId) return null;
   try {
@@ -269,32 +343,8 @@ export async function fetchYouTubeVideoDetails(videoId) {
 
     // Extract timed transcript segments + full text
     const tracks = player?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
-    const enTrack = tracks.find((t) => t.languageCode === 'en') || tracks[0];
-    let transcript = '';
-    const transcriptSegments = [];
-    if (enTrack?.baseUrl) {
-      try {
-        const xml = await fetchHtml(enTrack.baseUrl, 5000);
-        const matches = Array.from(xml.matchAll(/<text start="([^"]+)"[^>]*>(.*?)<\/text>/gs)).slice(0, 260);
-        for (const m of matches) {
-          const text = m[2]
-            .replace(/&amp;/g, '&')
-            .replace(/&lt;/g, '<')
-            .replace(/&gt;/g, '>')
-            .replace(/&#39;/g, "'")
-            .replace(/&quot;/g, '"')
-            .replace(/<[^>]+>/g, '')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (text) {
-            transcriptSegments.push({ start: Number(m[1] || 0), text });
-          }
-        }
-        transcript = transcriptSegments.map((s) => s.text).join(' ');
-      } catch {
-        // ignore caption fetch errors
-      }
-    }
+    const transcriptSegments = await fetchYouTubeTranscriptSegments(videoId, tracks);
+    const transcript = transcriptSegments.map((s) => s.text).join(' ');
 
     // Try extracting official chapter renderers from ytInitialData if present, otherwise parse description
     let chapters = [];

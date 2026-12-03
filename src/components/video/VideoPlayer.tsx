@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { HandMetal } from 'lucide-react';
+import { SignLanguageAvatar3D } from '@/components/video/SignLanguageAvatar3D';
 
 interface VideoPlayerProps {
   src?: string;
   poster?: string;
   title: string;
   signLanguageSrc?: string;
+  transcript?: string;
+  lessonNotes?: string;
+  durationSeconds?: number;
   onProgress?: (seconds: number) => void;
   onComplete?: () => void;
   initialTime?: number;
@@ -82,12 +87,26 @@ export function VideoPlayer(props: VideoPlayerProps) {
   return <LessonVideo key={props.src} {...props} />;
 }
 
-function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComplete, initialTime = 0 }: VideoPlayerProps) {
+function LessonVideo({
+  src,
+  poster,
+  title,
+  signLanguageSrc,
+  transcript = '',
+  lessonNotes = '',
+  durationSeconds = 0,
+  onProgress,
+  onComplete,
+  initialTime = 0,
+}: VideoPlayerProps) {
   const mainVideo = useRef<HTMLVideoElement>(null);
   const interpreter = useRef<HTMLVideoElement>(null);
   const youtubeContainer = useRef<HTMLDivElement>(null);
   const youtubePlayer = useRef<YouTubePlayer | null>(null);
   const [showInterpreter, setShowInterpreter] = useState(false);
+  const [showSignAvatar3D, setShowSignAvatar3D] = useState(false);
+  const [currentTime, setCurrentTime] = useState(initialTime);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [interpreterFailed, setInterpreterFailed] = useState(false);
   const [pipError, setPipError] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -114,12 +133,20 @@ function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComple
 
   function syncNative(playing?: boolean) {
     const video = mainVideo.current;
-    if (video) syncInterpreter(video.currentTime, video.playbackRate, playing ?? !video.paused);
+    if (video) {
+      const isPlay = playing ?? !video.paused;
+      setIsVideoPlaying(isPlay);
+      setCurrentTime(video.currentTime);
+      syncInterpreter(video.currentTime, video.playbackRate, isPlay);
+    }
   }
 
   function syncYouTube(player: YouTubePlayer) {
     const time = player.getCurrentTime();
-    syncInterpreter(time, player.getPlaybackRate(), player.getPlayerState() === 1);
+    const isPlay = player.getPlayerState() === 1;
+    setIsVideoPlaying(isPlay);
+    setCurrentTime(time);
+    syncInterpreter(time, player.getPlaybackRate(), isPlay);
     if (time > 0) handlers.current.onProgress?.(Math.floor(time));
   }
 
@@ -220,25 +247,64 @@ function LessonVideo({ src, poster, title, signLanguageSrc, onProgress, onComple
             onError={() => setInterpreterFailed(true)}
           />
         )}
+        {showSignAvatar3D && (
+          <div className="hidden sm:block sm:absolute sm:right-3 sm:top-3 sm:w-72 z-20">
+            <SignLanguageAvatar3D
+              title={title}
+              transcript={transcript}
+              lessonNotes={lessonNotes}
+              currentTime={currentTime}
+              durationSeconds={durationSeconds}
+              isPlaying={isVideoPlaying}
+              onClose={() => setShowSignAvatar3D(false)}
+            />
+          </div>
+        )}
       </div>
-      {signLanguageSrc && !trackingFailed && !interpreterFailed && !videoFailed && (
-        <Button className="mt-2" variant="outline" aria-pressed={showInterpreter} onClick={() => setShowInterpreter(!showInterpreter)}>
-          Sign language interpreter
+      {showSignAvatar3D && (
+        <div className="sm:hidden mt-3">
+          <SignLanguageAvatar3D
+            title={title}
+            transcript={transcript}
+            lessonNotes={lessonNotes}
+            currentTime={currentTime}
+            durationSeconds={durationSeconds}
+            isPlaying={isVideoPlaying}
+            onClose={() => setShowSignAvatar3D(false)}
+          />
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant={showSignAvatar3D ? 'default' : 'outline'}
+          size="sm"
+          aria-pressed={showSignAvatar3D}
+          onClick={() => setShowSignAvatar3D((v) => !v)}
+          className="gap-2"
+        >
+          <HandMetal className="w-4 h-4" />
+          {showSignAvatar3D ? 'Hide 3D Sign Avatar (PiP)' : '3D Sign Avatar (PiP)'}
         </Button>
-      )}
-      {showInterpreter && signLanguageSrc && !interpreterFailed && document.pictureInPictureEnabled && (
-        <Button variant="outline" onClick={async () => {
-          try {
-            const track = interpreter.current;
-            if (!track) return;
-            if (document.pictureInPictureElement === track) await document.exitPictureInPicture();
-            else await track.requestPictureInPicture();
-            setPipError(false);
-          } catch {
-            setPipError(true);
-          }
-        }}>Toggle interpreter picture-in-picture</Button>
-      )}
+        {signLanguageSrc && !trackingFailed && !interpreterFailed && !videoFailed && (
+          <Button variant="outline" size="sm" aria-pressed={showInterpreter} onClick={() => setShowInterpreter(!showInterpreter)}>
+            Sign language interpreter
+          </Button>
+        )}
+        {showInterpreter && signLanguageSrc && !interpreterFailed && document.pictureInPictureEnabled && (
+          <Button variant="outline" size="sm" onClick={async () => {
+            try {
+              const track = interpreter.current;
+              if (!track) return;
+              if (document.pictureInPictureElement === track) await document.exitPictureInPicture();
+              else await track.requestPictureInPicture();
+              setPipError(false);
+            } catch {
+              setPipError(true);
+            }
+          }}>Toggle interpreter picture-in-picture</Button>
+        )}
+      </div>
       {pipError && <p role="status">Picture-in-picture is unavailable. The interpreter is visible over the lesson.</p>}
       {interpreterFailed && <p role="status">The sign language track could not be loaded.</p>}
       {videoFailed && <p role="status">The lesson video could not be played. Lesson materials are available below.</p>}
