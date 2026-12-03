@@ -1,103 +1,127 @@
-# 🌟 BeyonDextra - Inclusive Digital Learning Platform
+# BeyonDextra — Inclusive Digital Learning Platform
 
-> **IT645 - Course Project**  
-> **Tech Stack**: **MERN Stack** (MongoDB, Express.js, React.js, Node.js) with Tailwind CSS, Three.js & TypeScript
+## i. Project Description and Features
 
----
+### Project Description
+**BeyonDextra** is a MERN-stack (MongoDB, Express.js, React, Node.js) accessible digital learning platform built with React TypeScript, Tailwind CSS, and Three.js to empower learners with physical, sensory, or cognitive disabilities. It combines structured and YouTube-powered courses with persistent accessibility profiles, hands-free voice navigation and quizzes, a 3D ASL fingerspelling avatar, offline study packs, gamification, an AI learning assistant, and a moderated community forum.
 
-## 📌 1. Project Description & Features
-
-### 🎯 Problem Statement
-> **A Digital Learning Platform Empowering Individuals with Disabilities to Access Inclusive Education**
-
-Many individuals with physical, sensory, or cognitive disabilities face significant barriers when accessing quality education and skill development opportunities. Traditional e-learning platforms often lack adaptive UI controls, sign-language aids, screen-reader ergonomics, offline transcripts, and hands-free navigation.
-
-### 💡 Solution
-**BeyonDextra** is an accessible, human-centric e-learning platform built on Universal Design principles and WCAG 2.2 guidelines. It pairs structured and YouTube-powered courses with adaptive reading/contrast tools, hands-free voice study & quizzes, a 3D ASL fingerspelling avatar, offline study packs, gamification, and a moderated peer community.
-
-### ✨ Key Features
-- **Assistive Vision & Reading**: High-Contrast Mode, Colorblind-Friendly Mode, OpenDyslexic Typography, Adjustable Text Sizing, and Increased Letter/Line Spacing persisted to MongoDB.
-- **Audio & Speech Tools (TTS & STT)**: Chunked Web Speech API Text-to-Speech (prevents long-text cutoffs and strips Markdown syntax) plus live interim Speech-to-Text for voice navigation, course search, and AI tutoring.
-- **Hands-Free Voice-Only Quiz & Audio Study Mode**: Reads lesson summaries and quiz options aloud, listens for `"Option A/B/C"`, `"Repeat"`, `"Explain why"`, or `"Next chapter"`, grades via REST API, and speaks results and explanations hands-free.
-- **3D Sign Language Fingerspelling Avatar & ISL Support**: Three.js (`@react-three/fiber`) Picture-in-Picture 3D ASL hand avatar (`A–Z`, `0–9`) synced to lesson timestamps and extracted technical terms, plus Indian Sign Language (ISL) topic explanations and native interpreter video PiP support.
-- **Chapter-Wise YouTube Courses & Content-Aware Quizzes**: Fetches exact YouTube video/course durations, expands multi-chapter videos into chapter-wise lessons (`&t=...s&end=...`), and generates multi-question quizzes directly from video transcripts, chapters, and descriptions.
-- **Offline Study Pack & Caption Transcript Downloads**: Exports accessible `.html` and `.txt` Offline Study Packs (lesson notes, timestamped YouTube caption transcripts, chapter jump links, study guides, and practice quiz answer keys).
-- **Authentication & Google OAuth 2.0**: Stateless JWT + `bcryptjs` authentication alongside Google OAuth 2.0 consent flow and role-based access control (`learner`, `instructor`, `admin`).
-- **Gamification, Real Scoreboards & AI Tutor**: XP rewards, levels, streaks, progress badges, daily challenges, an XP Rewards Shop, live MongoDB contributor scoreboards, and an AI tutor backed by MongoDB conversation history.
-- **Community Forum & Moderation**: Thread CRUD across categories, search/filtering/sorting/pagination, replies, upvotes, solved markers, and instructor/admin moderation.
+### Key Features
+- **Accessibility & Adaptive Reading Engine**: High-contrast mode, colorblind-friendly mode, dyslexia-friendly typography (`OpenDyslexic`), adjustable font scaling, letter/line spacing, reduced motion, and focus indicators synced to MongoDB (`PATCH /api/users/accessibility`).
+- **Voice Input & Audio Output (Web Speech API)**: Chunked Text-to-Speech (TTS) with locale support, live Speech-to-Text (STT) dictation bar, voice-controlled header navigation, and an interactive **Voice Study Mode** for hands-free lesson review and voice quizzes.
+- **3D Sign Language Avatar & ISL Support**: Three.js (`@react-three/fiber`) Picture-in-Picture 3D ASL fingerspelling avatar (`A–Z`, `0–9`) plus Indian Sign Language (ISL) topic explanations.
+- **Courses, YouTube Integration & Offline Study Packs**: Course catalog with search, filtering, and pagination; chapter-wise YouTube playlist import; content-aware quiz generation from video metadata/captions; and downloadable `.html`/`.txt` offline study packs with transcripts.
+- **Authentication & Role-Based Access Control (RBAC)**: JWT + `bcryptjs` email/password authentication, Google OAuth 2.0 sign-in flow, and protected routes for `learner`, `instructor`, and `admin` roles.
+- **AI Learning Assistant, Gamification & Community Forum**: MongoDB-persisted AI tutor chat conversations, XP/levels/streaks/badges/daily challenges/rewards shop, public XP leaderboard, career pathways, instructor dashboard, admin management console, and moderated community discussions.
 
 ---
 
-## 👥 2. Team Member Module Division (For Viva & Presentation)
+## ii. Installation and Execution Instructions
 
-Per IT645 course guidelines, each team member owns **frontend + backend + database + testing** for one major functional module:
+### Prerequisites
+- **Node.js** v18 or higher (`npm` included)
+- **MongoDB** (Local Community Server on `mongodb://127.0.0.1:27017` or a MongoDB Atlas connection string)
 
-| Member | Module | Frontend Components | Backend Controllers, Routes & Models | Testing & Verification |
-| :--- | :--- | :--- | :--- | :--- |
-| **Manav** | **Module 1: Auth, Google OAuth & Learner Profile** | `Login.tsx`, `Register.tsx`, `GoogleAuthButton.tsx`, `Profile.tsx`, `Dashboard.tsx`, `AuthContext.tsx` | `authRoutes.js`, `authController.js`, `userController.js` (profile/enrollments), `User.js`, `authMiddleware.js`, `roleMiddleware.js` | JWT auth, `bcryptjs` hashing, Google OAuth 2.0 exchange, RBAC, `200`/`201`/`400`/`401`/`403` tests |
-| **Nigam** | **Module 2: Courses, YouTube Chapters & Study Packs** | `Courses.tsx`, `CourseDetail.tsx`, `LessonPlayer.tsx`, `VideoPlayer.tsx`, `useCourses.ts`, `useCourseData.ts`, `useYouTubePlaylists.ts` | `courseRoutes.js`, `courseController.js`, `Course.js`, `Playlist.js`, `youtubeFetcher.js`, `studyPackBuilder.js`, `starterCatalog.js` | Course CRUD (`GET`/`POST`/`PUT`/`DELETE`), query filtering/pagination, YouTube durations/chapters, `.html`/`.txt` study packs |
-| **Diya** | **Module 3: Accessibility Engine, 3D Sign Avatar, Voice Quiz & Progress** | `AccessibilityPanel.tsx`, `AccessibilityContext.tsx`, `SignLanguageAvatar3D.tsx`, `IslExplanation.tsx`, `QuizPlayer.tsx`, `VoiceStudyMode.tsx`, `speech.ts`, `useVoice.ts`, `useQuiz.ts` | `lessonController.js`, `userController.js` (`updateAccessibility`), `courseController.js` (quizzes), `Enrollment.js`, `Language.js`, `youtubeQuizGenerator.js`, `lessonConcepts.js` | `PATCH` progress & accessibility persistence, chunked TTS/STT, 3D ASL PiP, Voice Quiz, content-aware quizzes |
-| **Jagrat** | **Module 4: Community, Gamification, AI Tutor & Admin** | `Community.tsx`, `Gamification.tsx`, `AIChat.tsx`, `VoiceControls.tsx`, `Admin.tsx`, `HeroSection.tsx` | `communityRoutes.js`, `communityController.js`, `chatRoutes.js`, `chatController.js`, `adminRoutes.js`, `adminController.js`, `CommunityThread.js`, `ChatConversation.js`, `GamificationCatalog.js`, `loggerMiddleware.js`, `errorMiddleware.js` | Community CRUD & moderation, live MongoDB contributor scoreboards, XP/badges/rewards, custom middleware chaining |
+### 1. Clone and Install Dependencies
+```bash
+git clone https://github.com/nigamsanghvi/BeyonDextra.git
+cd BeyonDextra
+
+# Install frontend and root dependencies
+npm install
+
+# Install backend dependencies
+npm --prefix backend install
+```
+
+### 2. Configure Environment Variables
+Copy `backend/.env.example` to `backend/.env` and update values as needed (see **Section v**):
+```powershell
+# Windows PowerShell
+Copy-Item backend\.env.example backend\.env
+```
+```bash
+# macOS / Linux
+cp backend/.env.example backend/.env
+```
+
+### 3. Seed or Import the Database (Optional)
+On startup against an empty database, the backend automatically initializes the starter catalog. To populate full demo users, courses, threads, badges, rewards, and events (clears existing collections first):
+```bash
+npm run seed
+```
+To export or import a JSON database snapshot (`backend/seed/snapshot.json`):
+```bash
+npm run db:export
+npm run db:import
+```
+
+### 4. Run the Application
+
+**Option A — Unified Development Server (Frontend + Embedded Express API on port `5173`)**:
+```bash
+npm run dev
+```
+
+**Option B — Separate Backend and Frontend Servers**:
+```bash
+# Terminal 1: Start Express API backend (http://localhost:5000)
+npm run server
+
+# Terminal 2: Start Vite React frontend (http://localhost:5173)
+npm run client
+```
+
+**Production Build & Standalone Server**:
+```bash
+npm run build
+npm run server:start
+```
+
+**Automated API Test Suite**:
+```bash
+# Against standalone backend (http://localhost:5000/api)
+npm run test:api
+```
 
 ---
 
-## 🛠️ 3. Technology Stack
-
-- **Frontend**:
-  - React 18 (Functional Components & Hooks: `useState`, `useEffect`, `useRef`, `useContext`, `useMemo`, `useCallback`)
-  - TypeScript & Vite 5 (with embedded Express API middleware in development)
-  - React Router v7 for client-side routing
-  - Tailwind CSS + CSS Variables for WCAG 2.2 AA/AAA high-contrast & dyslexia themes
-  - Three.js (`three`, `@react-three/fiber`, `@react-three/drei`), Lucide React Icons & Framer Motion
-  - Web Speech API (TTS/STT), YouTube IFrame Player API, Picture-in-Picture API, and Google OAuth 2.0
-- **Backend**:
-  - Node.js & Express.js (RESTful architecture, ES6+ modules)
-  - MongoDB & Mongoose ODM (14 schemas, validations, text indexing)
-  - JSON Web Tokens (JWT) & `bcryptjs` password hashing
-  - Built-in `express.json()`, `express.urlencoded()`, `express.static()`, and `cors()` middleware
-  - Custom request logger (`requestLogger`) & centralized error handling (`notFound`, `errorHandler`)
-- **Testing**:
-  - Postman Collection (`backend/tests/BeyonDextra_API_Postman_Collection.json`)
-  - Automated CLI test suite (`node backend/tests/testApi.js`)
-
----
-
-## 📁 4. Project Structure
+## iii. Project Structure
 
 ```text
 BeyonDextra/
 ├── backend/
 │   ├── config/
-│   │   └── db.js                                    # MongoDB Mongoose connection & starter catalog init
+│   │   └── db.js                                    # Mongoose connection & starter catalog initialization
 │   ├── controllers/
 │   │   ├── adminController.js                       # Admin overview, users, tickets & settings
 │   │   ├── authController.js                        # Register, login, JWT & Google OAuth 2.0
 │   │   ├── chatController.js                        # AI tutor conversations & messages
-│   │   ├── communityController.js                   # Thread CRUD, replies, likes, moderation & stats
-│   │   ├── courseController.js                      # Course CRUD, quizzes, YouTube import & study packs
-│   │   ├── lessonController.js                      # PATCH lesson progress, notes & watch-time
-│   │   ├── platformController.js                    # Stats, languages, events, YouTube search/quiz/pack
+│   │   ├── communityController.js                   # Threads, replies, likes, reports & moderation
+│   │   ├── courseController.js                      # Courses, quizzes, YouTube import & study packs
+│   │   ├── lessonController.js                      # Lesson progress, watch-time & notes
+│   │   ├── platformController.js                    # Stats, languages, events, YouTube & support
 │   │   └── userController.js                        # Profile, accessibility, gamification & leaderboard
 │   ├── middleware/
-│   │   ├── authMiddleware.js                        # JWT protection middleware (protect)
-│   │   ├── roleMiddleware.js                        # RBAC middleware (authorize)
-│   │   ├── loggerMiddleware.js                      # Custom request logger (middleware chaining)
-│   │   └── errorMiddleware.js                       # 404 & centralized error handler
+│   │   ├── authMiddleware.js                        # JWT verification middleware (protect)
+│   │   ├── errorMiddleware.js                       # 404 & centralized error handler
+│   │   ├── loggerMiddleware.js                      # Custom request logger middleware
+│   │   └── roleMiddleware.js                        # Role-based access control (authorize)
 │   ├── models/
-│   │   ├── ChatConversation.js                      # AI chat threads
-│   │   ├── CommunityThread.js                       # Community threads, replies & reports
-│   │   ├── Course.js                                # Courses, modules, lessons, resources & quizzes
-│   │   ├── Enrollment.js                            # User enrollments, progress, notes & quiz attempts
-│   │   ├── Event.js                                 # Workshops & RSVPs
+│   │   ├── ChatConversation.js                      # AI chat threads schema
+│   │   ├── CommunityThread.js                       # Community threads, replies & reports schema
+│   │   ├── Course.js                                # Courses, modules, lessons & quizzes schema
+│   │   ├── Enrollment.js                            # Enrollments, lesson progress, notes & quiz attempts
+│   │   ├── Event.js                                 # Workshops & RSVPs schema
 │   │   ├── GamificationCatalog.js                   # BadgeDefinition & RewardItem schemas
-│   │   ├── KnowledgeArticle.js                      # Reference knowledge base articles
-│   │   ├── Language.js                              # Supported UI languages
-│   │   ├── PlatformSettings.js                      # Platform-wide configuration
-│   │   ├── Playlist.js                              # Cached YouTube playlists, durations & chapters
-│   │   ├── SiteContent.js                           # Dynamic site copy
-│   │   ├── SupportTicket.js                         # Contact & accommodation requests
-│   │   ├── Testimonial.js                           # Learner testimonials
-│   │   └── User.js                                  # Users, Google OAuth ID, XP, badges & accessibility
+│   │   ├── KnowledgeArticle.js                      # Knowledge base articles schema
+│   │   ├── Language.js                              # Supported languages schema
+│   │   ├── PlatformSettings.js                      # Platform settings schema
+│   │   ├── Playlist.js                              # Cached YouTube playlists & chapters schema
+│   │   ├── SiteContent.js                           # Dynamic site copy schema
+│   │   ├── SupportTicket.js                         # Support & accommodation requests schema
+│   │   ├── Testimonial.js                           # Learner testimonials schema
+│   │   └── User.js                                  # Users, OAuth ID, XP, badges & accessibility schema
+│   ├── public/                                      # Static files served at /static & /uploads
 │   ├── routes/
 │   │   ├── adminRoutes.js                           # /api/admin routes
 │   │   ├── authRoutes.js                            # /api/auth routes
@@ -110,268 +134,226 @@ BeyonDextra/
 │   │   ├── exportDb.js                              # Export MongoDB collections to snapshot.json
 │   │   └── importDb.js                              # Import snapshot.json into MongoDB
 │   ├── seed/
-│   │   ├── catalogSeedData.js                       # Seed data for languages, badges, rewards, etc.
+│   │   ├── catalogSeedData.js                       # Seed records for badges, rewards, events & languages
 │   │   ├── seedData.js                              # Full database seeder script
-│   │   ├── snapshot.json                            # Team database snapshot
-│   │   └── starterCatalog.js                        # Starter verified courses catalog
+│   │   ├── snapshot.json                            # Shared JSON database snapshot
+│   │   └── starterCatalog.js                        # Auto-seeded starter courses
 │   ├── tests/
-│   │   ├── BeyonDextra_API_Postman_Collection.json  # Postman test collection
-│   │   └── testApi.js                               # Automated CLI API test suite
+│   │   ├── BeyonDextra_API_Postman_Collection.json  # Postman API test collection
+│   │   └── testApi.js                               # Automated Node API test runner
 │   ├── utils/
-│   │   ├── aiTutorFormatter.js                      # Structured AI tutor response formatter
-│   │   ├── gamificationHelper.js                    # XP, levels, streaks & badge unlocking
-│   │   ├── lessonConcepts.js                        # Lesson concept extraction helpers
-│   │   ├── studyPackBuilder.js                      # Offline Study Pack (.html/.txt) generator
-│   │   ├── youtubeFetcher.js                        # Live YouTube durations, chapters & captions
+│   │   ├── aiTutorFormatter.js                      # Structured AI tutor reply formatter
+│   │   ├── gamificationHelper.js                    # XP, level, streak & badge helpers
+│   │   ├── lessonConcepts.js                        # Lesson key-concept extractor
+│   │   ├── studyPackBuilder.js                      # Offline Study Pack (.html/.txt) builder
+│   │   ├── youtubeFetcher.js                        # YouTube durations, chapters & captions fetcher
 │   │   └── youtubeQuizGenerator.js                  # Content-aware YouTube quiz generator
-│   ├── public/                                      # Static assets served via express.static('/static')
 │   ├── .env.example                                 # Backend environment-variable template
-│   ├── app.js                                       # Express app setup & middleware stack
-│   ├── package.json                                 # Backend dependencies
-│   └── server.js                                    # Standalone Express server entry point
+│   ├── app.js                                       # Express app, middleware stack & route mounting
+│   ├── package.json                                 # Backend dependencies & scripts
+│   └── server.js                                    # Standalone Express HTTP server entry point
 │
 ├── src/
 │   ├── components/
 │   │   ├── 3d/                                      # Three.js HeroScene
-│   │   ├── accessibility/                           # AccessibilityToggle, AccessibilityPanel & SpeechDictationBar
+│   │   ├── accessibility/                           # AccessibilityPanel, AccessibilityToggle & SpeechDictationBar
 │   │   ├── auth/                                    # GoogleAuthButton
 │   │   ├── brand/                                   # Brand Logo
 │   │   ├── chat/                                    # VoiceControls & MarkdownMessage
-│   │   ├── landing/                                 # HeroSection, FeaturesSection, CoursesSection, etc.
+│   │   ├── landing/                                 # Landing page sections (Hero, Features, Courses, CTA, etc.)
 │   │   ├── language/                                # LanguageSelector
-│   │   ├── layout/                                  # Header (with voice navigation), Footer, Layout
-│   │   ├── quiz/                                    # QuizPlayer & VoiceStudyMode (Hands-Free Voice)
+│   │   ├── layout/                                  # Header, Footer & Layout
+│   │   ├── quiz/                                    # QuizPlayer & VoiceStudyMode
+│   │   ├── ui/                                      # Reusable accessible UI primitives
 │   │   ├── video/                                   # VideoPlayer, SignLanguageAvatar3D & IslExplanation
-│   │   └── ui/                                      # Accessible Radix/shadcn UI primitives
+│   │   ├── ErrorBoundary.tsx                        # React error boundary
+│   │   └── NavLink.tsx                              # Navigation link wrapper
 │   ├── contexts/
-│   │   ├── AccessibilityContext.tsx                 # Global accessibility settings & TTS
+│   │   ├── AccessibilityContext.tsx                 # Global accessibility state & speech sync
 │   │   ├── AuthContext.tsx                          # JWT & Google OAuth session state
-│   │   └── LanguageContext.tsx                      # Multi-language UI translations
+│   │   └── LanguageContext.tsx                      # Multi-language localization context
+│   ├── data/
+│   │   └── languages.json                           # Static fallback language list
 │   ├── hooks/
 │   │   ├── useCourseData.ts                         # Course detail, enrollment & lesson progress hook
-│   │   ├── useCourses.ts                            # Courses catalog listing hook
-│   │   ├── useQuiz.ts                               # Quiz fetching, answering & grading hook
-│   │   ├── useVoice.ts                              # Web Speech TTS & live interim STT hook
-│   │   └── useYouTubePlaylists.ts                   # YouTube playlist search & quiz generation hook
+│   │   ├── useCourses.ts                            # Courses catalog listing & filtering hook
+│   │   ├── useQuiz.ts                               # Lesson quiz fetch & submission hook
+│   │   ├── useVoice.ts                              # Web Speech TTS & live STT hook
+│   │   └── useYouTubePlaylists.ts                   # YouTube playlist search, quiz & study pack hook
 │   ├── lib/
 │   │   ├── download.ts                              # Client file download helper
-│   │   ├── speech.ts                                # Chunked TTS & BCP-47 locale speech helper
-│   │   └── utils.ts                                 # Tailwind merge utilities
+│   │   ├── speech.ts                                # Chunked TTS & speech utilities
+│   │   └── utils.ts                                 # Tailwind class merge helper
 │   ├── pages/
-│   │   ├── Index.tsx                                # Landing Page
-│   │   ├── Courses.tsx                              # Courses catalog, YouTube playlists & Study Packs
-│   │   ├── CourseDetail.tsx                         # Course overview, modules & enrollment
-│   │   ├── LessonPlayer.tsx                         # Video/3D Avatar, transcript, study pack, quiz & voice mode
-│   │   ├── Community.tsx                            # Discussion forum, replies & top contributors
-│   │   ├── Gamification.tsx                         # XP, badges, daily challenges, rewards & leaderboard
-│   │   ├── AIChat.tsx                               # AI Tutor with voice input/output
-│   │   ├── Dashboard.tsx                            # Learner dashboard & upcoming events
-│   │   ├── Profile.tsx                              # Learner profile, settings & certificates
-│   │   ├── Admin.tsx                                # Admin management console
-│   │   ├── Careers.tsx                              # Career pathways & job readiness
-│   │   ├── InstructorDashboard.tsx                  # Instructor course authoring & student insights
+│   │   ├── About.tsx                                # About & accessibility mission page
+│   │   ├── Admin.tsx                                # Admin console (users, tickets, settings)
+│   │   ├── AIChat.tsx                               # AI Tutor chat interface
+│   │   ├── Careers.tsx                              # Accessible career pathways page
+│   │   ├── Community.tsx                            # Community forum & moderation UI
+│   │   ├── CourseDetail.tsx                         # Course syllabus & enrollment page
+│   │   ├── Courses.tsx                              # Course catalog & YouTube course search
+│   │   ├── Dashboard.tsx                            # Learner dashboard & events
+│   │   ├── Features.tsx                             # Platform features showcase
+│   │   ├── Gamification.tsx                         # XP, badges, challenges, rewards & leaderboard
+│   │   ├── Index.tsx                                # Landing page
+│   │   ├── InstructorDashboard.tsx                  # Instructor course & student management
+│   │   ├── LessonPlayer.tsx                         # Lesson player, transcript, 3D avatar & quiz
 │   │   ├── Login.tsx                                # Email & Google OAuth login
-│   │   └── Register.tsx                             # Account & Google registration
+│   │   ├── NotFound.tsx                             # 404 fallback page
+│   │   ├── Profile.tsx                              # Learner profile & certificates
+│   │   ├── Register.tsx                             # Account registration
+│   │   ├── ResourcePage.tsx                         # Help, accessibility guides & contact form
+│   │   └── Settings.tsx                             # Accessibility & account settings
 │   ├── services/
 │   │   ├── api.ts                                   # Centralized fetch() REST client
-│   │   └── referenceAnswer.ts                       # Guest reference search helper
-│   ├── types/                                       # TypeScript interfaces
-│   ├── App.tsx                                      # Routes & providers
-│   ├── index.css                                    # Design tokens & WCAG accessibility styles
-│   └── main.tsx                                     # React root entry
+│   │   └── referenceAnswer.ts                       # Reference knowledge lookup helper
+│   ├── types/
+│   │   └── accessibility.ts                         # Accessibility TypeScript definitions
+│   ├── App.tsx                                      # React Router & context providers
+│   ├── index.css                                    # Global styles & accessibility CSS themes
+│   └── main.tsx                                     # React DOM entry point
 │
-├── .gitignore                                       # Ignores node_modules, dist, .env, backend/.env
+├── .gitignore                                       # Excludes node_modules, dist, .env & backend/.env
 ├── package.json                                     # Root scripts & frontend dependencies
-├── tailwind.config.ts                               # Tailwind configuration
-└── vite.config.ts                                   # Vite config + embedded Express API middleware
+├── tailwind.config.ts                               # Tailwind CSS theme configuration
+└── vite.config.ts                                   # Vite configuration & embedded Express middleware
 ```
 
 ---
 
-## 🚀 5. Installation & Execution Instructions
+## iv. API Endpoints
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [MongoDB](https://www.mongodb.com/) (Local Community Server on port `27017` or a MongoDB Atlas URI)
+All endpoints are prefixed with `/api`. Protected endpoints require `Authorization: Bearer <token>`.
 
-### Step 1: Install Dependencies
-```bash
-# Install frontend dependencies
-npm install
-
-# Install backend dependencies
-cd backend
-npm install
-cd ..
-```
-
-### Step 2: Configure Environment Variables
-Copy `backend/.env.example` to `backend/.env` and update the values for your environment (see **Section 6** for all variables):
-```bash
-# Windows PowerShell
-Copy-Item backend\.env.example backend\.env
-```
-
-### Step 3: Seed or Sync the Database
-On first startup against an empty database, the API automatically initializes the starter catalog. To seed **all** demo users, courses, community threads, badges, rewards, events, and site content (note: seeding clears existing data):
-```bash
-npm run seed
-```
-> **Default Demo Logins**:
-> - **Learner**: `learner@beyondextra.com` / `password123`
-> - **Instructor**: `instructor@beyondextra.com` / `password123`
-> - **Admin**: `admin@beyondextra.com` / `password123`
-
-To export or share an existing MongoDB snapshot with teammates:
-```bash
-npm run db:export   # Exports all collections to backend/seed/snapshot.json
-npm run db:import   # Imports backend/seed/snapshot.json into MONGODB_URI
-```
-
-### Step 4: Run the Application
-**Option A — Unified Dev Server (Recommended for local dev)**:
-```bash
-npm run dev
-# Starts Vite frontend + embedded Express API together on http://localhost:5173
-```
-
-**Option B — Separate Backend & Frontend Terminals**:
-```bash
-# Terminal 1 (Backend API on port 5000)
-npm run server
-
-# Terminal 2 (Frontend Vite dev server on port 5173)
-npm run client
-```
-
----
-
-## 🔐 6. Environment-Variable Requirements
-
-All sensitive keys and database URIs live in `backend/.env` (which is excluded from version control via `.gitignore`). Refer to [backend/.env.example](backend/.env.example).
-
-### Backend (`backend/.env`)
-
-| Variable | Required | Default / Example | Purpose |
-| :--- | :---: | :--- | :--- |
-| `PORT` | Yes | `5000` | Port for standalone Express server (`npm run server`) |
-| `NODE_ENV` | Yes | `development` | Environment mode (`development` or `production`) |
-| `MONGODB_URI` | Yes | `mongodb://127.0.0.1:27017/beyondextra` | Local MongoDB or MongoDB Atlas connection string |
-| `JWT_SECRET` | Yes | `beyondextra_super_secure_jwt_secret_key_2026` | Secret key used to sign/verify JWTs and OAuth state |
-| `JWT_EXPIRES_IN` | No | `30d` | JWT expiration lifetime |
-| `CLIENT_URL` | Yes | `http://localhost:5173` | Allowed CORS origin(s) and Google OAuth redirect origin |
-| `GOOGLE_CLIENT_ID` | Optional | `*.apps.googleusercontent.com` | Google Cloud OAuth 2.0 Web Client ID for "Continue with Google" |
-| `GOOGLE_CLIENT_SECRET` | Optional | `GOCSPX-...` | Google Cloud OAuth 2.0 Client Secret |
-| `GOOGLE_CALLBACK_URL` | Optional | `http://localhost:5173/api/auth/google/callback` | Authorized redirect URI configured in Google Cloud Console |
-| `GROQ_API_KEY` | Optional | — | Enables Groq LLM responses in AI Tutor & quiz generation |
-| `OPENAI_API_KEY` | Optional | — | Enables OpenAI responses in AI Tutor & quiz generation |
-| `GEMINI_API_KEY` | Optional | — | Optional Gemini API key |
-| `OLLAMA_MODEL` | Optional | — | Local Ollama model name for offline AI tutoring |
-| `OLLAMA_URL` | Optional | `http://127.0.0.1:11434` | Local Ollama server endpoint |
-| `YOUTUBE_API_KEY` | Optional | — | Official YouTube Data API v3 key (optional; live fetcher works without it) |
-
-### Frontend (Optional Production Build Env)
-
-| Variable | Required | Default / Example | Purpose |
-| :--- | :---: | :--- | :--- |
-| `VITE_API_URL` | Production only | `/api` (dev) or `https://api.example.com/api` | Base URL for frontend `fetch()` requests when frontend & backend are deployed separately |
-
----
-
-## 📡 7. RESTful API Endpoints Specification
-
-All 5 HTTP methods (**GET, POST, PUT, DELETE, PATCH**) are implemented across modular Express routes:
-
-### Health & Auth (`/api/health`, `/api/auth`)
-| Method | Endpoint | Description | Auth | Parameters / Body | Status Codes |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **GET** | `/api/health` | Server healthcheck & DB readiness | No | None | `200`, `503` |
-| **POST** | `/api/auth/register` | Register new user account | No | `{ name, email, password, role }` | `201`, `400` |
-| **POST** | `/api/auth/login` | Authenticate user & return JWT | No | `{ email, password }` | `200`, `400`, `401`, `403` |
-| **GET** | `/api/auth/me` | Fetch logged-in user profile | **Bearer** | Header: `Authorization` | `200`, `401`, `404` |
-| **GET** | `/api/auth/google/status` | Check Google OAuth readiness & callback URL | No | None | `200` |
-| **GET** | `/api/auth/google` | Redirect to Google OAuth 2.0 consent screen | No | Query: `returnTo` | `302` |
-| **GET** | `/api/auth/google/callback` | Handle Google callback & issue one-time code | No | Query: `code`, `state` | `302` |
-| **POST** | `/api/auth/google/exchange` | Exchange one-time OAuth code for app JWT | No | `{ code }` | `200`, `400`, `401`, `403` |
+### Health & Authentication (`/api/health`, `/api/auth`)
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/health` | Public | Server & MongoDB connection health check | — |
+| `POST` | `/api/auth/register` | Public | Register a new user and issue JWT | `{ name, email, password, role }` |
+| `POST` | `/api/auth/login` | Public | Authenticate user and issue JWT | `{ email, password }` |
+| `GET` | `/api/auth/me` | Bearer | Get authenticated user profile | Header: `Authorization` |
+| `GET` | `/api/auth/google/status` | Public | Check Google OAuth 2.0 configuration status | — |
+| `GET` | `/api/auth/google` | Public | Start Google OAuth 2.0 consent redirect | Query: `returnTo` |
+| `GET` | `/api/auth/google/callback` | Public | Google OAuth callback; issues one-time code | Query: `code`, `state` |
+| `POST` | `/api/auth/google/exchange` | Public | Exchange one-time OAuth code for app JWT | `{ code }` |
 
 ### Courses, Lessons, Quizzes & Study Packs (`/api/courses`)
-| Method | Endpoint | Description | Auth | Parameters / Body | Status Codes |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **GET** | `/api/courses/featured` | Featured published courses for home page | No | None | `200` |
-| **GET** | `/api/courses` | List courses with filtering, search & pagination | **Bearer** | Query: `category`, `level`, `search`, `sort`, `page`, `limit` | `200`, `401` |
-| **GET** | `/api/courses/:id` | Get single course with modules & lessons | **Bearer** | Route: `:id` | `200`, `404` |
-| **POST** | `/api/courses` | Create a new course | **Instructor/Admin** | `{ title, description, category, level, modules }` | `201`, `400`, `403` |
-| **PUT** | `/api/courses/:id` | Update course details | **Instructor/Admin** | Route: `:id`, Body: updated fields | `200`, `403`, `404` |
-| **DELETE** | `/api/courses/:id` | Delete a course | **Admin** | Route: `:id` | `200`, `403`, `404` |
-| **POST** | `/api/courses/:id/enroll` | Enroll learner in a course | **Bearer** | Route: `:id` | `200`, `404` |
-| **POST** | `/api/courses/import-youtube` | Import playlist as chapter-wise MongoDB course | **Bearer** | `{ title, description, thumbnail, videos, category }` | `200`, `201`, `400` |
-| **GET** | `/api/courses/:courseId/progress` | Get enrollment & lesson progress | **Bearer** | Route: `:courseId` | `200`, `401` |
-| **PATCH** | `/api/courses/:courseId/lessons/:lessonId/progress` | Update watch time & lesson completion | **Bearer** | `{ watchTimeSeconds, completed }` | `200`, `400`, `401`, `404` |
-| **PUT** | `/api/courses/:courseId/lessons/:lessonId/note` | Save lesson note, bookmark or reflection | **Bearer** | `{ content, bookmarked, assignmentSubmission }` | `200`, `404` |
-| **GET** | `/api/courses/:courseId/lessons/:lessonId/quiz` | Fetch lesson quiz & attempt status | **Bearer** | Route: `:courseId`, `:lessonId` | `200`, `404` |
-| **POST** | `/api/courses/:courseId/lessons/:lessonId/quiz/submit` | Grade quiz & award XP | **Bearer** | `{ selected_answers }` | `200`, `400`, `404` |
-| **GET** | `/api/courses/:courseId/lessons/:lessonId/study-pack` | Build Offline Study Pack (`.html`/`.txt`) + transcript | **Bearer** | Route: `:courseId`, `:lessonId` | `200`, `404` |
-| **GET** | `/api/courses/instructor/mine` | Instructor's authored courses | **Instructor/Admin** | None | `200`, `403` |
-| **POST** | `/api/courses/upload-media` | Upload course media assets | **Instructor/Admin** | Media payload | `200`, `400`, `403` |
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/courses/featured` | Public | List up to 6 featured published courses | — |
+| `GET` | `/api/courses` | Bearer | List courses with filter, search, sort & pagination | Query: `category`, `level`, `search`, `sort`, `page`, `limit` |
+| `POST` | `/api/courses` | Instructor / Admin | Create a new course | `{ title, description, category, level, modules, ... }` |
+| `GET` | `/api/courses/:id` | Bearer | Get single course details & modules | Route: `:id` |
+| `PUT` | `/api/courses/:id` | Instructor / Admin | Update course fields | Route: `:id`, Body: updated course fields |
+| `DELETE` | `/api/courses/:id` | Instructor / Admin | Delete a course | Route: `:id` |
+| `POST` | `/api/courses/:id/enroll` | Bearer | Enroll current user in a course | Route: `:id` |
+| `POST` | `/api/courses/import-youtube` | Bearer | Import YouTube playlist/video as a course | `{ title, description, thumbnail, videos, category }` |
+| `POST` | `/api/courses/upload-media` | Instructor / Admin | Upload base64 media asset to `/uploads` | `{ filename, mimeType, data }` |
+| `GET` | `/api/courses/instructor/mine` | Instructor / Admin | List courses authored by current instructor | — |
+| `GET` | `/api/courses/:id/manage` | Instructor / Admin | Fetch full editable course structure | Route: `:id` |
+| `GET` | `/api/courses/:id/students` | Instructor / Admin | List enrolled learners & progress for a course | Route: `:id` |
+| `GET` | `/api/courses/:courseId/progress` | Bearer | Get enrollment & lesson completion progress | Route: `:courseId` |
+| `PATCH` | `/api/courses/:courseId/lessons/:lessonId/progress` | Bearer | Update lesson watch time & completion status | `{ watchTimeSeconds, completed }` |
+| `PUT` | `/api/courses/:courseId/lessons/:lessonId/note` | Bearer | Save lesson note, bookmark, or reflection | `{ content, bookmarked, assignmentSubmission }` |
+| `GET` | `/api/courses/:courseId/lessons/:lessonId/quiz` | Bearer | Fetch lesson quiz questions & attempt status | Route: `:courseId`, `:lessonId` |
+| `POST` | `/api/courses/:courseId/lessons/:lessonId/quiz/submit` | Bearer | Submit quiz answers, grade & award XP | `{ selected_answers }` |
+| `GET` | `/api/courses/:courseId/lessons/:lessonId/study-pack` | Bearer | Build downloadable Offline Study Pack & transcript | Route: `:courseId`, `:lessonId` |
 
 ### Community Forum (`/api/community`)
-| Method | Endpoint | Description | Auth | Parameters / Body | Status Codes |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **GET** | `/api/community/stats` | Real community member, thread & contributor stats | No | None | `200` |
-| **GET** | `/api/community` | List threads with filtering, search & pagination | No | Query: `category`, `courseId`, `search`, `sort`, `page`, `limit` | `200` |
-| **GET** | `/api/community/:id` | Get single thread & replies | No | Route: `:id` | `200`, `404` |
-| **POST** | `/api/community` | Create a new discussion thread | **Bearer** | `{ title, content, category, courseId }` | `201`, `400`, `401` |
-| **POST** | `/api/community/:id/reply` | Reply to a thread | **Bearer** | `{ content }` | `201`, `400`, `401`, `404` |
-| **POST** | `/api/community/:id/like` | Toggle upvote on a thread | **Bearer** | Route: `:id` | `200`, `404` |
-| **PATCH** | `/api/community/:id/solve` | Mark thread as solved/unsolved | **Bearer** | Route: `:id` | `200`, `403`, `404` |
-| **POST** | `/api/community/:id/report` | Report thread content | **Bearer** | `{ reason }` | `200`, `400`, `404` |
-| **GET** | `/api/community/moderation/reported` | List reported/hidden threads | **Admin/Instructor** | None | `200`, `403` |
-| **PATCH** | `/api/community/:id/moderate` | Moderate reported thread | **Admin/Instructor** | `{ action }` | `200`, `403`, `404` |
-| **PUT** | `/api/community/:id` | Edit discussion thread | **Author/Admin** | Updated fields | `200`, `403`, `404` |
-| **DELETE** | `/api/community/:id` | Delete discussion thread | **Author/Admin** | Route: `:id` | `200`, `403`, `404` |
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/community/stats` | Public | Community counts & top contributors | — |
+| `GET` | `/api/community` | Public | List threads with filtering, search & pagination | Query: `category`, `courseId`, `search`, `sort`, `page`, `limit` |
+| `GET` | `/api/community/:id` | Public | Get single thread and replies | Route: `:id` |
+| `POST` | `/api/community` | Bearer | Create a new discussion thread | `{ title, content, category, courseId }` |
+| `PUT` | `/api/community/:id` | Author / Admin | Update discussion thread | Route: `:id`, Body: `{ title, content, category }` |
+| `DELETE` | `/api/community/:id` | Author / Admin | Delete discussion thread | Route: `:id` |
+| `POST` | `/api/community/:id/reply` | Bearer | Add a reply to a thread | `{ content }` |
+| `POST` | `/api/community/:id/like` | Bearer | Toggle upvote/like on a thread | Route: `:id` |
+| `POST` | `/api/community/:id/report` | Bearer | Report a thread for moderation | `{ reason }` |
+| `PATCH` | `/api/community/:id/solve` | Bearer | Toggle thread solved status | Route: `:id` |
+| `GET` | `/api/community/moderation/reported` | Admin / Instructor | List reported or hidden threads | — |
+| `PATCH` | `/api/community/:id/moderate` | Admin / Instructor | Approve, hide, or remove a reported thread | `{ action }` |
 
-### Users, Accessibility, Gamification, Chat, Platform & Admin
-| Method | Endpoint | Description | Auth | Parameters / Body | Status Codes |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **GET** | `/api/users/profile` | Get learner profile, stats & certificates | **Bearer** | None | `200`, `401` |
-| **PUT** | `/api/users/profile` | Update profile, bio, avatar & privacy | **Bearer** | `{ name, bio, avatar, careerInterests, skillLevel, leaderboardOptOut }` | `200`, `401` |
-| **GET** | `/api/users/enrollments` | List user's active course enrollments | **Bearer** | None | `200`, `401` |
-| **GET** | `/api/users/dashboard-insights` | Personalized recommendations & quiz history | **Bearer** | None | `200`, `401` |
-| **PATCH** | `/api/users/accessibility` | Persist accessibility preferences | **Bearer** | `{ highContrast, colorBlindMode, dyslexiaFont, largeText, textToSpeech, speechToText, ... }` | `200`, `401` |
-| **GET** | `/api/users/leaderboard` | Global XP leaderboard | No | Query: `limit` | `200` |
-| **GET** | `/api/users/gamification` | Badges, daily challenges & rewards shop | **Bearer** | None | `200`, `401` |
-| **POST** | `/api/users/rewards/redeem` | Redeem an XP reward | **Bearer** | `{ rewardId }` | `200`, `400`, `404` |
-| **GET/POST** | `/api/chat/conversations` | List or create AI tutor conversations | **Bearer** | `{ title }` | `200`, `201` |
-| **POST** | `/api/chat/conversations/:id/messages` | Send message to AI tutor | **Bearer** | `{ content }` | `200`, `404` |
-| **GET** | `/api/platform/stats` | Live MongoDB platform counts | No | None | `200` |
-| **GET** | `/api/platform/youtube/search` | Search YouTube courses with exact durations | **Bearer** | Query: `q`, `maxResults` | `200` |
-| **POST** | `/api/platform/youtube/quiz` | Generate multi-question video/chapter quiz | **Bearer** | `{ videoId, videoTitle, chapterTitle, startSeconds, endSeconds }` | `200` |
-| **POST** | `/api/platform/youtube/study-pack` | Build YouTube Offline Study Pack & transcript | **Bearer** | `{ videoId, videoTitle, playlistTitle, chapterTitle }` | `200`, `400` |
-| **POST** | `/api/platform/contact` | Submit accommodation / support request | No | `{ name, email, subject, message }` | `201`, `400` |
-| **GET/PUT/PATCH** | `/api/admin/*` | Admin overview, users, tickets & settings | **Admin** | Admin payloads | `200`, `403`, `404` |
+### Users, Accessibility & Gamification (`/api/users`)
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/users/profile` | Bearer | Get profile, stats, and certificates | — |
+| `PUT` | `/api/users/profile` | Bearer | Update profile, bio, career interests & privacy | `{ name, bio, avatar, careerInterests, skillLevel, leaderboardOptOut }` |
+| `GET` | `/api/users/enrollments` | Bearer | List user's enrolled courses & progress | — |
+| `GET` | `/api/users/dashboard-insights` | Bearer | Personalized recommendations & quiz history | — |
+| `PATCH` | `/api/users/accessibility` | Bearer | Persist accessibility preferences to MongoDB | `{ highContrast, colorBlindMode, dyslexiaFont, largeText, ... }` |
+| `GET` | `/api/users/leaderboard` | Public | Global XP leaderboard | Query: `limit` |
+| `GET` | `/api/users/gamification` | Bearer | Badges, daily challenges & XP rewards catalog | — |
+| `POST` | `/api/users/rewards/redeem` | Bearer | Redeem an XP reward item | `{ rewardId }` |
+
+### AI Tutor Chat (`/api/chat`)
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/chat/conversations` | Bearer | List user's AI tutor conversations | — |
+| `POST` | `/api/chat/conversations` | Bearer | Create a new AI tutor conversation | `{ title }` |
+| `GET` | `/api/chat/conversations/:id` | Bearer | Get single conversation with message history | Route: `:id` |
+| `DELETE` | `/api/chat/conversations/:id` | Bearer | Delete an AI tutor conversation | Route: `:id` |
+| `POST` | `/api/chat/conversations/:id/messages` | Bearer | Send prompt and persist AI tutor response | `{ content }` |
+
+### Platform & YouTube Utilities (`/api/platform`)
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/platform/stats` | Public | Live MongoDB platform counts | — |
+| `GET` | `/api/platform/languages` | Public | Supported platform languages | — |
+| `GET` | `/api/platform/testimonials` | Public | Published learner testimonials | — |
+| `GET` | `/api/platform/content/:key` | Public | Dynamic site content entry by key | Route: `:key` |
+| `GET` | `/api/platform/knowledge` | Public | Reference knowledge articles | Query: `search`, `category` |
+| `GET` | `/api/platform/events` | Public | Upcoming workshops & accessibility events | — |
+| `POST` | `/api/platform/events/:id/rsvp` | Bearer | Toggle user RSVP for an event | Route: `:id` |
+| `GET` | `/api/platform/youtube/search` | Bearer | Search YouTube playlists/courses with durations | Query: `q`, `maxResults` |
+| `GET` | `/api/platform/youtube/suggestions` | Public | Suggested YouTube search topics | — |
+| `POST` | `/api/platform/youtube/quiz` | Bearer | Generate quiz from YouTube video/chapter | `{ videoId, videoTitle, chapterTitle, startSeconds, endSeconds }` |
+| `POST` | `/api/platform/youtube/study-pack` | Bearer | Generate YouTube Offline Study Pack & transcript | `{ videoId, videoTitle, playlistTitle, chapterTitle }` |
+| `POST` | `/api/platform/youtube/progress` | Bearer | Award XP for YouTube learning progress | `{ videoId, title, completed }` |
+| `POST` | `/api/platform/contact` | Public | Submit support / accommodation ticket | `{ name, email, subject, message }` |
+
+### Admin Management (`/api/admin`)
+| Method | Endpoint | Auth | Description | Parameters / Request Body |
+| :--- | :--- | :---: | :--- | :--- |
+| `GET` | `/api/admin/overview` | Admin | Platform metrics & admin analytics | — |
+| `GET` | `/api/admin/users` | Admin | List all users | Query: `search`, `role`, `page`, `limit` |
+| `POST` | `/api/admin/users` | Admin | Create user account with assigned role | `{ name, email, password, role }` |
+| `PUT` | `/api/admin/users/:id` | Admin | Update user role or status | Route: `:id`, Body: `{ role, isActive, ... }` |
+| `DELETE` | `/api/admin/users/:id` | Admin | Delete user account | Route: `:id` |
+| `GET` | `/api/admin/tickets` | Admin | List support/accommodation tickets | — |
+| `PATCH` | `/api/admin/tickets/:id` | Admin | Update support ticket status | Route: `:id`, Body: `{ status }` |
+| `GET` | `/api/admin/settings` | Admin | Fetch platform settings | — |
+| `PUT` | `/api/admin/settings` | Admin | Update platform settings | Settings fields |
 
 ---
 
-## 🧪 8. Testing & Verification
+## v. Environment-Variable Requirements
 
-### Option A: Automated CLI Test Suite
-With the server running on port `5000` (or pass `BASE_URL=http://localhost:5173/api` when using `npm run dev`):
-```bash
-npm run test:api
-```
-This tests healthcheck, invalid registration (`400`), login + JWT issuance (`200`), invalid login (`401`), protected routes with/without Bearer token (`200`/`401`), filtered & paginated `GET /courses`, `GET /community`, `PATCH /users/accessibility`, and `GET /users/leaderboard`.
+Store backend secrets and database credentials in `backend/.env` (template provided in `backend/.env.example`; excluded from Git via `.gitignore`).
 
-### Option B: Postman Collection
-1. Open **Postman**.
-2. Click **Import** and choose [BeyonDextra_API_Postman_Collection.json](backend/tests/BeyonDextra_API_Postman_Collection.json).
-3. Set `{{baseUrl}}` to `http://localhost:5000/api` (when running `npm run server`) or `http://localhost:5173/api` (when running `npm run dev`).
-4. Run the collection to execute successful (`200`, `201`) and error (`400`, `401`, `403`, `404`) requests across all HTTP methods.
+### Backend Environment Variables (`backend/.env`)
 
----
+| Variable | Required | Default / Example | Description |
+| :--- | :---: | :--- | :--- |
+| `PORT` | Yes | `5000` | Port for standalone Express server (`npm run server`) |
+| `NODE_ENV` | Yes | `development` | Application runtime mode (`development` or `production`) |
+| `MONGODB_URI` | Yes | `mongodb://127.0.0.1:27017/beyondextra` | Local MongoDB or MongoDB Atlas connection URI |
+| `JWT_SECRET` | Yes | `beyondextra_super_secure_jwt_secret_key_2026` | Secret key used to sign/verify JWTs and OAuth state |
+| `JWT_EXPIRES_IN` | No | `30d` | JWT token expiration lifetime |
+| `CLIENT_URL` | Yes | `http://localhost:5173` | Allowed CORS origin(s) and Google OAuth redirect base URL |
+| `GOOGLE_CLIENT_ID` | Optional | — | Google Cloud OAuth 2.0 Web Client ID for Google sign-in |
+| `GOOGLE_CLIENT_SECRET` | Optional | — | Google Cloud OAuth 2.0 Client Secret |
+| `GOOGLE_CALLBACK_URL` | Optional | `http://localhost:5173/api/auth/google/callback` | Authorized OAuth redirect URI configured in Google Cloud Console |
+| `GEMINI_API_KEY` | Optional | — | Optional Google Gemini API key |
+| `GROQ_API_KEY` | Optional | — | Optional Groq API key for AI Tutor / quiz generation |
+| `OPENAI_API_KEY` | Optional | — | Optional OpenAI API key for AI Tutor / quiz generation |
+| `OLLAMA_MODEL` | Optional | — | Optional local Ollama model name for offline AI tutoring |
+| `OLLAMA_URL` | Optional | `http://127.0.0.1:11434` | Local Ollama server URL |
+| `YOUTUBE_API_KEY` | Optional | — | Optional YouTube Data API v3 key (built-in fetcher works without it) |
 
-## 🌐 9. Deployment & Production Notes
+### Frontend Environment Variables (`.env` — Optional for Split Deployment)
 
-- **Frontend**: Deploy on Vercel or Netlify (`npm run build` → `dist/`). Set `VITE_API_URL` to your deployed backend HTTPS URL ending in `/api`.
-- **Backend**: Deploy `backend/` on Render, Railway, or AWS EC2 (`npm start`). Set `CLIENT_URL` and `GOOGLE_CALLBACK_URL` to your production domains.
-- **Database**: MongoDB Atlas cloud cluster (`MONGODB_URI` in `backend/.env`).
-- **Voice & Media**: YouTube embeds, caption transcripts, and Google OAuth require network access; browser Speech Recognition (`SpeechRecognition`) requires Chrome/Edge on `localhost` or `HTTPS` with microphone permission.
+| Variable | Required | Default / Example | Description |
+| :--- | :---: | :--- | :--- |
+| `VITE_API_URL` | Optional | `/api` (dev) or `https://api.example.com/api` | Override API base URL when frontend and backend are hosted on separate domains |
